@@ -1,669 +1,1130 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STATECRAFT — Capital Command</title><style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700;800&display=swap');:root{--ink:#edf4e8;--muted:#aab8a5;--gold:#ffd66d;--mint:#83edbd;--dark:#17231f;--line:#ffffff26}*{box-sizing:border-box}body{margin:0;background:#111a18;color:var(--ink);font:14px 'DM Sans',sans-serif;overflow:hidden}.mono{font-family:'DM Mono',monospace}.select{position:fixed;inset:0;z-index:8;background:linear-gradient(120deg,#091a21ed,#132c24e8),url('') center/cover;display:grid;place-items:center;padding:20px}.selectbox{width:min(960px,100%);background:#101c1bea;border:1px solid #547263;border-radius:18px;padding:30px;box-shadow:0 30px 100px #000b}.eyebrow{font:10px 'DM Mono';letter-spacing:1.4px;color:#a8c5b2;text-transform:uppercase}.select h1{font-size:32px;margin:9px 0}.select p{color:#b4c2b8;margin:0 0 22px}.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.country{background:#172722;border:1px solid #344a40;border-radius:9px;padding:13px;color:var(--ink);text-align:left;cursor:pointer}.country:hover{border-color:var(--gold);transform:translateY(-2px)}.country b{font-size:12px}.country .flag{font-size:22px;margin-right:9px}.country small{display:block;color:#9baea0;font:9px 'DM Mono';margin:8px 0 0 33px}.game{display:none;position:relative;height:100dvh;width:100vw;overflow:hidden;background:#8db967}.maparea{position:absolute;inset:0;background:#7fac65;overflow:hidden}#worldCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.citylabel{position:absolute;z-index:2;color:#334339;font:700 11px 'DM Mono';text-shadow:0 1px #e9e8bd;pointer-events:none}.maptools{position:absolute;z-index:3;bottom:105px;right:18px;display:grid;gap:7px}.maptool{width:37px;height:37px;border-radius:9px;background:#1b2c23cc;border:1px solid #ffffff55;color:white;font-size:18px;cursor:pointer}.hudtop{position:absolute;z-index:4;inset:15px 17px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.brand,.resbar,.president{pointer-events:auto}.brand{display:flex;align-items:center;gap:10px;background:#102119da;border:1px solid #ffffff3a;border-radius:12px;padding:10px 14px;box-shadow:0 4px 15px #10201955}.brandmark{font-size:20px;color:var(--gold)}.brand strong{letter-spacing:1.3px;font-size:12px}.brand small{display:block;color:#adc0b2;font:9px 'DM Mono';margin-top:3px}.resources{display:flex;gap:7px}.resource{min-width:135px;background:linear-gradient(#293c32ee,#13231bea);border:1px solid #ffffff4a;border-radius:9px;padding:9px 12px;box-shadow:0 4px 14px #10201966}.resource label{font:9px 'DM Mono';color:#c3d1c4;display:flex;justify-content:space-between}.resource strong{font:600 15px 'DM Mono';display:block;margin-top:4px;color:#ffe07c;text-shadow:0 1px 4px #000}.resource:nth-child(2) strong{color:#a9d4ff}.resource:nth-child(3) strong{color:#8befbd}.resource:nth-child(4) strong{color:#ffd78a}.president{position:absolute;top:68px;left:18px;background:#13251ee8;border:1px solid #ffffff45;padding:9px 12px;border-radius:9px;font-size:11px;box-shadow:0 4px 14px #10201955}.president b{display:block}.president span{font:9px 'DM Mono';color:#c8d4c9}.month{position:absolute;top:68px;right:20px;background:#1b2c23df;border:1px solid #ffffff40;border-radius:8px;padding:9px 12px;font:10px 'DM Mono';color:#d3decf}.dock{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:9px;background:#102119e8;border:1px solid #ffffff45;border-radius:15px;padding:9px;box-shadow:0 12px 35px #14231d75}.dockbtn{width:88px;height:65px;border:1px solid #506456;background:linear-gradient(#354c3b,#1c3025);border-radius:10px;color:#f2f4df;cursor:pointer;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}.dockbtn:hover{border-color:var(--gold);transform:translateY(-3px)}.dockbtn .icon{font-size:23px;line-height:25px}.badge{position:absolute;right:4px;top:3px;background:#f25d4e;color:#fff;border-radius:99px;min-width:17px;height:17px;font:10px 'DM Mono';display:grid;place-items:center}.next{position:absolute;z-index:5;right:18px;bottom:24px;background:linear-gradient(#ffe684,#e8a834);color:#392b0d;border:1px solid #ffedaa;border-radius:11px;padding:13px 16px;font-weight:800;box-shadow:0 5px 0 #9c6c1f,0 8px 16px #202d2166;cursor:pointer}.next:hover{filter:brightness(1.08);transform:translateY(-2px)}.next small{display:block;font:9px 'DM Mono';margin-top:3px}.building{display:none;position:absolute;z-index:2;transform:translate(-50%,-75%);border:0;background:transparent;cursor:pointer;transition:filter .2s;filter:drop-shadow(0 7px 3px #31452c77)}.building:hover{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 7px 3px #31452c77);transform:translate(-50%,-78%) scale(1.08)}.bname{display:block;margin-top:3px;color:#25362b;text-shadow:0 1px 2px #f2f0c5;font:700 9px 'DM Mono';white-space:nowrap}.house{position:relative;width:54px;height:41px}.roof{position:absolute;left:2px;top:0;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:22px solid #a34d38;filter:drop-shadow(0 2px #673327)}.walls{position:absolute;left:8px;top:18px;width:38px;height:24px;background:linear-gradient(90deg,#f1d9a2 0 47%,#d6bd85 48%);border:2px solid #8a704c}.door{position:absolute;left:24px;top:26px;width:9px;height:16px;background:#76543a;border-radius:4px 4px 0 0}.window{position:absolute;left:11px;top:23px;width:7px;height:7px;background:#8bd1dd;border:1px solid #fff}.palace .roof{border-bottom-color:#d1aa4e;transform:scale(1.25);transform-origin:bottom}.palace .walls{background:linear-gradient(90deg,#f0e3c5 0 48%,#d2c5a2 49%);height:31px;top:15px}.palace .door{top:26px}.tower .roof{border-bottom-color:#718aa2}.factory .roof{border-bottom-color:#69747c}.university .roof{border-bottom-color:#5d9d7c}.building.level2 .house{transform:scale(1.1)}.building.level4 .house{transform:scale(1.22)}.building.level7 .house{transform:scale(1.4)}.building.level10 .house{transform:scale(1.55)}.upgradeTag{position:absolute;top:-8px;right:-8px;background:#e6b645;color:#3c2b09;border-radius:8px;padding:2px 4px;font:8px 'DM Mono'}.modalshade{position:absolute;inset:0;z-index:7;background:#07130c66;display:none;align-items:center;justify-content:center;padding:18px}.modal{width:min(760px,96vw);max-height:82vh;overflow:auto;background:linear-gradient(145deg,#1c2d25f5,#101c19f5);border:1px solid #81977c;border-radius:15px;box-shadow:0 25px 80px #0009;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{margin:0;font-size:19px}.close{background:#26392d;border:1px solid #657761;color:white;border-radius:7px;padding:7px 10px;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.card{background:#1c2c24;border:1px solid #516454;border-radius:10px;padding:13px}.card h3{margin:0 0 6px;font-size:13px}.card p{font-size:11px;color:#bdcabe;line-height:1.45;margin:6px 0}.btn{background:#344b38;border:1px solid #819778;border-radius:7px;color:#f1f2df;padding:8px 10px;cursor:pointer;font-size:10px;font-weight:700}.btn:hover{border-color:var(--gold)}.btn.gold{background:linear-gradient(#fce18a,#d89b36);color:#3c2c10;border:0}.btn.red{background:#6b302d;border-color:#a4584c}.choices{display:grid;gap:7px}.choice{width:100%;display:flex;justify-content:space-between;gap:10px;background:#203128;border:1px solid #566958;border-radius:8px;color:#fff;padding:11px;text-align:left;cursor:pointer}.choice:hover{border-color:var(--gold)}.choice small{color:#c0cdbf;font:9px 'DM Mono';white-space:nowrap}.meter{height:6px;border-radius:10px;background:#405145;margin:7px 0}.meter i{display:block;height:100%;background:#91e6a8;border-radius:10px}.city{display:none;position:absolute;z-index:1;transform:translate(-50%,-50%);padding:5px 8px;background:#ebedc3a6;border:1px solid #798c64;border-radius:20px;color:#354731;font:700 9px 'DM Mono';pointer-events:none}.toast{position:absolute;top:120px;left:50%;transform:translateX(-50%);z-index:9;background:#12241de8;border:1px solid #94ad86;border-radius:8px;padding:10px 15px;color:#fff;font-size:11px;display:none}.end{position:absolute;inset:0;z-index:10;background:#0c1713ee;display:none;place-items:center}.endbox{background:#1c2b23;border:1px solid #6d846e;border-radius:15px;padding:35px;max-width:460px;text-align:center}.endbox h1{font-size:28px}.endbox p{line-height:1.6;color:#bdcbbd}@media(max-width:900px){.resources{display:grid;grid-template-columns:repeat(2,1fr)}.resource{min-width:106px;padding:7px}.resource strong{font-size:12px}.countries{grid-template-columns:repeat(3,1fr)}.dockbtn{width:68px}.next{right:10px;bottom:105px}.president{top:auto;bottom:104px;left:12px}.month{top:112px;right:10px}}.langswitch{display:flex;gap:3px;margin-left:10px;padding:3px;border:1px solid #ffffff38;border-radius:7px;background:#0b1713aa}.langswitch button{color:#adc2b5;background:transparent;border:0;border-radius:4px;padding:4px 6px;font:700 9px 'DM Mono';cursor:pointer}.langswitch button.active{background:#d8bd64;color:#23301f}#threeWorld{position:absolute;inset:0;z-index:1;overflow:hidden;touch-action:none}#threeWorld canvas{display:block;width:100%;height:100%}#worldCanvas{display:none!important}.maparea:before,.land,.river,.road{display:none!important}.citytag3d{font:700 11px 'DM Mono',monospace;color:#20392a;text-shadow:0 1px 2px #f6edc4,0 0 6px #fff;white-space:nowrap;pointer-events:none}.maparea .maptools{z-index:4}
-@media(max-width:560px){.hudtop{inset:9px 8px auto}.brand{padding:8px}.resources{gap:4px}.resource{min-width:90px;padding:6px}.resource label{font-size:7px}.resource strong{font-size:11px}.president{left:8px;bottom:100px}.month{top:112px}.dock{bottom:10px;gap:4px;padding:6px}.dockbtn{width:58px;height:57px;font-size:8px}.dockbtn .icon{font-size:19px}.next{right:7px;bottom:85px;padding:9px;font-size:11px}.countries{grid-template-columns:repeat(2,1fr)}.selectbox{padding:20px}.select h1{font-size:25px}.cards{grid-template-columns:1fr}.citylabel{display:none}}
-</style></head><body><div class="select" id="select"><div class="selectbox"><div class="eyebrow">◈ Statecraft · Capital command · 2026 scenario</div><h1>Choose your nation</h1><p>Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.</p><div class="countries" id="countries"></div></div></div><main class="game" id="game"><div class="maparea" id="map"><div id="threeWorld" aria-label="Interactive 3D country capital world"></div><canvas id="worldCanvas" aria-hidden="true"></canvas><div id="cities"></div><div id="buildings"></div><div class="hudtop"><div class="brand"><span class="brandmark">◈</span><div><strong>STATECRAFT</strong><small>CAPITAL COMMAND / 2026</small></div><div class="langswitch" role="group" aria-label="Language"><button id="langUZ" onclick="setLanguage('uz')">UZ</button><button id="langEN" onclick="setLanguage('en')">EN</button></div></div><div class="resources"><div class="resource"><label>🏦 TREASURY <span>USD</span></label><strong id="treasury">—</strong></div><div class="resource"><label>⚔ MILITARY <span>POWER</span></label><strong id="military">—</strong></div><div class="resource"><label>✦ APPROVAL <span>PUBLIC</span></label><strong id="approval">—</strong></div><div class="resource"><label>⬟ STABILITY <span>STATE</span></label><strong id="stability">—</strong></div></div></div><div class="president"><b id="countryName">—</b><span id="gdpinfo">GDP — · Inflation —</span></div><div class="month" id="month">JAN 2026 · MONTH 01 / 48</div><div class="maptools"><button class="maptool" onclick="zoom(1.12)">＋</button><button class="maptool" onclick="zoom(.89)">−</button><button class="maptool" onclick="centerMap()">⌖</button></div><div class="dock"><button class="dockbtn" onclick="openModal('build')"><span class="icon">🏗️</span>BUILD</button><button class="dockbtn" onclick="openModal('diplomacy')"><span class="icon">🌐</span>DIPLOMACY</button><button class="dockbtn" onclick="openModal('laws')"><span class="icon">📜</span>LAWS</button><button class="dockbtn" onclick="openModal('crisis')"><span class="icon">🚨</span>INTEL<span class="badge" id="alertBadge">!</span></button></div><button class="next" onclick="nextTurn()">ADVANCE MONTH →<small id="nextDate">FEBRUARY 2026</small></button><div class="modalshade" id="shade" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">CAPITAL COMMAND</div><h2 id="modalTitle">Build</h2></div><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div><div class="toast" id="toast"></div><div class="end" id="end"><div class="endbox"><div class="eyebrow">TERM CONCLUSION</div><h1 id="endTitle"></h1><p id="endText"></p><button class="btn gold" onclick="location.reload()">NEW MANDATE</button></div></div></div></main>
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>STATECRAFT — Capital Command 2026</title><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;600;700;800;900&display=swap');
+:root{--ink:#edf4e8;--muted:#aab8a5;--gold:#ffd66d;--gold2:#e8a834;--mint:#83edbd;--dark:#17231f;--line:#ffffff26;--glass:#0f1a16e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:#0d1714;color:var(--ink);font:14px 'DM Sans',system-ui,sans-serif}
+.mono{font-family:'DM Mono',monospace}
+button{font-family:inherit}
+/* ---------- country select ---------- */
+#select{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:26px;background:radial-gradient(120% 90% at 50% -10%,#1d3a2c 0%,#0d1714 68%);}
+#select::before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 30%,#000 30%,transparent 100%);pointer-events:none}
+.selectbox{position:relative;width:min(1020px,100%);text-align:center;padding:34px 26px 30px;background:#101c1be6;border:1px solid #547263;border-radius:22px;box-shadow:0 34px 110px #000c}
+.eyebrow{font:700 10px 'DM Mono';letter-spacing:2.2px;color:#a8c5b2;text-transform:uppercase}
+.selectbox h1{font-size:clamp(26px,4.4vw,40px);font-weight:900;margin:12px 0 6px;letter-spacing:-.5px;background:linear-gradient(180deg,#fff,#d9e7d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.selectbox p{color:#b4c2b8;margin:0 auto 24px;max-width:560px;line-height:1.55;font-size:14px}
+.countries{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.country{position:relative;display:flex;flex-direction:column;gap:3px;background:linear-gradient(160deg,#1a2b22,#131f1a);border:1px solid #38503f;border-radius:12px;padding:14px 12px;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.country:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px #0008}
+.country .flag{font-size:24px;line-height:1.1;margin-bottom:4px}
+.country b{font-size:12.5px;letter-spacing:.2px}
+.country small{display:block;color:#8fa697;font:700 8.5px 'DM Mono';letter-spacing:.6px;margin-top:6px}
+.country.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 34px #ffd66d22}
+.country .tag{position:absolute;top:-9px;right:10px;background:linear-gradient(#ffe684,#e8a834);color:#3a2c07;border-radius:99px;padding:2px 8px;font:800 8px 'DM Mono';letter-spacing:1px;box-shadow:0 2px 6px #0007}
+/* ---------- game layout ---------- */
+.game{position:fixed;inset:0;display:none;background:#79a95a}
+#map{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+#map.panning{cursor:grabbing}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(115% 115% at 50% 44%,transparent 62%,#0d2a2899 100%)}
+.hud{position:absolute;z-index:10;pointer-events:none}
+.hud>button{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid #ffffff33;border-radius:12px;padding:8px 12px;box-shadow:0 6px 20px #08151066;backdrop-filter:blur(8px)}
+/* top-left president */
+#president{top:12px;left:14px;display:flex;align-items:center;gap:11px;background:var(--glass);border:1px solid #ffffff38;border-radius:16px;padding:9px 14px 9px 9px;box-shadow:0 10px 30px #08151088;backdrop-filter:blur(10px);pointer-events:auto}
+#president .avatar{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(150deg,#2a4431,#16241ccc);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff22}
+#president .meta{min-width:0}
+#president .role{font:800 8.5px 'DM Mono';letter-spacing:1.6px;color:var(--gold);text-transform:uppercase}
+#president .name{font:800 15px/1.25 'DM Sans';white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+#president .sub{font:600 9px 'DM Mono';color:#b7c8b2;margin-top:3px;white-space:nowrap}
+#president .lvrow{display:flex;align-items:center;gap:8px;margin-top:5px}
+#president .lvtext{font:700 9px 'DM Mono';color:#d6e2c8;white-space:nowrap}
+#president .lvtrack{width:104px;height:6px;border-radius:99px;background:#2c4034;overflow:hidden;box-shadow:inset 0 1px 2px #0009}
+#president .lvfill{height:100%;background:linear-gradient(90deg,#8befbd,#ffd66d);border-radius:99px;transition:width .4s}
+#president .trophy{display:flex;align-items:center;gap:6px;margin-top:6px}
+#president .trophy .tc{font-size:17px}
+#president .trophy b{font:700 12px 'DM Mono';color:var(--gold)}
+#mailBtn{display:flex;align-items:center;gap:7px;margin-left:4px;background:linear-gradient(#24382c,#16241ccc);border:1px solid #4c6350;color:#e8f0dc;border-radius:11px;padding:9px 12px;cursor:pointer;font:700 10px 'DM Sans';letter-spacing:.4px;transition:all .15s}
+#mailBtn:hover{border-color:var(--gold);color:#fff;transform:translateY(-2px)}
+#mailBtn .ic{font-size:15px}
+#mailBtn .mbadge{background:#f25d4e;color:#fff;border-radius:99px;min-width:17px;height:17px;font:700 10px 'DM Mono';display:grid;place-items:center;padding:0 3px}
+/* top-center builders / shield */
+#builders{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;pointer-events:auto}
+.hpill{display:flex;align-items:center;gap:7px;background:var(--glass);border:1px solid #ffffff33;border-radius:99px;padding:7px 13px;box-shadow:0 6px 18px #08151066;backdrop-filter:blur(8px);white-space:nowrap}
+.hpill .ic{font-size:16px}
+.hpill b{font:700 10.5px 'DM Mono';letter-spacing:.8px;color:#f1efd8}
+.hpill .mono{font:700 11px 'DM Mono';color:var(--mint)}
+/* top-right resources */
+#resources{top:12px;right:14px;display:flex;align-items:center;gap:8px;pointer-events:auto}
+#resources .rbar{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#243c2cf2 0%,#12211ae6 55%,#0d1914dd 100%);border:1px solid #ffffff36;border-radius:12px;padding:8px 12px;box-shadow:0 10px 26px #08151088,inset 0 1px 0 #ffffff2b;min-width:118px}
+#resources .rbar .ric{font-size:17px;width:26px;text-align:center;filter:drop-shadow(0 2px 2px #0008)}
+#resources .rbar .rt{display:flex;flex-direction:column;gap:1px}
+#resources .rbar .rl{font:800 8px 'DM Mono';letter-spacing:1.2px;color:#a9bfa4;text-transform:uppercase;white-space:nowrap}
+#resources .rbar .rv{font:700 14.5px 'DM Mono';color:#ffe07c;text-shadow:0 1px 3px #000c;white-space:nowrap;line-height:1.2}
+#resources .rbar:nth-child(2) .rv{color:#9ee0c3}
+#resources .rbar:nth-child(3) .rv{color:#a9d4ff}
+#resources .rbar:nth-child(4) .rv{color:#ffd78a}
+#langSwitch{display:flex;gap:3px;padding:3px;border:1px solid #ffffff38;border-radius:10px;background:#0b1713aa;backdrop-filter:blur(8px)}
+#langSwitch button{color:#adc2b5;background:transparent;border:0;border-radius:7px;padding:6px 9px;font:800 10px 'DM Mono';cursor:pointer}
+#langSwitch button.active{background:linear-gradient(#ffe684,#e8a834);color:#23301f}
+/* bottom-left diplomacy */
+#bottomLeft{left:14px;bottom:14px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+#bottomLeft>*{pointer-events:auto}
+#diploBtn{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#2b4633,#182a2099);border:1px solid #59775c;border-radius:16px;padding:12px 20px;color:#f4f7e9;cursor:pointer;box-shadow:0 10px 0 #101d15,0 14px 26px #080f0a88;transition:transform .12s,box-shadow .12s}
+#diploBtn:hover{transform:translateY(-2px);border-color:var(--gold)}
+#diploBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #101d15}
+#diploBtn .ic{font-size:26px}
+#diploBtn .tt{display:flex;flex-direction:column;text-align:left}
+#diploBtn .tt b{font-size:13px;letter-spacing:.9px}
+#diploBtn .tt small{font:600 8.5px 'DM Mono';letter-spacing:1.1px;color:#b7c8b2;margin-top:3px}
+.iconbtn{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--glass);border:1px solid #ffffff33;color:#eaf0dc;cursor:pointer;font-size:22px;backdrop-filter:blur(8px);box-shadow:0 8px 20px #08151077;transition:transform .12s,border-color .12s}
+.iconbtn:hover{transform:translateY(-3px);border-color:var(--gold)}
+.iconbtn .bdg{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:99px;background:#f25d4e;border:2px solid #10241b;color:#fff;font:800 11px 'DM Mono';display:grid;place-items:center;box-shadow:0 2px 5px #0009}
+/* bottom-right */
+#bottomRight{right:14px;bottom:14px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+#bottomRight>*{pointer-events:auto}
+#advanceBtn{position:relative;background:linear-gradient(180deg,#ffe684,#e8a834);color:#392b0d;border:1px solid #ffedaa;border-radius:16px;padding:12px 18px;font:900 14px 'DM Sans';letter-spacing:.3px;cursor:pointer;box-shadow:0 7px 0 #9c6c1f,0 12px 24px #202d2166;text-align:center;line-height:1.05;transition:transform .12s,filter .12s}
+#advanceBtn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+#advanceBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9c6c1f}
+#advanceBtn small{display:block;font:700 8.5px 'DM Mono';letter-spacing:1.2px;margin-top:4px;color:#5c451a;letter-spacing:1.4px}
+#buildBtn{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:17px;background:linear-gradient(180deg,#2e4a35,#16241ccc);border:1px solid #59775c;color:#f4f7e9;font-size:27px;cursor:pointer;box-shadow:0 9px 0 #101d15,0 13px 26px #080f0a77;transition:transform .12s,border-color .12s}
+#buildBtn:hover{transform:translateY(-2px);border-color:var(--gold)}
+#buildBtn .bdg{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:99px;background:#f25d4e;border:2px solid #10241b;color:#fff;font:800 11px 'DM Mono';display:grid;place-items:center;box-shadow:0 2px 5px #000a}
+/* map tools */
+.maptools{position:absolute;z-index:8;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+.maptool{width:40px;height:40px;border-radius:12px;background:var(--glass);border:1px solid #ffffff33;color:#e8f0dc;font-size:19px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 6px 16px #08151077;line-height:1}
+.maptool:hover{border-color:var(--gold)}
+/* month chip */
+#monthChip{top:12px;left:50%;transform:translateX(-50%)}
+/* toast */
+#toast{position:absolute;z-index:30;left:50%;bottom:120px;transform:translateX(-50%);max-width:min(560px,92vw);background:#12241de9;border:1px solid #94ad86;border-radius:11px;padding:11px 18px;color:#fdfbec;font-size:12px;font-weight:600;display:none;box-shadow:0 14px 40px #000b;pointer-events:none;text-align:center;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+/* modal */
+#shade{position:absolute;inset:0;z-index:40;background:#050e0b66;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
+#modal{width:min(780px,96vw);max-height:84vh;overflow:auto;background:linear-gradient(160deg,#1d2e26fa,#0f1a17fa);border:1px solid #7e9277;border-radius:20px;box-shadow:0 30px 90px #000c;padding:22px;animation:modalIn .28s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.modalhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.modalhead h2{margin:4px 0 0;font-size:22px;font-weight:800;letter-spacing:-.3px}
+.close{background:#26392d;border:1px solid #657761;color:white;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:15px}
+.close:hover{border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#1b2a21;border:1px solid #4b5e4e;border-radius:13px;padding:14px;transition:border-color .15s}
+.card:hover{border-color:#7e9277}
+.card h3{margin:0 0 5px;font-size:13.5px;display:flex;gap:8px;align-items:center;letter-spacing:.2px}
+.card h3 .mi{font-size:19px}
+.card p{font-size:11.5px;color:#bdcabe;line-height:1.5;margin:7px 0}
+.btn{background:#344b38;border:1px solid #819778;border-radius:9px;color:#f1f2df;padding:9px 12px;cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(#fce18a,#d89b36);color:#3c2c10;border:0;box-shadow:0 4px 0 #8a6220}
+.btn.red{background:#6b302d;border-color:#a4584c}
+.btn.mint{background:linear-gradient(#b8f5d4,#7edf9b);color:#12301f;border:0;box-shadow:0 4px 0 #3f6b45}
+.meter{height:7px;border-radius:99px;background:#2c3b30;margin:9px 0;overflow:hidden;box-shadow:inset 0 1px 3px #000a}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#8befbd,#4fd48b);border-radius:99px}
+.meter.gold i{background:linear-gradient(90deg,#ffe684,#e8a834)}
+.meter.mint i{background:linear-gradient(90deg,#83edbd,#4fd48b)}
+.choices{display:grid;gap:8px}
+.choice{width:100%;display:flex;justify-content:space-between;gap:12px;background:#203128;border:1px solid #566958;border-radius:10px;color:#fff;padding:12px;text-align:left;cursor:pointer;font-size:12.5px;font-weight:700;transition:border-color .12s,transform .12s}
+.choice:hover{border-color:var(--gold);transform:translateX(3px)}
+.choice small{color:#bfd3bb;font:600 9.5px 'DM Mono';white-space:nowrap;align-self:center}
+.bigStat{display:flex;align-items:center;gap:10px;background:#18261e;border:1px solid #42564a;border-radius:12px;padding:12px 14px;margin:10px 0}
+.bigStat .num{font:800 20px 'DM Mono';color:#ffd66d}
+.bigStat .lbl{font:700 9px 'DM Mono';letter-spacing:1.2px;color:#a9bfa4;text-transform:uppercase}
+/* end overlay */
+#end{position:absolute;inset:0;z-index:70;background:#071410ee;display:none;place-items:center;padding:20px}
+.endbox{background:linear-gradient(160deg,#1f2e26f7,#0f1a17f7);border:1px solid #6d846e;border-radius:22px;padding:36px;max-width:480px;text-align:center;box-shadow:0 30px 80px #000d}
+.endbox h1{font-size:30px;margin:10px 0 12px;letter-spacing:-.5px}
+.endbox p{line-height:1.6;color:#bdcbbd;font-size:13.5px}
+/* boot */
+#loading{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0d1714}
+#loading .inner{text-align:center}
+#loading .mark{font-size:44px;animation:pulse 1.2s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+#loading p{font:700 11px 'DM Mono';letter-spacing:2.5px;color:#a8c5b2;margin-top:14px;text-transform:uppercase}
+@media(max-width:1100px){#president .name{max-width:140px}:root{--brand:1}}
+@media(max-width:900px){
+ #president{padding:7px 8px}#president .avatar{width:40px;height:40px;font-size:20px}
+ #president .meta .name{display:none}#president .sub{display:none}#president .lvtrack{width:84px}#president .trophy b{font-size:10px}
+ #mailBtn .ml{display:none}#mailBtn{padding:8px}
+ #resources{gap:5px}#resources .rbar{min-width:84px;padding:6px 9px;gap:6px}#resources .rbar .rv{font-size:11.5px}#resources .rbar .rl{font-size:7px;letter-spacing:.8px}#resources .rbar .ric{font-size:14px;width:18px}
+ .hpill .num{display:none}#builders{top:auto;bottom:86px;left:14px;transform:none}
+ #diploBtn .tt small{display:none}#diploBtn{padding:10px 16px}
+ #map{cursor:grab}.maptools{right:8px;gap:6px}.maptool{width:34px;height:34px;font-size:16px}
+ .cards{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ #resources .rbar:nth-child(2){display:none}
+ #builders{top:112px;bottom:auto;left:14px;right:auto}#president{left:14px}
+ #resources{top:12px;right:14px}
+ #diploBtn{padding:9px 13px}#diploBtn .ic{font-size:20px}#diploBtn .tt b{font-size:11px}
+ .iconbtn{width:44px;height:44px;font-size:18px}
+ #advanceBtn{padding:10px 13px;font-size:12px}
+ #buildBtn{width:56px;height:56px}
+}
+</style></head>
+<body>
+<div id="loading"><div class="inner"><div class="mark">◈</div><p>STATECRAFT / 2026</p></div></div>
+<div id="select"><div class="selectbox"><div class="eyebrow">◈ Statecraft · Capital Command · 2026 Scenario</div><h1>Choose your nation</h1><p>Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.</p><div class="countries" id="countries"></div></div></div>
+<main class="game" id="game">
+  <div id="map"><canvas id="world"></canvas><div class="vignette"></div></div>
+  <div class="hud" id="president"><div class="avatar" id="pAvatar">🇺🇿</div><div class="meta"><div class="role">Presidency</div><div class="name" id="pName">—</div><div class="sub mono" id="pSub">—</div><div class="lvrow"><span class="lvtext" id="pLevel">Lv. 0</span><span class="lvtrack"><span class="lvfill" id="pFill" style="width:40%"></span></span></div><div class="trophy"><span class="tc">🏆</span><b id="pApproval">—</b></div></div><button id="mailBtn" onclick="openModal('diplomacy')"><span class="ic">✉️</span><span class="ml">Diplomatic mail</span><span class="mbadge" id="mailBadge">1</span></button></div>
+  <div class="hud" id="topCenter" style="top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;pointer-events:auto">
+    <div class="hpill" id="builders"><span class="ic">🏗️</span><b>Builders</b><span class="num" id="builderCount">0/4</span></div>
+    <div class="hpill" id="shieldPill"><span class="ic">🛡️</span><b>Peace Shield</b><span class="mono" id="shieldMonths">—</span></div>
+  </div>
+  <div class="hud" id="monthChip" style="top:64px;left:50%;transform:translateX(-50%);pointer-events:none"><span class="mono" id="monthLabel" style="font-size:9px;letter-spacing:1.6px;color:#fdfbec;background:#0f1a16cc;border:1px solid #ffffff2e;border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px)">—</span></div>
+  <div class="hud" id="resources"><div class="rbar"><span class="ric">🏦</span><div class="rt"><span class="rl">Treasury</span><span class="rv" id="treasury">—</span></div></div><div class="rbar"><span class="ric">⚡</span><div class="rt"><span class="rl">Energy</span><span class="rv" id="energy">—</span></div></div><div class="rbar"><span class="ric">🛡️</span><div class="rt"><span class="rl">Military Power</span><span class="rv" id="military">—</span></div></div><div class="rbar"><span class="ric">🗳️</span><div class="rt"><span class="rl">Influence</span><span class="rv" id="influence">—</span></div></div><div id="langSwitch" role="group" aria-label="Language"><button id="langUZ" onclick="setLanguage('uz')">UZ</button><button id="langEN" onclick="setLanguage('en')">EN</button></div></div>
+  <div class="hud" id="bottomLeft"><button id="diploBtn" onclick="openModal('diplomacy')"><span class="ic">🌐</span><span class="tt"><b>Diplomacy</b><small>World · Treaties · War</small></span></button><button class="iconbtn" title="Events / Laws" onclick="openModal('laws')">📜</button><button class="iconbtn" title="Intel" onclick="openModal('crisis')">🚨<span class="bdg" id="alertBadge" style="display:none">!</span></button></div>
+  <div class="hud" id="bottomRight"><button id="buildBtn" onclick="openModal('build')">🏗️<span class="bdg" id="buildBadge" style="display:none">3</span></button><button id="advanceBtn" onclick="nextTurn()"><span id="advLabel">Advance Month</span><small id="nextDate">JAN 2026</small></button></div>
+  <div class="maptools"><button class="maptool" onclick="zoomBy(1.16)" title="Zoom in">＋</button><button class="maptool" onclick="zoomBy(.86)" title="Zoom out">−</button><button class="maptool" onclick="resetView()" title="Center">⌖</button></div>
+  <div id="shade" onclick="if(event.target===this)closeModal()"><div id="modal" role="dialog" aria-modal="true"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">Capital Command</div><h2 id="modalTitle">Build</h2></div><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+  <div id="toast"></div>
+  <div id="end"><div class="endbox"><div class="eyebrow">Term conclusion</div><h1 id="endTitle"></h1><p id="endText"></p><button class="btn gold" onclick="location.reload()">New mandate</button></div></div>
+</main>
 <script>
-// Lightweight bilingual UI dictionary; all dynamic UI text is translated as it is rendered.
+'use strict';
+/* ============================= i18n (UZ default) ============================= */
 const i18nPairs={
-'Choose your nation':'Mamlakatingizni tanlang','Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.':'Poytaxtingizni quring, xazinani boshqaring va to‘rt yillik muddatdagi inqirozlarni yengib o‘ting.','CAPITAL COMMAND / 2026':'POYTAXT BOSHQARUVI / 2026','TREASURY':'XAZINA','MILITARY':'HARBIY KUCH','POWER':'SALOHIYAT','APPROVAL':'MA’QULLASH','PUBLIC':'XALQ','STABILITY':'BARQARORLIK','STATE':'DAVLAT','GDP':'YAIM','Inflation':'Inflyatsiya','ADVANCE MONTH →':'OYNI O‘TKAZISH →','BUILD':'QURILISH','DIPLOMACY':'DIPLOMATIYA','LAWS':'QONUNLAR','INTEL':'RAZVEDKA','SITUATION REPORT':'VAZIYAT HISOBOTI','CAPITAL DEVELOPMENT':'POYTAXTNI RIVOJLANTIRISH','Foreign relations':'Tashqi aloqalar','Diplomatic desk':'Diplomatik bo‘lim','Laws & decrees':'Qonun va farmonlar','Executive authority':'Ijro hokimiyati','Build & upgrade':'Qurish va yangilash','INSPECT / UPGRADE →':'KO‘RISH / YANGILASH →','START CONSTRUCTION':'QURILISHNI BOSHLASH','MAX LEVEL':'ENG YUQORI DARAJA','AVAILABLE':'MAVJUD','COOLDOWN · 12 MONTHS':'KUTISH MUDDATI · 12 OY','Trade':'Savdo','Alliance':'Ittifoq','Sanctions':'Sanksiyalar','Aid':'Yordam','War':'Urush','Trade agreement':'Savdo bitimi','Universal healthcare':'Umumiy tibbiy sug‘urta','Technology tax cuts':'Texnologiya soliqlarini kamaytirish','National service':'Milliy xizmat','Anti-corruption commission':'Korrupsiyaga qarshi komissiya','Emergency powers':'Favqulodda vakolatlar','Infrastructure compact':'Infratuzilma dasturi','Mandate renewed':'Vakolat muddati uzaytirildi','A peaceful transfer':'Hokimiyat tinch yo‘l bilan topshirildi','Impeachment / Revolution':'Impichment / inqilob','Sovereign default':'Davlat defolti','Coup d’état':'Davlat to‘ntarishi','TERM CONCLUSION':'MUDDAT YAKUNI','NEW MANDATE':'YANGI MANDAT','Close':'Yopish','MONTH':'OY','JAN':'YAN','FEB':'FEV','MAR':'MAR','APR':'APR','MAY':'MAY','JUN':'IYN','JUL':'IYL','AUG':'AVG','SEP':'SEN','OCT':'OKT','NOV':'NOY','DEC':'DEK','North America':'Shimoliy Amerika','Central Asia':'Markaziy Osiyo','Europe':'Yevropa','East Asia':'Sharqiy Osiyo','South America':'Janubiy Amerika','West Asia':'G‘arbiy Osiyo','South Asia':'Janubiy Osiyo','Middle East':'Yaqin Sharq','West Africa':'G‘arbiy Afrika',
-'United States':'AQSh','Uzbekistan':'O‘zbekiston','Germany':'Germaniya','Japan':'Yaponiya','Brazil':'Braziliya','Turkey':'Turkiya','China':'Xitoy','United Kingdom':'Buyuk Britaniya','India':'Hindiston','South Korea':'Janubiy Koreya','Saudi Arabia':'Saudiya Arabistoni','Nigeria':'Nigeriya','🇺🇸 United States':'🇺🇸 AQSh','🇺🇿 Uzbekistan':'🇺🇿 O‘zbekiston','🇩🇪 Germany':'🇩🇪 Germaniya','🇯🇵 Japan':'🇯🇵 Yaponiya','🇧🇷 Brazil':'🇧🇷 Braziliya','🇹🇷 Turkey':'🇹🇷 Turkiya','🇨🇳 China':'🇨🇳 Xitoy','🇬🇧 United Kingdom':'🇬🇧 Buyuk Britaniya','🇮🇳 India':'🇮🇳 Hindiston','🇰🇷 South Korea':'🇰🇷 Janubiy Koreya','🇸🇦 Saudi Arabia':'🇸🇦 Saudiya Arabistoni','🇳🇬 Nigeria':'🇳🇬 Nigeriya',
-'Tashkent':'Toshkent','Samarkand':'Samarqand','Bukhara':'Buxoro','Navoi':'Navoiy','New Delhi':'Yangi Dehli','Brasília':'Brazilia','São Paulo':'San-Paulu','Rio de Janeiro':'Rio-de-Janeyro','Washington, D.C.':'Vashington','London':'London','Tokyo':'Tokio','Beijing':'Pekin','Riyadh':'Ar-Riyod','Abuja':'Abuja','Muruntau · Gold / Uranium Mine':'Muruntov · Oltin / Uran koni','Tashkent TV Tower':'Toshkent teleminorasi','Samarkand · Registan':'Samarqand · Registon','Navoi · Muruntau Gold Mine':'Navoiy · Muruntov oltin koni','Registan':'Registon','MURUNTAU · GOLD / URANIUM':'MURUNTOV · OLTIN / URAN','TASHKENT TV TOWER':'TOSHKENT TELEMINORASI','NAVOI · MURUNTAU GOLD MINE':'NAVOIY · MURUNTOV OLTIN KONI','ENERGY & OIL FIELDS':'ENERGIYA VA NEFT KONLARI','HIGH-SPEED RAIL & CHIP DISTRICT':'TEZYURAR TEMIR YO‘L VA MIKROCHIPLAR','WIND & AUTOMOTIVE CORRIDOR':'SHAMOL ENERGIYASI VA AVTOSANOAT',
-'Energy supply shock':'Energiya ta’minotidagi uzilish','Border tensions rise':'Chegarada keskinlik kuchaydi','Cost-of-living protests':'Qimmat hayotga qarshi noroziliklar','Technology investment boom':'Texnologiyaga sarmoya oqimi','Trade partnership offer':'Savdo hamkorligi taklifi','Procurement scandal':'Davlat xaridlaridagi mojaro','A disruption to regional fuel shipments threatens industrial output and household power. Cabinet seeks immediate direction.':'Mintaqaviy yoqilg‘i yetkazib berishdagi uzilish sanoat ishlab chiqarishi va xonadonlar elektr ta’minotiga tahdid solmoqda. Vazirlar Mahkamasi tezkor qaror kutmoqda.','A patrol incident along a contested frontier has raised military alert levels. Diplomats urge restraint.':'Bahsli chegara hududidagi hodisa harbiy shaylikni oshirdi. Diplomatlar vazminlikka chaqirmoqda.','Peaceful rallies have formed in the capital amid rising food prices and wage concerns.':'Oziq-ovqat narxlari va ish haqi bo‘yicha xavotirlar ortidan poytaxtda tinch namoyishlar boshlandi.','A major technology consortium offers new domestic investment, seeking favorable tax treatment.':'Yirik texnologiya konsorsiumi qulay soliq shartlari evaziga mamlakatga sarmoya kiritishni taklif qilmoqda.','A key trading partner proposes expanded market access with strategic implications.':'Muhim savdo hamkori strategik ahamiyatga ega bo‘lgan bozorga kirish taklifini bildirdi.','Investigative journalists report alleged kickbacks involving senior public officials.':'Surishtiruv jurnalistlari yuqori martabali amaldorlar ishtirokidagi ehtimoliy poraxo‘rlik haqida xabar berdi.',
-'Release strategic reserves':'Strategik zaxiralarni ishga tushirish','Subsidize household bills':'Aholi to‘lovlarini subsidiyalash','Fast-track new capacity':'Yangi quvvatlarni tezkor qurish','Open a military hotline':'Harbiy aloqa liniyasini ochish','Reinforce the frontier':'Chegarani mustahkamlash','Publicly warn the neighbor':'Qo‘shni davlatni ochiq ogohlantirish','Meet labor representatives':'Kasaba vakillari bilan uchrashish','Announce wage support':'Ish haqi bo‘yicha yordam e’lon qilish','Restrict demonstrations':'Namoyishlarni cheklash','Offer a tax incentive':'Soliq imtiyozini taklif qilish','Negotiate a national pact':'Milliy kelishuv bo‘yicha muzokara','Decline the offer':'Taklifni rad etish','Sign the agreement':'Bitimni imzolash','Seek stronger safeguards':'Kuchliroq kafolatlar talab qilish','Reject the proposal':'Taklifni rad etish','Launch independent inquiry':'Mustaqil tekshiruv boshlash','Dismiss implicated officials':'Aloqador amaldorlarni lavozimdan olish','Defend the administration':'Ma’muriyatni himoya qilish',
-'Open a military hotline':'Harbiy aloqa liniyasini ochish','GDP +0.3 · Treasury −$3B':'YAIM +0,3 · Xazina −$3 mlrd','Approval +3 · Treasury −$5B':'Ma’qullash +3 · Xazina −$5 mlrd','Approval +4 · Treasury −$5B':'Ma’qullash +4 · Xazina −$5 mlrd','Stability +3 · de-escalation':'Barqarorlik +3 · keskinlik pasayadi','Military +3 · Treasury −$3B':'Harbiy kuch +3 · Xazina −$3 mlrd','Treasury':'Xazina','Level':'Daraja','Construction time':'Qurilish muddati','Upgrade cost':'Yangilash narxi','Monthly passive':'Oylik daromad','months':'oy','month':'oy','citizens':'aholi','AVAILABLE':'MAVJUD','Build':'Qurish','Close':'Yopish',
-'Presidential Palace':'Prezident saroyi','Treasury Vault':'Davlat xazinasi','Military Base':'Harbiy baza','Tech & Industrial Hub':'Texnologiya va sanoat markazi','Power Plant':'Elektr stansiyasi','National University':'Milliy universitet','Intelligence & Security':'Razvedka va xavfsizlik','Economy & Infrastructure':'Iqtisodiyot va infratuzilma','Healthcare':'Sog‘liqni saqlash','Education':'Ta’lim','Social Welfare':'Ijtimoiy himoya','Capital Command':'Poytaxt boshqaruvi','Foreign relations desk':'Tashqi aloqalar bo‘limi','Bilateral relations · −100 to +100':'Ikki tomonlama aloqa · −100 dan +100 gacha','Select a structure to inspect its upgrade path, construction time, and monthly bonuses. Higher levels visibly expand your capital.':'Bino darajasini, qurilish muddatini va oylik foydasini ko‘rish uchun tanlang. Yuqori darajalar poytaxtni yanada rivojlantiradi.','Trade agreement signed with':'bilan savdo bitimi imzolandi','Mutual defense framework with':'bilan o‘zaro mudofaa kelishuvi tuzildi','Sanctions imposed on':'ga qarshi sanksiyalar joriy etildi','Emergency assistance reaches':'ga favqulodda yordam yetkazildi','Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.':'Aloqalar −100 (dushmanona) dan +100 (ittifoqchi) gacha baholanadi. Harakatlar kuchlar muvozanati va xazinaga ta’sir qiladi.','Expand public coverage; improves approval over time, with a sustained fiscal cost.':'Davlat tibbiy xizmatini kengaytiradi; xalq ma’qullashini oshiradi, ammo xarajatlarni ko‘paytiradi.','Lower levies for innovation firms; near-term growth boost, less revenue.':'Innovatsion kompaniyalar soliqlarini pasaytiradi; o‘sishni tezlashtiradi, tushumni kamaytiradi.','Expand conscription and reserves; strengthen military, strain public support.':'Muddatli xizmat va zaxiralarni kengaytiradi; harbiy kuchni oshirib, xalq roziligini pasaytirishi mumkin.','Independent investigators target procurement fraud; raises trust.':'Mustaqil tekshiruvchilar davlat xaridlaridagi firibgarlikni o‘rganadi va ishonchni oshiradi.','Temporary martial law increases security but risks stability and legitimacy.':'Vaqtinchalik harbiy holat xavfsizlikni kuchaytiradi, ammo barqarorlik va qonuniylikka xavf tug‘diradi.','Accelerate strategic transport and energy projects for long-run growth.':'Uzoq muddatli o‘sish uchun strategik transport va energetika loyihalarini jadallashtiradi.','Cabinet has no active crisis alert.':'Vazirlar Mahkamasida faol inqiroz signali yo‘q.','Awaiting briefing…':'Ma’lumot kutilmoqda…','Capital development':'Poytaxtni rivojlantirish','AVAILABLE':'MAVJUD','current structure':'joriy inshoot','Upgrade to Level':'Darajagacha yangilash','Construction time:':'Qurilish muddati:','Upgrade cost:':'Yangilash narxi:','Monthly passive:':'Oylik daromad:','GDP':'YAIM','Approval':'Ma’qullash','Stability':'Barqarorlik','Military':'Harbiy kuch','New mandate':'Yangi mandat','Emergency powers increase security but risk stability and legitimacy.':'Favqulodda vakolatlar xavfsizlikni kuchaytiradi, ammo barqarorlik va qonuniylikka xavf tug‘diradi.','National service':'Milliy xizmat',
-'GDP +0.3 · Inflation +0.3%':'YAIM +0,3 · Inflyatsiya +0,3%','Approval +3 · Treasury −$5B':'Ma’qullash +3 · Xazina −$5 mlrd','Stability +3 · de-escalation':'Barqarorlik +3 · keskinlik pasayadi','Military +3 · Treasury −$3B':'Harbiy kuch +3 · Xazina −$3 mlrd','Approval +2 · Stability −2':'Ma’qullash +2 · Barqarorlik −2','Approval +3 · Stability +2':'Ma’qullash +3 · Barqarorlik +2','Stability −4 · Approval −5':'Barqarorlik −4 · Ma’qullash −5','GDP +0.5 · Treasury −$2B':'YAIM +0,5 · Xazina −$2 mlrd','GDP +0.2 · Approval +2':'YAIM +0,2 · Ma’qullash +2','Treasury +$1B · GDP −0.2':'Xazina +$1 mlrd · YAIM −0,2','GDP +0.4 · Relations +10':'YAIM +0,4 · Aloqalar +10','GDP +0.1 · Stability +1':'YAIM +0,1 · Barqarorlik +1','Approval +1 · Relations −6':'Ma’qullash +1 · Aloqalar −6','Approval +3 · Stability +1':'Ma’qullash +3 · Barqarorlik +1','Stability +2 · Treasury −$1B':'Barqarorlik +2 · Xazina −$1 mlrd','Approval −4 · Stability −3':'Ma’qullash −4 · Barqarorlik −3','GDP +0.2 · Treasury −$2B':'YAIM +0,2 · Xazina −$2 mlrd','MONTHLY ECONOMIC BRIEF':'OYLIK IQTISODIY HISOBOT','DECISION':'QAROR','DIPLOMATIC CABLE':'DIPLOMATIK XABAR','EXECUTIVE DECREE':'IJRO FARMONI','PRESIDENTIAL DECISION':'PREZIDENT QARORI','National treasury':'Davlat xazinasi','military readiness':'harbiy shaylik','Approval +5, stability +2; substantial cost.':'Ma’qullash +5, barqarorlik +2; katta xarajat.','Growth +0.5; reduced revenue.':'O‘sish +0,5; tushum kamayadi.','Military +5; approval −2.':'Harbiy kuch +5; ma’qullash −2.','Approval +4, stability +4.':'Ma’qullash +4, barqarorlik +4.','Stability −8, approval −5; military +6.':'Barqarorlik −8, ma’qullash −5; harbiy kuch +6.','Growth +0.6; treasury −$5B.':'O‘sish +0,6; xazina −$5 mlrd.',
-' · MONTH ':' · OY ','CAPITAL DEVELOPMENT':'POYTAXTNI RIVOJLANTIRISH','CAPITAL COMMAND':'POYTAXT BOSHQARUVI','Classified':'Maxfiy','Current structure':'Joriy inshoot','Level':'Daraja','citizens':'aholi','Regional':'Mintaqaviy','Relations':'Aloqalar','GDP growth':'YAIM o‘sishi','inflation at':'inflyatsiya','Treasury':'xazina','approval':'ma’qullash','stability':'barqarorlik','military':'harbiy kuch','decision':'qaror','crisis':'inqiroz','Crisis response':'Inqirozga javob','Cabinet':'Vazirlar Mahkamasi','president':'prezident','presidential':'prezidentlik','administration':'ma’muriyat','construction':'qurilish','Upgrade':'Yangilash','Enact decree':'Farmonni qabul qilish','ENACT DECREE · 12-MO COOLDOWN':'FARMONNI QABUL QILISH · 12 OYLIK KUTISH','MONTHLY ECONOMIC BRIEF:':'OYLIK IQTISODIY HISOBOT:','DECISION:':'QAROR:','DIPLOMATIC CABLE:':'DIPLOMATIK XABAR:','EXECUTIVE DECREE:':'IJRO FARMONI:','PRESIDENTIAL DECISION:':'PREZIDENT QARORI:','Markets open cautiously as the president takes office.':'Prezident lavozimga kirishar ekan, bozorlar ehtiyotkorlik bilan ish boshladi.','Cabinet begins implementation immediately.':'Vazirlar Mahkamasi ijroni darhol boshlaydi.','draws reaction across the political spectrum.':'siyosiy maydonda turli munosabatlarga sabab bo‘ldi.','remains under a 12-month cooldown.':'12 oylik kutish davrida.','Treasury lacks available funds.':'Xazinada yetarli mablag‘ yo‘q.','Not enough treasury to authorize this action.':'Bu harakatni tasdiqlash uchun xazina mablag‘i yetarli emas.','Insufficient treasury for this construction project.':'Ushbu qurilish loyihasi uchun xazina mablag‘i yetarli emas.','This decree is still on its 12-month cooldown.':'Bu farmon uchun 12 oylik kutish muddati hali tugamagan.','You survived the four-year term and secured re-election.':'Siz to‘rt yillik muddatni yakunlab, qayta saylandingiz.','Voters chose a new direction at the end of your term.':'Muddat yakunida saylovchilar yangi yo‘lni tanladilar.','Public approval collapsed below 15%; the administration has lost its mandate.':'Xalq ma’qullashi 15 foizdan tushdi; ma’muriyat o‘z vakolatini yo‘qotdi.','Political stability reached zero. Constitutional government is suspended.':'Siyosiy barqarorlik nolga tushdi. Konstitutsiyaviy boshqaruv to‘xtatildi.','Debt has spiraled beyond the sustainable limit.':'Davlat qarzi barqaror chegaradan oshib ketdi.','Trade agreement signed with':'bilan savdo bitimi imzolandi','opens new market access.':'yangi bozor eshiklarini ochdi.','Defense pact with':'bilan mudofaa bitimi tuzildi','strengthens deterrence.':'to‘xtatuvchi salohiyatni oshirdi.','Sanctions imposed on':'ga nisbatan sanksiyalar joriy etildi','bilateral relations sharply deteriorate.':'ikki tomonlama aloqalarni keskin yomonlashtirdi.','Foreign aid delivered to':'ga xorijiy yordam yetkazildi','diplomatic goodwill rises.':'diplomatik ishonchni oshirdi.','Forces prevail in conflict with':'bilan mojaroda kuchlarimiz g‘alaba qozondi','but losses strain stability.':'ammo yo‘qotishlar barqarorlikka bosim qildi.','Campaign against':'ga qarshi harbiy amaliyot','suffers a major defeat; national stability falters.':'yirik mag‘lubiyatga uchradi; mamlakat barqarorligiga putur yetdi.','upgraded to Level':'darajagacha ko‘tarildi','New productive capacity commissioned.':'Yangi ishlab chiqarish quvvati ishga tushdi.','begins implementation.':'ijroni boshladi.','Monthly economic brief:':'Oylik iqtisodiy hisobot:','GDP growth':'YAIM o‘sishi','inflation':'inflyatsiya','Treasury records a monthly surplus':'Xazina oylik profitsit qayd etdi','posts a monthly deficit':'oylik taqchillik qayd etdi','Construction time:':'Qurilish muddati:','Upgrade cost:':'Yangilash narxi:','Monthly passive:':'Oylik daromad:','DECISION:':'QAROR:'
+'Choose your nation':'Mamlakatni tanlang','Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.':'Poytaxtni quring, xazinani muvozanatlashtirib, to‘rt yillik mandat davomida inqirozlarni enging.','STATECRAFT':'STATECRAFT','CAPITAL COMMAND':'POYTAXT BOSHQARUVI','CAPITAL COMMAND / 2026':'POYTAXT BOSHQARUVI / 2026','Statecraft · Capital Command · 2026 Scenario':'Statecraft · Poytaxt boshqaruvi · 2026 stsenariyasi',
+'President':'Prezident','Presidency':'Prezidentlik','Level':'Daraja','Approval':'Ma’qullash','Approval Rating':'Ma’qullash reytingi','Diplomatic mail':'Diplomatik xat','Builders':'Quruvchi','Peace Shield':'Tinchlik qalqoni','Treasury':'Xazina','Energy':'Energiya','Military Power':'Harbiy kuch','Influence':'Nufuz','Advance Month':'Keyingi oy','Build / Shop':'Qurish / Do‘kon','Diplomacy':'Diplomatiya','Events':'Voqealar','Laws':'Qonunlar','Intel':'Razvedka','Upgrade':'Yangilash','To‘la!':'To‘la!','Full!':'To‘la!','Start':'Boshlash','Start construction':'Qurilishni boshlash','Construction':'Qurilish','Monthly passive':'Oylik daromad','Construction time':'Qurilish muddati','Upgrade cost':'Yangilash narxi','MAX LEVEL':'ENG YUQORI DARAJA','INSPECT':'KO‘RIK','Available':'MAVJUD','nation':'mamlakat','capital':'poytaxt','citizens':'aholi','GDP':'YAIM','Inflation':'Inflyatsiya','Debt':'Qarz','month':'oy','months':'oy','week':'hafta','year':'yil','years':'yil','of':'dan','/ 10':'/ 10','LVL':'DARAJA',
+'Builders active':'Faol quruvchi','Peace Shield:':'Tinchlik qalqoni:','Monthly construction queue':'Oylik qurilish navbati','Active builders':'Faol quruvchilar','Builders used':'Quruvchilardan foydalanilmoqda','Upgrade path':'Yangilash yo‘li','Tentative':'Reja','Time':'Muddat','Cost':'Narx','Bonus':'Bonus','Income':'Daromad','Region':'Mintaqa','Population':'Aholi','Cities':'Shaharlar','Start':'Boshlash','End':'Yakun','Government':'Hukumat','Cabinet':'Vazirlar Mahkamasi','The president':'Prezident','Administrative order':'Ijro buyrug‘i','Executive authority':'Ijro hokimiyati','Foreign relations':'Tashqi aloqalar','Diplomatic desk':'Diplomatik bo‘lim','Laws & decrees':'Qonun va farmonlar','Build & upgrade':'Qurish va yangilash','INSPECT / UPGRADE':'KO‘RISH / YANGILASH','Current structure':'Joriy inshoot','Construction time:':'Qurilish muddati:','Upgrade cost:':'Yangilash narxi:','Monthly passive:':'Oylik daromad:','Trade agreement signed with':'Bilan savdo bitimi imzolandi','Mutual defense framework with':'Bilan o‘zaro mudofaa kelishuvi tuzildi','Sanctions imposed on':'ga qarshi sanksiyalar joriy etildi','Emergency assistance reaches':'ga favqulodda yordam yetkazildi','Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.':'Aloqalar −100 (dushmanona) dan +100 (ittifoqchi) gacha o‘zgaradi. Harakatlar kuch muvozanati va xazinaga ta’sir qiladi.','Universal healthcare':'Umumiy tibbiy sug‘urta','Technology tax cuts':'Texnologiyaga soliqlarini kamaytirish','National service':'Milliy xizmat','Anti-corruption commission':'Korrupsiyaga qarshi komissiya','Emergency powers':'Favqulodda vakolatlar','Infrastructure compact':'Infratuzilma dasturi','Mandate renewed':'Vakolat muddati uzaytirildi','A peaceful transfer':'Hokimiyat tinch yo‘l bilan topshirildi','Impeachment / Revolution':'Impichment / inqilob','Sovereign default':'Davlat defolti','Coup d’état':'Davlat to‘ntarishi','TERM CONCLUSION':'MUDDAT YAKUNI','NEW MANDATE':'YANGI MANDAT','Close':'Yopish','MONTH':'OY','JAN':'YAN','FEB':'FEV','MAR':'MRT','APR':'APR','MAY':'MAY','JUN':'IYN','JUL':'IYL','AUG':'AVG','SEP':'SEN','OCT':'OKT','NOV':'NOY','DEC':'DEK',
+'North America':'Shimoliy Amerika','Central Asia':'Markaziy Osiyo','Europe':'Yevropa','East Asia':'Sharqiy Osiyo','South America':'Janubiy Amerika','West Asia':'G‘arbiy Osiyo','South Asia':'Janubiy Osiyo','Middle East':'Yaqin Sharq','West Africa':'G‘arbiy Afrika',
+'Tashkent':'Toshkent','Samarkand':'Samarqand','Bukhara':'Buxoro','Navoi':'Navoiy','New Delhi':'Yangi Dehli','Brasília':'Braziliya','São Paulo':'San-Paulu','Rio de Janeiro':'Rio-de-Janeyro','Washington, D.C.':'Vashington','New York':'Nyu-York','Los Angeles':'Los-Anjeles','Chicago':'Lyukava','London':'London','Manchester':'Manchester','Edinburgh':'Edinburg','Birmingham':'Birmingham','Tokyo':'Tokio','Osaka':'Osak','Kyoto':'Kyotu','Nagoya':'Nagoya','Beijing':'Pekin','Shanghai':'Sanghai','Shenzhen':'Shenzhen','Chengdu':'Chengdu','Riyadh':'Ar-Riyod','Jeddah':'Djedda','Dammam':'Dammam','NEOM':'NEOM','Abuja':'Abuja','Lagos':'Lagos','Kano':'Kano','Port Harcourt':'Port-Harcourt','Berlin':'Berlin','Hamburg':'Gamburg','Munich':'Myunxen','Frankfurt':'Frankfur','Ankara':'Anqora','Istanbul':'Istambul','Izmir':'Izmir','Antalya':'Antalya','Boston':'Boston','Houston':'Houston','Las Vegas':'Las-Vegas','San Francisco':'San-Fransisko','Seoul':'Seoul','Busan':'Busan','Incheon':'Incheon','Daejeon':'Daejon','Manaus':'Manaus','Mumbai':'Mumbaj','Bengaluru':'Bengaluru','Hyderabad':'GHyderabad','White City':'Ak-Shahar',
+'United States':'AQSh','Uzbekistan':'O‘zbekiston','Germany':'Germaniya','Japan':'Yaponiya','Brazil':'Braziliya','Turkey':'Turkiya','China':'Xitoy','United Kingdom':'Buyuk Britaniya','India':'Hindiston','South Korea':'Janubiy Koreya','Saudi Arabia':'Saudiya Arabistoni','Nigeria':'Nigeriya',
+'🇺🇸 United States':'🇺🇸 AQSh','🇺🇿 Uzbekistan':'🇺🇿 O‘zbekiston','🇩🇪 Germany':'🇩🇪 Germaniya','🇯🇵 Japan':'🇯🇵 Yaponiya','🇧🇷 Brazil':'🇧🇷 Braziliya','🇹🇷 Turkey':'🇹🇷 Turkiya','🇨🇳 China':'🇨🇳 Xitoy','🇬🇧 United Kingdom':'🇬🇧 Buyuk Britaniya','🇮🇳 India':'🇮🇳 Hindiston','🇰🇷 South Korea':'🇰🇷 Janubiy Koreya','🇸🇦 Saudi Arabia':'🇸🇦 Saudiya Arabistoni','🇳🇬 Nigeria':'🇳🇬 Nigeriya',
+'Presidential Palace':'Prezident saroyi','Central Bank & Gold Vault':'Markaziy bank va oltin zaxiralar','Residential & Parks':'Turar-joy va parklar','Industrial Zone':'Sanoat zonasi','Power Plant':'Elektr stansiyasi','Military & Defense Complex':'Harbiy-mudofaa kompleksi','National University':'Milliy universitet','Skyscraper District':'Shisha ofis binolari',
+'Executive administration and institutional capacity.':'Ijro hokimiyati va institutik salohiyat.',
+'Fiscal reserves and financial stability.':'Moliyaviy zaxiralar va moliyaviy barqarorlik.',
+'Homes, parks and solar energy.':'Uylar, parklar va quyosh energiyasi.',
+'Country-specific industrial complex.':'Mamlakatga xos sanoat kompleksi.',
+'Baseline electricity for the capital.':'Poytaxt uchun asosiy elektr ta’minoti.',
+'Defense, reconnaissance and deterrence.':'Mudofaa, qidiruv va to‘xtatuvchi salohiyat.',
+'Research, human capital and talent.':'Tadqiqot, inson kapitali va iste’dod.',
+'Students and labs, campus and spire.':'Talabalar va laboratoriyalar, kampus va shpat.',
+'Transport and high-tech offices.':'Transport va yuqori texnologiyalar.',
+'Municipal buildings and gardens.':'Munitsipal inshootlar va bog‘lar.',
+'ENERGY & OIL FIELDS':'ENERGIYA VA NEFT KONLARI','HIGH-SPEED RAIL & CHIP DISTRICT':'TEZ YURAK CHIP ZONASI','WIND & AUTOMOTIVE CORRIDOR':'SHAMOLVA VA AUTOMOTOTIV LOKAL','MURUNTOV · GOLD / URANIUM':'MURUNTOV · OLTIN / URAN','ELECTRICITY & COGENERATION':'ELEKTR ENERGIYASI VA KOGENERATSIYA','MILITARY & DEFENSE':'HARBIY-MUDAAFA','UNIVERSITY CAMPUS':'UNIVERSITET KAMPUSI','FINANCIAL DISTRICT':'MOLIYA ZONASI','RESIDENTIAL DISTRICT':'TURAR-JOY ZONASI',
+'RAFIDH':'RAFIDH',
+'Trade':'Savdo','Alliance':'Ittifoq','Sanctions':'Sanksiyalar','Aid':'Yordam','War':'Urush','Trade agreement':'Savdo bitimi','Defense pact':'Mudofaa bitimi','Emergency aid':'Favqulodda yordam','War with':'Bilan urush',
+'Government':'Hukumat','Civil order':'Fuqarolik tartibi','Diplomatic office':'Diplomatik bo‘lim','Presidency office':'Prezidentlik bo‘limi',
+'Executive decree':'Ijro farmoni','Law':'Qonun','Decree':'Farmon','Stability':'Barqarorlik','Military power':'Harbiy kuch','Growth':'O‘sish','Treasury −$5B':'Xazina −$5 mlrd','Treasury −$3B':'Xazina −$3 mlrd','Treasury −$2B':'Xazina −$2 mlrd','Treasury +$1B':'Xazina +$1 mlrd','Treasury −$1B':'Xazina −$1 mlrd',
+'Approval +5':'Ma’qullash +5','Approval +4':'Ma’qullash +4','Approval +3':'Ma’qullash +3','Approval +2':'Ma’qullash +2','Approval +1':'Ma’qullash +1','Approval −2':'Ma’qullash −2','Approval −4':'Ma’qullash −4','Approval −5':'Ma’qullash −5','Approval −13':'Ma’qullash −13','Approval −3':'Ma’qullash −3',
+'Stability +2':'Barqarorlik +2','Stability +3':'Barqarorlik +3','Stability +1':'Barqarorlik +1','Stability −2':'Barqarorlik −2','Stability −4':'Barqarorlik −4','Stability −8':'Barqarorlik −8','Stability −12':'Barqarorlik −12','Stability −26':'Barqarorlik −26',
+'Military +2':'Harbiy kuch +2','Military +3':'Harbiy kuch +3','Military +5':'Harbiy kuch +5','Military +6':'Harbiy kuch +6','Military +8':'Harbiy kuch +8','Military −8':'Harbiy kuch −8','Military −21':'Harbiy kuch −21','Military +4':'Harbiy kuch +4',
+'GDP +0.5':'YAIM +0,5','GDP +0.4':'YAIM +0,4','GDP +0.3':'YAIM +0,3','GDP +0.2':'YAIM +0,2','GDP +0.1':'YAIM +0,1','GDP +0.6':'YAIM +0,6','GDP +0.15':'YAIM +0,15','GDP +0.1%':'YAIM +0,1%','GDP −0.2':'YAIM −0,2',
+'Relations +10':'Aloqalar +10','Relations +12':'Aloqalar +12','Relations +18':'Aloqalar +18','Relations +22':'Aloqalar +22','Relations −6':'Aloqalar −6','Relations −23':'Aloqalar −23',
+'Inflation +0.3%':'Inflyatsiya +0,3%','Approval +5, stability +2':'Ma’qullash +5, barqarorlik +2',
+'Release strategic reserves':'Strategik zaxiralarni ishga tushirish','Subsidize household bills':'Aholi to‘lovlarini subsidiyalash','Fast-track new capacity':'Yangi quvvatlarni tezkor qurish','Open a military hotline':'Harbiy aloqa liniyasini ochish','Subsidize household bills':'Aholi to‘lovlarini subsidiyalash','Reinforce the frontier':'Chegarani mustahkamlash','Publicly warn the neighbor':'Qo‘shni davlatni ochiq ogohlantirish','Meet labor representatives':'Kasaba vakillari bilan uchrashish','Announce wage support':'Ish haqi bo‘yicha yordam e’lon qilish','Restrict demonstrations':'Namoyishlarni cheklash','Offer a tax incentive':'Soliq imtiyozini taklif qilish','Negotiate a national pact':'Milliy kelishuv bo‘yicha muzokara','Decline the offer':'Taklifni rad etish','Sign the agreement':'Bitimni imzolash','Seek stronger safeguards':'Kuchliroq kafolatlar talab qilish','Reject the proposal':'Taklifni rad etish','Launch independent inquiry':'Mustaqil tekshiruv boshlash','Dismiss implicated officials':'Aloqador amaldorlarni lavozimdan olish','Defend the administration':'Ma’muriyatni himoya qilish',
+'Energy supply shock':'Energiya ta’minotidagi uzilish','A disruption to regional fuel shipments threatens industrial output and household power. Cabinet seeks immediate direction.':'Mintaqaviy yoqilg‘i yetkazib berishdagi uzilish sanoat ishlab chiqarishi va xonadonlar elektr ta’minotiga tahdid solmoqda. Vazirlar Mahkamasi tezkor qaror kutmoqda.',
+'Border tensions rise':'Chegarada keskinlik kuchaydi','A patrol incident along a contested frontier has raised military alert levels. Diplomats urge restraint.':'Bahsli chegara hududidagi hodisa harbiy shaylikni oshirdi. Diplomatlar vazminlikka chaqirmoqda.',
+'Cost-of-living protests':'Qimmat hayotga qarshi noroziliklar','Peaceful rallies have formed in the capital amid rising food prices and wage concerns.':'Oziq-ovqat narxlari va ish haqi bo‘yicha xavotirlar ortidan poytaxtda tinch namoyishlar boshlandi.',
+'Technology investment boom':'Texnologiyaga sarmoya oqimi','A major technology consortium offers new domestic investment, seeking favorable tax treatment.':'Yirik texnologiya konsorsiumi qulay soliq shartlari evaziga mamlakatga sarmoya kiritishni taklif qilmoqda.',
+'Trade partnership offer':'Savdo hamkorligi taklifi','A key trading partner proposes expanded market access with strategic implications.':'Muhim savdo hamkori strategik ahamiyatga ega bo‘lgan bozorga kirish taklifini bildirdi.',
+'Procurement scandal':'Davlat xaridlaridagi mojaro','Investigative journalists report alleged kickbacks involving senior public officials.':'Surishtiruv jurnalistlari yuqori martabali amaldorlar ishtirokidagi ehtimoliy poraxo‘rlik haqida xabar berdi.',
+'SITUATION REPORT':'VAZIYAT HISOBOTI','URGENT':'SHIFTLI','Capital Command':'Poytaxt boshqaruvi','NATION':'MAMLAKAT','New mandate':'Yangi mandat',
+'The invested nation':'Sarmoyador mamlakat','Total citizens':'Umumiy aholi','GDP growth':'YAIM o‘sishi','inflation at':'inflyatsiya','Treasury':'xazina','approval':'ma’qullash','stability':'barqarorlik','military':'harbiy kuch','decision':'qaror','crisis':'inqiroz','Crisis response':'Inqirozga javob','president':'prezident','presidential':'prezidentlik','administration':'ma’muriyat','construction':'qurilish','months':'oy','month':'oy','citizens':'aholi','Regional':'Mintaqaviy','Relations':'Aloqalar','During construction':'Qurilish davrida','Ready':'Tayyor','Upgrading':'Yangilanmoqda','Under construction':'Qurilishda','completes':'tugadi','upgraded to Level':'darajagacha ko‘tarildi','New productive capacity commissioned.':'Yangi ishlab chiqarish quvvati ishga tushdi.','begins implementation.':'ijroni boshladi.','Monthly economic brief:':'Oylik iqtisodiy hisobot:','surplus':'profitsit','deficit':'taqchillik','MONTHLY ECONOMIC BRIEF':'OYLIK IQTISODIY HISOBOT','DECISION':'QAROR','DIPLOMATIC CABLE':'DIPLOMATIK XABAR','EXECUTIVE DECREE':'IJRO FARMONI','PRESIDENTIAL DECISION':'PREZIDENT QARORI','NATIONAL SERVICE':'MILLIY XIZMAT',
+'Market(s)':'Bozorlar','Markets open cautiously as the president takes office.':'Prezident lavozimga kirishar ekan, bozorlar ehtiyotkorlik bilan ish boshladi.','Cabinet begins implementation immediately.':'Vazirlar Mahkamasi ijroni darhol boshlaydi.','draws reaction across the political spectrum.':'siyosiy maydonda turli munosabatlarga sabab bo‘ldi.','remains under a 12-month cooldown.':'12 oylik kutish davrida.','Treasury lacks available funds.':'Xazinada yetarli mablag‘ yo‘q.','Not enough treasury to authorize this action.':'Bu harakatni tasdiqlash uchun xazina mablag‘i yetarli emas.','Insufficient treasury for this construction project.':'Ushbu qurilish loyihasi uchun xazina mablag‘i yetarli emas.','This decree is still on its 12-month cooldown.':'Bu farmon chiqarilgan 12 oy yetarli emas.','You survived the four-year term and secured re-election.':'Siz to‘rt yillik muddatni yakunlab, qayta saylandingiz.','Voters chose a new direction at the end of your term.':'Muddat yakunida saylovchilar yangi yo‘lni tanladilar.','Public approval collapsed below 15%; the administration has lost its mandate.':'Xalq ma’qullashi 15 foizdan tushdi; ma’muriyat o‘z vakolatini yo‘qotdi.','Political stability reached zero. Constitutional government is suspended.':'Siyosiy barqarorlik nolga tushdi. Konstitutsiyaviy boshqaruv to‘xtatildi.','Debt has spiraled beyond the sustainable limit.':'Davlat qarzi barqaror chegaradan oshib ketdi.','Trade agreement signed with':'Bilan savdo bitimi imzolandi','opens new market access.':'yangi bozor eshiklarini ochdi.','Defense pact with':'Bilan mudofaa bitimi tuzildi','strengthens deterrence.':'to‘xtatuvchi salohiyatni oshirdi.','Sanctions imposed on':'ga nisbatan sanksiyalar joriy etildi','bilateral relations sharply deteriorate.':'ikki tomonlama aloqalarni keskin yomonlashtirdi.','Foreign aid delivered to':'ga xorijiy yordam yetkazildi','diplomatic goodwill rises.':'diplomatik ishonchni oshirdi.','Forces prevail in conflict with':'bilan mojaroda kuchlarimiz g‘alaba qozondi','but losses strain stability.':'ammo yo‘qotishlar barqarorlikka bosim qildi.','Campaign against':'ga qarshi harbiy amaliyot','suffers a major defeat; national stability falters.':'yirik mag‘lubiyatga uchradi; mamlakat barqarorligiga putur yetdi.','upgraded to Level':'darajagacha ko‘tarildi','New productive capacity commissioned.':'Yangi ishlab chiqarish quvvati ishga tushdi.','begins implementation.':'ijroni boshladi.','Monthly economic brief:':'Oylik iqtisodiy hisobot:','GDP growth':'YAIM o‘sishi','inflation at':'inflyatsiya','Treasury records a monthly surplus':'Xazina oylik profitsit qayd etdi','posts a monthly deficit':'oylik taqchillik qayd etdi','Construction time:':'Qurilish muddati:','Upgrade cost:':'Yangilash narxi:','Monthly passive:':'Oylik daromad:','DECISION:':'QAROR:','THE EXECUTIVE DESK':'IJRO BOSHKARUV MARKZI','THE DIPLOMATIC DESK':'DIPLOMATIK BO‘LIM','THE BUILDING':'INSHOOT','THE INTELLIGENCE DESK':'RAZVEDKA BO‘LIMI','THE EXECUTIVE':'IJRO KENGASHI','Awaiting briefing…':'Ma’lumot kutilmoqda…','Cabinet has no active crisis alert.':'Vazirlar Mahkamasida faol inqiroz signali yo‘q.','Approval +5, stability +2; substantial cost.':'Ma’qullash +5, barqarorlik +2; katta xarajat.','Growth +0.5; reduced revenue.':'O‘sish +0,5; tushum kamayadi.','Military +5; approval −2.':'Harbiy kuch +5; ma’qullash −2.','Approval +4, stability +4.':'Ma’qullash +4, barqarorlik +4.','Stability −8, approval −5; military +6.':'Barqarorlik −8, ma’qullash −5; harbiy kuch +6.','Growth +0.6; treasury −$5B.':'O‘sish +0,6; xazina −$5 mlrd.','Emergency powers increase security but risk stability and legitimacy.':'Favqulodda vakolatlar xavfsizlikni kuchaytiradi, ammo barqarorlik va qonuniylikka xavf tug‘diradi.',
+'Summary stats':'Xulosaviy ko‘rsatkichlar','Treasury vault status':'Xazina holati','Fiscal rating':'Moliyaviy rating','Public sentiment':'Xalq kayfiyati','Defense posture':'Mudofaa holati','Expansion level':'Kengayish darajasi',
+'Insufficient treasury for this upgrade path.':'Ushbu yangilash yo‘li uchun xazina yetarli emas.','No space available in the construction queue.':'Qurilish navbatida bo‘sh joy yo‘q.','Construction starts in this month.':'Qurilish shu oy boshlanadi.','The Ministry of Finance approves your request.':'Moliya vazirligi arizangizni tasdiqladi.','Construction queue is full.':'Qurilish navbati to‘la.','Building is at its maximum level.':'Inshoot eng yuqori darajaga yetdi.','Tap a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun bino ustiga bosing.','Tap any building to view its construction path.':'Qurilish yo‘lini ko‘rish uchun istalgan binoga teging.','Select a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun binoni tanlang.','Nation is waiting.':'Vatan kutmoqda.','Decide and advance the month.':'Qaror qabul qiling va oyni o‘tkazing.','Year 2026':'2026-yil','Capital control room':'Poytaxt boshqaruv xonasi','Tap building':'Binoga teging','tap and view':'tegin va ko‘r','Tap a building to inspect its upgrade path, construction time and monthly bonuses.':'Yangilash yo‘li, qurilish muddati va oylik foydasini ko‘rish uchun binoni tanlang.','Selected':'Tanlangan','Upgrade to Level':'Darajagacha yangilash','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','— CONSTRUCTING —':'— QURILISHDAGI —','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','SERVE':'XIZMAT','Advisor Desk':'Maslahatchi mas’ul','Liaison Office':'Aloqalar bo‘limi','Commission':'Komissiya','Services':'Xizmatlar','Archives':'Arxiv','Meeting hall':'To‘plashib turish zali','Power':'Energiya','Materials':'Materiallar','Electricity':'Elektr energiyasi','Instrument':'Asbob','Strategic reserves':'Strategik zaxiralar'
 };
 const i18nReverse=Object.fromEntries(Object.entries(i18nPairs).map(([en,uz])=>[uz,en]));
 const i18nFolded={uz:Object.fromEntries(Object.entries(i18nPairs).map(([en,uz])=>[en.toLowerCase(),uz])),en:Object.fromEntries(Object.entries(i18nReverse).map(([uz,en])=>[uz.toLowerCase(),en]))};
 let uiLanguage=localStorage.getItem('statecraft-language')||'uz';
 function translateText(value){
-  const raw=String(value),trim=raw.trim();if(!trim)return raw;
+  const raw=String(value),trim=raw.trim();
+  if(!trim)return raw;
   const map=uiLanguage==='uz'?i18nPairs:i18nReverse,folded=i18nFolded[uiLanguage];
-  const exact=map[trim]??folded[trim.toLowerCase()];if(exact!==undefined)return raw.replace(trim,exact);
+  const exact=map[trim]??folded[trim.toLowerCase()];
+  if(exact!==undefined)return raw.replace(trim,exact);
   let result=raw;
   Object.entries(map).sort((a,b)=>b[0].length-a[0].length).forEach(([source,target])=>{
     if(!source||source.length<3)return;
     const escaped=source.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     const left=/^[\p{L}\p{N}]/u.test(source)?'(?<![\\p{L}\\p{N}])':'';
     const right=/[\p{L}\p{N}]$/u.test(source)?'(?![\\p{L}\\p{N}])':'';
-    result=result.replace(new RegExp(left+escaped+right,'giu'),target);
+    try{result=result.replace(new RegExp(left+escaped+right,'giu'),target)}catch(e){}
   });
   return result;
 }
-function translateTree(root=document.body){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode()))node.nodeValue=translateText(node.nodeValue);if(root.querySelectorAll)root.querySelectorAll('[title],[aria-label]').forEach(el=>{if(el.title)el.title=translateText(el.title);if(el.getAttribute('aria-label'))el.setAttribute('aria-label',translateText(el.getAttribute('aria-label')));});}
-function setLanguage(language){uiLanguage=language==='en'?'en':'uz';localStorage.setItem('statecraft-language',uiLanguage);document.documentElement.lang=uiLanguage;document.getElementById('langUZ')?.classList.toggle('active',uiLanguage==='uz');document.getElementById('langEN')?.classList.toggle('active',uiLanguage==='en');translateTree();if(window.refreshThreeLabels)window.refreshThreeLabels();}
+function translateTree(root=document.body){
+  if(!root)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode()))node.nodeValue=translateText(node.nodeValue);
+  if(root.querySelectorAll)root.querySelectorAll('[title],[aria-label]').forEach(el=>{if(el.title)el.title=translateText(el.title);if(el.getAttribute('aria-label'))el.setAttribute('aria-label',translateText(el.getAttribute('aria-label')));});
+}
+function setLanguage(language){
+  uiLanguage=language==='en'?'en':'uz';
+  localStorage.setItem('statecraft-language',uiLanguage);
+  document.documentElement.lang=uiLanguage;
+  document.getElementById('langUZ')?.classList.toggle('active',uiLanguage==='uz');
+  document.getElementById('langEN')?.classList.toggle('active',uiLanguage==='en');
+  translateTree();
+  if(typeof refreshLabels==='function')refreshLabels();
+  updateHUD();
+}
 function toggleLanguage(){setLanguage(uiLanguage==='uz'?'en':'uz');}
-window.translateText=translateText;window.getUiLanguage=()=>uiLanguage;
-const i18nObserver=new MutationObserver(records=>records.forEach(record=>{if(record.type==='characterData')record.target.nodeValue=translateText(record.target.nodeValue);else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translateText(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);});}));
+window.translateText=translateText;window.getUiLanguage=()=>uiLanguage;window.setLanguage=setLanguage;
+const i18nObserver=new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==='characterData')record.target.nodeValue=translateText(record.target.nodeValue);
+  else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translateText(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);});
+}));
 i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-window.addEventListener('DOMContentLoaded',()=>setLanguage(uiLanguage));
-setTimeout(()=>setLanguage(uiLanguage),0);
-
+/* ============================= Data ============================= */
 const nations=[
-{n:'United States',f:'🇺🇸',region:'North America',gdp:27360,treasury:920,pop:334,m:93,s:79,a:58,inf:3.1,debt:35000,cities:['Washington, D.C.','New York','Los Angeles','Chicago'],levels:[8,8,7,8,7,8]},
-{n:'Uzbekistan',f:'🇺🇿',region:'Central Asia',gdp:115,treasury:22,pop:37,m:50,s:73,a:66,inf:8.2,debt:35,cities:['Tashkent','Samarkand','Bukhara','Navoi'],levels:[4,3,3,3,3,4]},
-{n:'Germany',f:'🇩🇪',region:'Europe',gdp:4600,treasury:190,pop:84,m:66,s:84,a:55,inf:2.4,debt:2800,cities:['Berlin','Hamburg','Munich','Frankfurt'],levels:[7,6,7,7,6,7]},
-{n:'Japan',f:'🇯🇵',region:'East Asia',gdp:4200,treasury:440,pop:123,m:73,s:86,a:60,inf:2.7,debt:9000,cities:['Tokyo','Osaka','Kyoto','Nagoya'],levels:[7,6,7,7,7,7]},
-{n:'Brazil',f:'🇧🇷',region:'South America',gdp:2200,treasury:84,pop:216,m:62,s:64,a:50,inf:4.5,debt:1600,cities:['Brasília','São Paulo','Rio de Janeiro','Manaus'],levels:[4,4,4,4,3,4]},
-{n:'Turkey',f:'🇹🇷',region:'West Asia',gdp:1350,treasury:48,pop:86,m:76,s:61,a:47,inf:32,debt:500,cities:['Ankara','Istanbul','Izmir','Antalya'],levels:[4,5,4,4,4,4]},
-{n:'China',f:'🇨🇳',region:'East Asia',gdp:18500,treasury:860,pop:1408,m:98,s:82,a:74,inf:0.5,debt:14500,cities:['Beijing','Shanghai','Shenzhen','Chengdu'],levels:[8,8,8,9,8,8]},
-{n:'United Kingdom',f:'🇬🇧',region:'Europe',gdp:3500,treasury:160,pop:69,m:72,s:77,a:52,inf:3.0,debt:3200,cities:['London','Manchester','Edinburgh','Birmingham'],levels:[7,6,7,7,6,7]},
-{n:'India',f:'🇮🇳',region:'South Asia',gdp:4100,treasury:145,pop:1430,m:85,s:69,a:61,inf:4.8,debt:3100,cities:['New Delhi','Mumbai','Bengaluru','Hyderabad'],levels:[6,5,5,6,5,6]},
-{n:'South Korea',f:'🇰🇷',region:'East Asia',gdp:1900,treasury:95,pop:52,m:82,s:80,a:57,inf:2.5,debt:1100,cities:['Seoul','Busan','Incheon','Daejeon'],levels:[7,6,7,7,6,7]},
-{n:'Saudi Arabia',f:'🇸🇦',region:'Middle East',gdp:1100,treasury:320,pop:36,m:81,s:85,a:72,inf:2.1,debt:300,cities:['Riyadh','Jeddah','Dammam','NEOM'],levels:[6,5,5,6,5,6]},
-{n:'Nigeria',f:'🇳🇬',region:'West Africa',gdp:253,treasury:14,pop:229,m:55,s:49,a:44,inf:24,debt:110,cities:['Abuja','Lagos','Kano','Port Harcourt'],levels:[2,2,2,2,1,2]}];
-const kinds=[['Presidential Palace','palace','🏛️'],['Treasury Vault','tower','🏦'],['Military Base','tower','🛡️'],['Tech & Industrial Hub','factory','⚙️'],['Power Plant','factory','⚡'],['National University','university','🎓']];let S=null,turn=0,buildings=[],relations={},evt=0,seenAlert=true,news=[],scale=1,drag=null,audio;const $=id=>document.getElementById(id);const crises=[
+{n:'Uzbekistan',f:'🇺🇿',region:'Central Asia',gdp:115,treasury:22,pop:37,m:50,s:73,a:66,inf:8.2,debt:35,flag:['#2251b8','#ffffff','#3a9b4e'],cities:['Tashkent','Samarkand','Bukhara','Navoi'],levels:[4,3,3,3,3,4]},
+{n:'United States',f:'🇺🇸',region:'North America',gdp:27360,treasury:920,pop:334,m:93,s:79,a:58,inf:3.1,debt:35000,flag:['#b22234','#ffffff','#3c3b6e'],cities:['Washington, D.C.','New York','Los Angeles','Chicago'],levels:[8,8,7,8,7,8]},
+{n:'Germany',f:'🇩🇪',region:'Europe',gdp:4600,treasury:190,pop:84,m:66,s:84,a:55,inf:2.4,debt:2800,flag:['#000000','#dd0000','#ffcc00'],cities:['Berlin','Hamburg','Munich','Frankfurt'],levels:[7,6,7,7,6,7]},
+{n:'Japan',f:'🇯🇵',region:'East Asia',gdp:4200,treasury:440,pop:123,m:73,s:86,a:60,inf:2.7,debt:9000,flag:['#ffffff','#ffffff','#ffffff'],cities:['Tokyo','Osaka','Kyoto','Nagoya'],levels:[7,6,7,7,7,7]},
+{n:'Brazil',f:'🇧🇷',region:'South America',gdp:2200,treasury:84,pop:216,m:62,s:64,a:50,inf:4.5,debt:1600,flag:['#009c3b','#ffdf00','#002776'],cities:['Brasília','São Paulo','Rio de Janeiro','Manaus'],levels:[4,4,4,4,3,4]},
+{n:'Turkey',f:'🇹🇷',region:'West Asia',gdp:1350,treasury:48,pop:86,m:76,s:61,a:47,inf:32,debt:500,flag:['#e30a17','#ffffff','#e30a17'],cities:['Ankara','Istanbul','Izmir','Antalya'],levels:[4,5,4,4,4,4]},
+{n:'China',f:'🇨🇳',region:'East Asia',gdp:18500,treasury:860,pop:1408,m:98,s:82,a:74,inf:0.5,debt:14500,flag:['#de2910','#de2910','#de2910'],cities:['Beijing','Shanghai','Shenzhen','Chengdu'],levels:[8,8,8,9,8,8]},
+{n:'United Kingdom',f:'🇬🇧',region:'Europe',gdp:3500,treasury:160,pop:69,m:72,s:77,a:52,inf:3.0,debt:3200,flag:['#012169','#ffffff','#c8102e'],cities:['London','Manchester','Edinburgh','Birmingham'],levels:[7,6,7,7,6,7]},
+{n:'India',f:'🇮🇳',region:'South Asia',gdp:4100,treasury:145,pop:1430,m:85,s:69,a:61,inf:4.8,debt:3100,flag:['#ff9933','#ffffff','#138808'],cities:['New Delhi','Mumbai','Bengaluru','Hyderabad'],levels:[6,5,5,6,5,6]},
+{n:'South Korea',f:'🇰🇷',region:'East Asia',gdp:1900,treasury:95,pop:52,m:82,s:80,a:57,inf:2.5,debt:1100,flag:['#ffffff','#ffffff','#ffffff'],cities:['Seoul','Busan','Incheon','Daejeon'],levels:[7,6,7,7,6,7]},
+{n:'Saudi Arabia',f:'🇸🇦',region:'Middle East',gdp:1100,treasury:320,pop:36,m:81,s:85,a:72,inf:2.1,debt:300,flag:['#006c35','#006c35','#006c35'],cities:['Riyadh','Jeddah','Dammam','NEOM'],levels:[6,5,5,6,5,6]},
+{n:'Nigeria',f:'🇳🇬',region:'West Africa',gdp:253,treasury:14,pop:229,m:55,s:49,a:44,inf:24,debt:110,flag:['#078930','#078930','#078930'],cities:['Abuja','Lagos','Kano','Port Harcourt'],levels:[2,2,2,2,1,2]}];
+const INDUSTRY_MODE={'Uzbekistan':'mine','Saudi Arabia':'refinery','United States':'refinery','Brazil':'refinery','South Korea':'chip','Japan':'chip','China':'chip','Germany':'auto','Turkey':'auto','Nigeria':'generic','India':'generic','United Kingdom':'generic','United Kingdom':'generic'};
+const INDUSTRY_LABEL={mine:'MURUNTOV · GOLD / URANIUM',refinery:'ENERGY & OIL FIELDS',chip:'HIGH-SPEED RAIL & CHIP DISTRICT',auto:'WIND & AUTOMOTIVE CORRIDOR',generic:'PULSE INFRASTRUCTURE'};
+/* Buildings: key, name, icon, grid [i,j,w,h], type, city idx */
+const BUILTIN=[
+ {key:'palace',name:'Presidential Palace',icon:'🏛️',type:'palace',i:8,j:8,w:3,h:3,desc:'Executive administration and institutional capacity.'},
+ {key:'bank',name:'Central Bank & Gold Vault',icon:'🏦',type:'bank',i:12,j:1,w:6,h:5,desc:'Fiscal reserves and financial stability.'},
+ {key:'military',name:'Military & Defense Complex',icon:'🛡️',type:'military',i:1,j:1,w:7,h:5,desc:'Defense, reconnaissance and deterrence.'},
+ {key:'university',name:'National University',icon:'🎓',type:'university',i:8,j:1,w:3,h:4,desc:'Research, human capital and talent.'},
+ {key:'residential',name:'Residential & Parks',icon:'🏘️',type:'residential',i:2,j:13,w:6,h:5,desc:'Homes, parks and solar energy.'},
+ {key:'power',name:'Power Plant',icon:'⚡',type:'power',i:8,j:13,w:3,h:3,desc:'Baseline electricity for the capital.'},
+ {key:'industrial',name:'Industrial Zone',icon:'🏭',type:'industrial',i:12,j:13,w:6,h:5,desc:'Country-specific industrial complex.'}
+];
+const crises=[
 ['Energy supply shock','A disruption to regional fuel shipments threatens industrial output and household power. Cabinet seeks immediate direction.',[['Release strategic reserves','GDP +0.3 · Treasury −$3B'],['Subsidize household bills','Approval +3 · Treasury −$5B'],['Fast-track new capacity','GDP +0.2 · Inflation +0.3%']]],
 ['Border tensions rise','A patrol incident along a contested frontier has raised military alert levels. Diplomats urge restraint.',[['Open a military hotline','Stability +3 · de-escalation'],['Reinforce the frontier','Military +3 · Treasury −$3B'],['Publicly warn the neighbor','Approval +2 · Stability −2']]],
 ['Cost-of-living protests','Peaceful rallies have formed in the capital amid rising food prices and wage concerns.',[['Meet labor representatives','Approval +3 · Stability +2'],['Announce wage support','Approval +4 · Treasury −$5B'],['Restrict demonstrations','Stability −4 · Approval −5']]],
 ['Technology investment boom','A major technology consortium offers new domestic investment, seeking favorable tax treatment.',[['Offer a tax incentive','GDP +0.5 · Treasury −$2B'],['Negotiate a national pact','GDP +0.2 · Approval +2'],['Decline the offer','Treasury +$1B · GDP −0.2']]],
 ['Trade partnership offer','A key trading partner proposes expanded market access with strategic implications.',[['Sign the agreement','GDP +0.4 · Relations +10'],['Seek stronger safeguards','GDP +0.1 · Stability +1'],['Reject the proposal','Approval +1 · Relations −6']]],
 ['Procurement scandal','Investigative journalists report alleged kickbacks involving senior public officials.',[['Launch independent inquiry','Approval +3 · Stability +1'],['Dismiss implicated officials','Stability +2 · Treasury −$1B'],['Defend the administration','Approval −4 · Stability −3']]]];
-$('countries').innerHTML=nations.map((x,i)=>`<button class="country" onclick="start(${i})"><span class="flag">${x.f}</span><b>${x.n}</b><small>${x.region.toUpperCase()} · GDP $${x.gdp.toLocaleString()}B</small></button>`).join('');
-function start(i){let n=nations[i];S={...n,growth:n.n==='Uzbekistan'?5.8:n.n==='Nigeria'?3.2:2.1,approval:n.a,stability:n.s,military:n.m,treasury:n.treasury,inflation:n.inf,debt:n.debt};turn=0;buildings=kinds.map((k,j)=>({name:k[0],type:k[1],icon:k[2],level:n.levels[j],city:n.cities[j%4],x:[50,37,65,58,42,50][j],y:[43,37,52,58,64,68][j],cost:0}));relations={};nations.filter(x=>x.n!==n.n).forEach(x=>relations[x.n]=Math.round(Math.random()*80-25));$('select').style.display='none';$('game').style.display='block';centerCapital();resizeWorld();$('countryName').textContent=n.f+' '+n.n;$('gdpinfo').textContent=`GDP $${n.gdp.toLocaleString()}B · Inflation ${n.inf}% · ${n.pop}M citizens`;render();renderMap();addNews(`${n.n} capital command center is online. Initial briefing loaded.`);newCrisis();}
-function money(v){return '$'+(Math.abs(v)>=1000?(v/1000).toFixed(2)+'T':v.toFixed(1)+'B')}function render(){if(!S)return;$('treasury').textContent=money(S.treasury);$('military').textContent=Math.round(S.military)+' / 100';$('approval').textContent=Math.round(S.approval)+'%';$('stability').textContent=Math.round(S.stability)+'%';$('month').textContent=`${new Date(2026,turn).toLocaleString('en-US',{month:'short'}).toUpperCase()} ${2026+Math.floor(turn/12)} · MONTH ${String(turn+1).padStart(2,'0')} / 48`;$('nextDate').textContent=new Date(2026,turn+1).toLocaleString('en-US',{month:'long',year:'numeric'}).toUpperCase();}
-function renderMap(){window.currentGameState=S;window.currentStructures=buildings;if(window.refreshThreeWorld&&S)window.refreshThreeWorld(S,buildings);let c=$('cities');c.innerHTML=S.cities.map((x,i)=>`<div class="city" style="left:${[50,33,71,44][i]}%;top:${[49,34,56,70][i]}%">${x}</div>`).join('');$('buildings').innerHTML=buildings.map((b,i)=>`<button class="building level${b.level}" style="left:${b.x}%;top:${b.y}%" onclick="openBuilding(${i})" title="${b.name}"><span class="house ${b.type}"><i class="roof"></i><i class="walls"></i><i class="door"></i><i class="window"></i></span><span class="bname">${b.name}</span>${b.level<10?'<span class="upgradeTag">⬆'+b.level+'</span>':''}</button>`).join('');}
-function addNews(t){news.unshift(t);toast(t)}function toast(t){let el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',3300)}
-function openModal(type){if(!S)return;let title,kicker,html='';if(type==='build'){title='Build & upgrade';kicker='CAPITAL DEVELOPMENT';html=`<p style="color:#bdcabe;font-size:11px">Select a structure to inspect its upgrade path, construction time, and monthly bonuses. Higher levels visibly expand your capital.</p><div class="cards">${buildings.map((b,i)=>`<article class="card"><h3>${b.icon} ${b.name}</h3><p>${b.city} · Level ${b.level} / 10</p><div class="meter"><i style="width:${b.level*10}%"></i></div><button class="btn" onclick="closeModal();openBuilding(${i})">INSPECT / UPGRADE →</button></article>`).join('')}</div>`}if(type==='diplomacy'){title='Foreign relations';kicker='DIPLOMATIC DESK';html=`<p style="color:#bdcabe;font-size:11px">Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.</p><div class="cards">${nations.filter(x=>x.n!==S.n).map(x=>`<article class="card"><h3>${x.f} ${x.n} <span class="mono" style="float:right;color:${relations[x.n]<0?'#ff8b7c':'#8befbd'}">${relations[x.n]>0?'+':''}${relations[x.n]}</span></h3><div class="meter"><i style="width:${Math.max(3,Math.min(100,relations[x.n]+100)/2)}%"></i></div><div style="display:flex;gap:5px;flex-wrap:wrap">${[['Trade','trade'],['Alliance','alliance'],['Sanctions','sanction'],['Aid','aid'],['War','war']].map(a=>`<button class="btn ${a[1]==='war'?'red':''}" onclick="diplomacy('${x.n}','${a[1]}')">${a[0]}</button>`).join('')}</div></article>`).join('')}</div>`}if(type==='laws'){title='Laws & decrees';kicker='EXECUTIVE AUTHORITY';html=`<div class="cards">${[['Universal healthcare','Approval +5, stability +2; substantial cost.','health'],['Technology tax cuts','Growth +0.5; reduced revenue.','tech'],['National service','Military +5; approval −2.','service'],['Anti-corruption commission','Approval +4, stability +4.','clean'],['Emergency powers','Stability −8, approval −5; military +6.','martial'],['Infrastructure compact','Growth +0.6; treasury −$5B.','infra']].map(l=>`<article class="card"><h3>${l[0]}</h3><p>${l[1]}</p><button class="btn gold" onclick="enact('${l[2]}')">ENACT DECREE · 12-MO COOLDOWN</button></article>`).join('')}</div>`}if(type==='crisis'){title='Intelligence briefing';kicker='URGENT · CURRENT MONTH';html=$('crisisContent')||`<p>Awaiting briefing…</p>`;html=crisisHTML()}$('modalTitle').textContent=title;$('modalKicker').textContent=kicker;$('modalContent').innerHTML=html;$('shade').style.display='flex'}function closeModal(){$('shade').style.display='none'}
-function openBuilding(i){let b=buildings[i],cost=(b.level+1)*S.gdp*.000035;let income=(b.level+1)*S.gdp*.000002;let time=b.level>=7?3:b.level>=4?2:1;$('modalTitle').textContent=b.icon+' '+b.name;$('modalKicker').textContent=`${b.city.toUpperCase()} · INFRASTRUCTURE`;let desc={palace:'Executive administration and institutional capacity.',tower:'Fiscal reserves, credit operations, and tax collection.',factory:'Productivity, strategic industry, and innovation output.',university:'Research capability, human capital, and skilled workforce.'}[b.type];$('modalContent').innerHTML=`<div class="cards"><article class="card"><h3>Current structure · Level ${b.level} / 10</h3><p>${desc}</p><div style="font-size:38px;text-align:center;padding:18px">${b.icon}<span style="font-size:20px"> → </span>${b.icon}${b.level<10?'✨':''}</div><div class="meter"><i style="width:${b.level*10}%"></i></div><p>Level ${b.level} · ${b.city} strategic zone</p></article><article class="card"><h3>Upgrade to Level ${Math.min(10,b.level+1)}</h3><p>Construction time: <b>${time} month${time>1?'s':''}</b></p><p>Upgrade cost: <b>${money(cost)}</b></p><p>Monthly passive: <b>GDP +${(income*100/S.gdp*12).toFixed(2)}%</b> · Tax income +${money(income)}</p><p>Additional ${b.type==='tower'?'military readiness +2':b.type==='palace'?'stability +1':b.type==='university'?'approval +1':'GDP growth +0.1%'}</p><button class="btn gold" onclick="upgrade(${i},${cost},${income})" ${b.level>=10?'disabled':''}>${b.level>=10?'MAX LEVEL':'START CONSTRUCTION'}</button></article></div>`;$('shade').style.display='flex'}
-function upgrade(i,cost,income){let b=buildings[i];if(b.level>=10)return;if(S.treasury<cost){toast('Insufficient treasury for this construction project.');return}S.treasury-=cost;b.level++;b.cost=cost;b.income=income;if(b.type==='tower')S.military+=2;if(b.type==='palace')S.stability+=1;if(b.type==='university')S.approval+=1;addNews(`${b.name} in ${b.city} upgraded to Level ${b.level}. New productive capacity commissioned.`);render();renderMap();openBuilding(i);sound(720)}
-function crisisHTML(){let e=window.currentCrisis;if(!e)return '<p>Cabinet has no active crisis alert.</p>';return `<article class="card"><div class="eyebrow">SITUATION REPORT · ${S.cities[0].toUpperCase()} DESK</div><h3 style="font-size:18px;margin-top:8px">${e[0]}</h3><p>${e[1]}</p><div class="choices">${e[2].map((c,i)=>`<button class="choice" onclick="chooseCrisis(${i})"><span>${c[0]}</span><small>${c[1]}</small></button>`).join('')}</div></article>`}function newCrisis(){window.currentCrisis=crises[evt++%crises.length];$('alertBadge').style.display='grid';sound(620)}function chooseCrisis(i){let e=window.currentCrisis;let key=(evt-1)%crises.length;let eff=[[[-.4,0,0,0,-.2], [0,3,0,0,0], [.2,0,0,0,.3]],[ [0,0,0,3,0],[0,0,0,0,0],[0,2,0,-2,0]],[ [0,3,0,2,0],[0,4,0,0,0],[0,-5,0,-4,0]],[ [.5,0,0,0,-.1],[.2,2,0,0,0],[-.2,1,0,0,0]],[ [.4,0,0,0,0],[.1,0,0,1,0],[0,1,0,0,0]],[ [0,3,0,1,0],[0,0,0,2,0],[0,-4,0,-3,0]]][key][i];S.growth+=eff[0];S.approval+=eff[1];S.stability+=eff[3];S.inflation+=eff[4];S.treasury-=3;addNews(`DECISION: ${e[2][i][0]}. ${e[0]} response is now in effect.`);$('alertBadge').style.display='none';closeModal();render();sound(500);newCrisis()}
-function diplomacy(n,a){let cost={trade:1,alliance:2,sanction:0,aid:3,war:6}[a];if(S.treasury<cost){toast('Not enough treasury to authorize this action.');return}S.treasury-=cost;let msg;if(a==='trade'){relations[n]=Math.min(100,relations[n]+12);S.growth+=.15;msg=`Trade agreement with ${n} opens new market access.`}if(a==='alliance'){relations[n]=Math.min(100,relations[n]+22);S.military+=2;msg=`Defense pact with ${n} strengthens deterrence.`}if(a==='sanction'){relations[n]=Math.max(-100,relations[n]-23);msg=`Sanctions imposed on ${n}; bilateral relations sharply deteriorate.`}if(a==='aid'){relations[n]=Math.min(100,relations[n]+18);S.approval+=1;msg=`Foreign aid delivered to ${n}; diplomatic goodwill rises.`}if(a==='war'){let target=nations.find(x=>x.n===n);let won=Math.random()<Math.min(.88,Math.max(.12,S.military*S.gdp/(S.military*S.gdp+target.m*target.gdp)));relations[n]=-100;S.stability-=won?12:26;S.military-=won?8:21;S.approval+=won?5:-13;msg=won?`Forces prevail in conflict with ${n}, but losses strain stability.`:`Campaign against ${n} suffers a major defeat; national stability falters.`;$('map').classList.add('attack');setTimeout(()=>$('map').classList.remove('attack'),900)}addNews('DIPLOMATIC CABLE: '+msg);render();openModal('diplomacy');sound(a==='war'?160:560)}function enact(k){if(window.cooldown?.[k]&&turn<window.cooldown[k]+12){toast('This decree is still on its 12-month cooldown.');return}window.cooldown=window.cooldown||{};window.cooldown[k]=turn;let e={health:[-5,5,2,0,.1],tech:[-1,1,0,0,.5],service:[-2,-2,0,5,0],clean:[-1,4,4,0,0],martial:[0,-5,-8,6,0],infra:[-5,1,1,0,.6]}[k];S.treasury+=e[0];S.approval+=e[1];S.stability+=e[2];S.military+=e[3];S.growth+=e[4];addNews(`EXECUTIVE DECREE: ${k.toUpperCase()} enacted; cabinet begins implementation.`);render();openModal('laws')}
-function nextTurn(){if(!S)return;turn++;let bal=buildings.reduce((a,b)=>a+(b.income||0),0)-S.gdp*.00008;S.treasury+=bal;S.debt-=bal;S.growth+=(buildings.reduce((a,b)=>a+b.level,0)-24)*.008+(Math.random()-.48)*.24;S.inflation+=(S.growth-2)*.015+(Math.random()-.5)*.16;S.approval+=(S.growth-2)*.18+(bal>0?.15:-.2)+(Math.random()-.5)*1.2;S.stability+=(S.approval-50)*.012+(Math.random()-.5)*.5;S.military+=(buildings[2].level-3)*.04;S.approval=Math.max(0,Math.min(100,S.approval));S.stability=Math.max(0,Math.min(100,S.stability));history=[];render();addNews(`MONTHLY ECONOMIC BRIEF: GDP growth ${S.growth.toFixed(1)}%, inflation ${S.inflation.toFixed(1)}%. Treasury ${bal>0?'surplus':'deficit'} ${money(Math.abs(bal))}.`);if(S.approval<15)finish('Impeachment / Revolution','Public approval collapsed below 15%; the administration has lost its mandate.');else if(S.stability<=0)finish('Coup d’état','Political stability reached zero. Constitutional government is suspended.');else if(S.debt>S.gdp*1.65)finish('Sovereign default','Debt has spiraled beyond the sustainable limit.');else if(turn>=48){let win=S.approval>=50&&S.growth>=0;finish(win,win?'Mandate renewed':'A peaceful transfer',win?'You survived the four-year term and secured re-election.':'Voters chose a new direction at the end of your term.')}else newCrisis();sound(740)}function finish(title,text){$('end').style.display='grid';$('endTitle').textContent=title;$('endText').textContent=text}function zoom(v){scale=Math.max(.7,Math.min(1.65,scale*v));$('land').style.transform=`rotate(-7deg) scale(${scale})`;document.querySelectorAll('.building,.city').forEach(e=>e.style.scale=scale)}function centerMap(){scale=1;$('land').style.transform='rotate(-7deg) scale(1)';document.querySelectorAll('.building,.city').forEach(e=>e.style.scale=1)}
-// High-DPI animated vector city world. Drawn as a 2.5D isometric landscape.
-let worldFrame=0,worldScale=1,worldX=0,worldY=0,worldCtx,worldCanvas,lastStamp=0,loopStarted=false;
-const CAPITAL_ORIGIN={x:0,y:0};
-const houses=[],walkers=Array.from({length:42},(_,i)=>({x:Math.random(),y:Math.random(),phase:Math.random()*6,spd:.00004+Math.random()*.00008})),traffic=[];
-function worldSetup(){
-  worldCanvas=$('worldCanvas');
-  worldCtx=worldCanvas.getContext('2d',{alpha:false});
-  worldScale=1;
-  worldX=CAPITAL_ORIGIN.x;
-  worldY=CAPITAL_ORIGIN.y;
-  resizeWorld();
-  // The legacy 2D canvas is intentionally dormant; Three.js owns the visible world.
+const LAWS=[
+['Universal healthcare','Approval +5, stability +2; substantial cost.','health'],
+['Technology tax cuts','Growth +0.5; reduced revenue.','tech'],
+['National service','Military +5; approval −2.','service'],
+['Anti-corruption commission','Approval +4, stability +4.','clean'],
+['Emergency powers','Stability −8, approval −5; military +6.','martial'],
+['Infrastructure compact','Growth +0.6; treasury −$5B.','infra']];
+/* ============================= State ============================= */
+const $=id=>document.getElementById(id);
+let S=null,buildings=[],relations={},evt=0,turn=0,history=[],cooldown={},currentCrisis=null,news=[],queue=[],audio=null;
+function money(v){return '$'+(Math.abs(v)>=1000?(v/1000).toFixed(2)+'T':v.toFixed(1)+'B')}
+function buildingCost(b){const lv=(b.level||0)+1;return (lv*lv)*S.gdp*.00028+(b.type==='industrial'?S.gdp*.0005:0)}
+function buildingIncome(b){const lv=(b.level||0)+1;return lv*S.gdp*.0000026}
+function buildingTime(b){const lv=b.level||0;return lv>=7?3:lv>=4?2:1}
+function totalIncome(){return buildings.reduce((a,b)=>a+buildingIncome(b),0)}
+function industrialLevel(){const b=buildings.find(x=>x.type==='industrial');return b?b.level:0}
+function powerLevel(){const b=buildings.find(x=>x.type==='power');return b?b.level:0}
+function militaryFromBuildings(){const b=buildings.find(x=>x.type==='military');return b?b.level:0}
+function energyLevel(){return Math.min(100,18+industrialLevel()*9+powerLevel()*7+queue.length*4)}
+function influenceLevel(){return Math.max(0,Math.min(100,Math.round(S.approval*.65+S.stability*.35)))}
+function shieldMonths(){return Math.max(1,Math.round(S.stability/100*24))}
+function currentConstructionFor(key){return queue.find(x=>x.key===key)}
+function upgradeableCount(){return buildings.filter(b=>b.level<10&&!currentConstructionFor(b.key)).length}
+function startGame(idx){
+  const n=nations[idx];
+  S={n:n.n,f:n.f,region:n.region,gdp:n.gdp,treasury:n.treasury,pop:n.pop,m:n.m,s:n.s,a:n.a,inf:n.inf,debt:n.debt,flag:n.flag,cities:n.cities,nationIndex:idx,growth:n.n==='Uzbekistan'?5.8:n.n==='Nigeria'?3.2:2.1,approval:n.a,stability:n.s,military:n.m,inflation:n.inf,debtNow:n.debt};
+  turn=0;history=[];cooldown={};evt=0;news=[];queue=[];
+  buildings=BUILTIN.map((d,j)=>({...d,level:n.levels[j%n.levels.length],cost:0}));
+  relations={};
+  nations.filter(x=>x.n!==n.n).forEach(x=>relations[x.n]=Math.round(Math.random()*80-25));
+  currentCrisis=crises[evt++%crises.length];
+  $('select').style.display='none';$('game').style.display='block';
+  centerView();
+  renderStatic();
+  updateHUD();
+  addNews(n.n+' capital command center is online. Initial briefing loaded.');
+  $('alertBadge').style.display='grid';
 }
-function resizeWorld(){ 
-  if(!worldCanvas||!worldCtx)return;
-  const bounds=worldCanvas.getBoundingClientRect();
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  if(bounds.width<1||bounds.height<1)return;
-  worldCanvas.width=Math.round(bounds.width*dpr);
-  worldCanvas.height=Math.round(bounds.height*dpr);
-  worldCtx.setTransform(dpr,0,0,dpr,0,0);
-  lastStamp=0;
+function addNews(t){news.unshift(t);toast(t)}
+function toast(t){let el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',3600)}
+function upgrade(i){
+  const b=buildings[i];
+  if(b.level>=10){toast('This building is already at its maximum level.');return}
+  if(queue.length>=4){toast('Construction queue is full.');return}
+  if(currentConstructionFor(b.key)){toast('Already under construction.');return}
+  const cost=buildingCost(b);
+  if(S.treasury<cost){toast('Insufficient treasury for this construction project.');sound(180);return}
+  S.treasury-=cost;
+  queue.push({key:b.key,duration:buildingTime(b),remaining:buildingTime(b),level:b.level+1,name:b.name});
+  toast('Construction started: '+b.name+' → Level '+(b.level+1));
+  sound(600);updateHUD();closeModal();
 }
-function centerCapital(){
-  worldScale=1;
-  worldX=CAPITAL_ORIGIN.x;
-  worldY=CAPITAL_ORIGIN.y;
-  lastStamp=0;
-}
-function poly(ctx,pts,fill,stroke){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
-function road(ctx,x1,y1,x2,y2,w){let dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len*w/2,ny=dx/len*w/2;ctx.beginPath();ctx.moveTo(x1+nx,y1+ny);ctx.lineTo(x2+nx,y2+ny);ctx.lineTo(x2-nx,y2-ny);ctx.lineTo(x1-nx,y1-ny);ctx.closePath();ctx.fillStyle='#3a4545';ctx.fill();ctx.strokeStyle='#78816f';ctx.lineWidth=1;ctx.stroke();ctx.save();ctx.setLineDash([12,11]);ctx.strokeStyle='#e7d28a';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
-function house(ctx,x,y,s,type=0){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowColor='#233a2470';ctx.shadowBlur=7;ctx.shadowOffsetY=4;let wall=type===1?'#c2c4bb':type===2?'#d9c39a':'#e5d3a8',roof=type===1?'#56747b':type===2?'#9a5545':'#a85843';poly(ctx,[[0,-11],[11,-17],[22,-11],[11,-5]],'#eee1c3');poly(ctx,[[0,-11],[11,-5],[11,9],[0,3]],wall);poly(ctx,[[11,-5],[22,-11],[22,3],[11,9]],'#b9a783');poly(ctx,[[0,-11],[11,-20],[22,-11],[11,-5]],roof,'#714b3b');ctx.shadowBlur=0;ctx.fillStyle='#93d1d1';ctx.fillRect(3,-8,3,4);ctx.fillRect(15,-7,3,4);ctx.restore()}
-function tree(ctx,x,y,s){ctx.fillStyle='#69543b';ctx.fillRect(x-1,y-3,2,7);ctx.fillStyle='#367949';ctx.beginPath();ctx.arc(x,y-6,5*s,0,7);ctx.fill();ctx.fillStyle='#70a34d';ctx.beginPath();ctx.arc(x-2,y-8,3*s,0,7);ctx.fill()}
-function block(ctx,x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowColor='#26392799';ctx.shadowBlur=8;ctx.shadowOffsetY=6;poly(ctx,[[0,-22],[17,-31],[35,-22],[18,-13]],'#b9d5d0');poly(ctx,[[0,-22],[18,-13],[18,18],[0,9]],'#e3d9bd');poly(ctx,[[18,-13],[35,-22],[35,9],[18,18]],'#a8b5ad');poly(ctx,[[0,-22],[17,-33],[35,-22],[18,-13]],'#67888a');ctx.shadowBlur=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++){ctx.fillStyle='#86c5cd';ctx.fillRect(3+a*5,-14+b*7,2,3);ctx.fillRect(21+a*4,-11+b*7,2,3)}ctx.restore()}
-function drawCityWorld(timestamp){
-  if(!S||!worldCtx||!worldCanvas.width)return;
-  const ctx=worldCtx;
-  const w=worldCanvas.clientWidth;
-  const h=worldCanvas.clientHeight;
-  if(w<2||h<2)return;
-  ctx.setTransform(Math.min(devicePixelRatio||1,2),0,0,Math.min(devicePixelRatio||1,2),0,0);
-  ctx.clearRect(0,0,w,h);
-  ctx.save();
-  ctx.translate(worldX,worldY);
-  ctx.scale(worldScale,worldScale);
-  const sx=w/worldScale, sy=h/worldScale;
-  // Full-viewport ground replaces all legacy CSS circles and straight-road overlays.
-  const ground=ctx.createLinearGradient(0,0,0,sy);
-  ground.addColorStop(0,'#86ae70');
-  ground.addColorStop(.44,'#a4c879');
-  ground.addColorStop(1,'#759e5d');
-  ctx.fillStyle=ground;
-  ctx.fillRect(-worldX/worldScale,-worldY/worldScale,sx,sy);
-  // Terrain bands, forested hills and distant mountain silhouettes.
-  for(let band=0;band<8;band++){
-    ctx.beginPath();
-    const base=sy*(.08+band*.115);
-    ctx.moveTo(-50,base);
-    for(let x=-50;x<sx+80;x+=55){
-      const ridge=Math.sin(x*.009+band*1.8)*18+Math.cos(x*.016+band)*9;
-      ctx.lineTo(x,base+ridge);
-    }
-    ctx.strokeStyle=band<2?'#698a6b99':'#c2d58a55';
-    ctx.lineWidth=band<2?28:8;
-    ctx.stroke();
-  }
-  for(let peak=0;peak<18;peak++){
-    const x=(peak*213+43)%sx,y=(peak*97+31)%(sy*.28);
-    poly(ctx,[[x-55,y+24],[x-21,y-25],[x-7,y-9],[x+11,y-38],[x+57,y+24]],'#718d7d');
-    poly(ctx,[[x-21,y-25],[x-7,y-9],[x+11,y-38],[x+22,y-13],[x+8,y-19]],'#dce6d0');
-  }
-  // Broad, animated river with reflective ribbons.
-  ctx.beginPath();
-  for(let x=-60;x<=sx+60;x+=18){
-    const y=sy*.34+Math.sin(x*.004+timestamp*.00018)*sy*.065+Math.sin(x*.01)*13;
-    if(x===-60)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  }
-  for(let x=sx+60;x>=-60;x-=18){
-    const y=sy*.34+Math.sin(x*.004+timestamp*.00018)*sy*.065+Math.sin(x*.01)*13+31;
-    ctx.lineTo(x,y);
-  }
-  ctx.closePath();
-  const riverFill=ctx.createLinearGradient(0,sy*.25,0,sy*.49);
-  riverFill.addColorStop(0,'#4d9fb4');riverFill.addColorStop(.45,'#8ce1d7');riverFill.addColorStop(1,'#458da6');
-  ctx.fillStyle=riverFill;ctx.fill();
-  ctx.save();ctx.beginPath();ctx.setLineDash([18,22]);ctx.lineDashOffset=-timestamp*.025;
-  ctx.strokeStyle='#dcfff1aa';ctx.lineWidth=2;ctx.stroke();ctx.restore();
-  // Fields, orchards and irrigation furrows in the fertile valley.
-  for(let field=0;field<13;field++){
-    const x=(field*139+28)%sx,y=sy*(.67+(field%3)*.075);
-    ctx.save();ctx.translate(x,y);ctx.rotate(-.13);
-    ctx.fillStyle=field%2?'#88b85f':'#b6cc74';ctx.fillRect(0,0,78,34);
-    ctx.strokeStyle='#e1d994';ctx.lineWidth=2;
-    for(let furrow=4;furrow<78;furrow+=9){ctx.beginPath();ctx.moveTo(furrow,1);ctx.lineTo(furrow-4,33);ctx.stroke();}
-    ctx.restore();
-  }
-  // Connected multilane highways and road junctions.
-  road(ctx,sx*.06,sy*.56,sx*.94,sy*.53,18);
-  road(ctx,sx*.16,sy*.79,sx*.83,sy*.37,14);
-  road(ctx,sx*.31,sy*.24,sx*.61,sy*.9,12);
-  road(ctx,sx*.39,sy*.49,sx*.39,sy*.37,18);
-  road(ctx,sx*.67,sy*.53,sx*.8,sy*.69,12);
-  // Bridge deck and bright safety rails over the river crossing.
-  ctx.fillStyle='#4f5c57';ctx.fillRect(sx*.36,sy*.36,sx*.12,13);
-  ctx.fillStyle='#d5c78e';ctx.fillRect(sx*.36,sy*.355,sx*.12,2);ctx.fillRect(sx*.36,sy*.385,sx*.12,2);
-  for(let stripe=0;stripe<8;stripe++){ctx.fillStyle='#e6dbab';ctx.fillRect(sx*.365+stripe*10,sy*.365,5,2);}
-  // Four distinct urban districts: walls, houses, apartments, parks and plazas.
-  const centers=[[.50,.46],[.32,.36],[.68,.49],[.45,.69]];
-  centers.forEach((point,city)=>{
-    const cx=sx*point[0],cy=sy*point[1];
-    ctx.beginPath();ctx.ellipse(cx,cy,111,68,-.17,0,Math.PI*2);
-    ctx.fillStyle='#8bbc6d55';ctx.fill();ctx.setLineDash([10,5]);ctx.strokeStyle='#ddce91';ctx.lineWidth=4;ctx.stroke();ctx.setLineDash([]);
-    for(let houseNo=0;houseNo<27;houseNo++){
-      const angle=houseNo*2.399+city;
-      const radius=houseNo%4===0?58:24+(houseNo%5)*10;
-      const hx=cx+Math.cos(angle)*radius,hy=cy+Math.sin(angle)*radius*.63;
-      if(houseNo%9===0)block(ctx,hx,hy,.65+(houseNo%3)*.12);
-      else if(houseNo%7===0)tree(ctx,hx,hy,1.2);
-      else house(ctx,hx,hy,.66+(houseNo%4)*.13,houseNo%3);
-    }
-    // Open civic square, street lamps and paved sidewalks.
-    ctx.fillStyle='#d9c89a';ctx.beginPath();ctx.ellipse(cx,cy,27,16,-.17,0,Math.PI*2);ctx.fill();
-    for(let lamp=0;lamp<5;lamp++){
-      const lx=cx-36+lamp*18;ctx.fillStyle='#493f30';ctx.fillRect(lx,cy+20,2,9);
-      ctx.fillStyle='#fff0a6';ctx.beginPath();ctx.arc(lx,cy+18,2.2,0,Math.PI*2);ctx.fill();
-    }
-    ctx.fillStyle='#314832';ctx.font='bold 11px DM Mono';ctx.textAlign='center';ctx.fillText(S.cities[city]||`CITY ${city+1}`,cx,cy-76);
+function stepConstruction(){
+  const finished=[];
+  for(let i=queue.length-1;i>=0;i--){const q=queue[i];q.remaining--;if(q.remaining<=0){finished.push(q);queue.splice(i,1)}}
+  finished.forEach(q=>{
+    const b=buildings.find(x=>x.key===q.key);if(!b)return;
+    b.level=q.level;
+    if(b.type==='military')S.military=Math.min(100,S.military+2);
+    if(b.type==='palace')S.stability=Math.min(100,S.stability+1);
+    if(b.type==='university')S.approval=Math.min(100,S.approval+1);
+    if(b.type==='bank')S.military=Math.min(100,S.military+1);
+    if(b.type==='industrial')S.growth=Math.min(8,S.growth+.15);
+    addNews(b.name+' upgraded to Level '+b.level+'. New productive capacity commissioned.');
   });
-  // Nationally themed mines, energy sites, rail systems and signature landmarks.
-  if(S.n==='Uzbekistan'){
-    const mx=sx*.83,my=sy*.27;
-    for(let terrace=0;terrace<6;terrace++){
-      ctx.beginPath();ctx.ellipse(mx,my+terrace*9,48-terrace*5,15-terrace,0,0,Math.PI*2);
-      ctx.fillStyle=terrace%2?'#968255':'#746c50';ctx.fill();ctx.strokeStyle='#ceb765';ctx.stroke();
+  if(finished.length){renderStatic();updateHUD()}
+}
+function nextTurn(){
+  if(!S)return;
+  stepConstruction();turn++;
+  const bal=totalIncome()-S.gdp*.00008;
+  S.treasury+=bal;S.debtNow-=bal;
+  const base=buildings.reduce((a,b)=>a+b.level,0);
+  S.growth+=(base-26)*.008+(Math.random()-.48)*.24;
+  S.inflation+=(S.growth-2)*.015+(Math.random()-.5)*.16;
+  S.approval+=(S.growth-2)*.18+(bal>0?.15:-.2)+(Math.random()-.5)*1.2;
+  S.stability+=(S.approval-50)*.012+(Math.random()-.5)*.5;
+  S.military+=(militaryFromBuildings()-3)*.04;
+  S.approval=Math.max(0,Math.min(100,S.approval));S.stability=Math.max(0,Math.min(100,S.stability));
+  history.unshift({income:bal,turn});
+  updateHUD();
+  addNews('Monthly economic brief: GDP growth '+S.growth.toFixed(1)+'%, inflation '+S.inflation.toFixed(1)+'%. Treasury '+(bal>0?'surplus':'deficit')+' '+money(Math.abs(bal))+'.');
+  if(S.approval<15)finish('Impeachment / Revolution','Public approval collapsed below 15%; the administration has lost its mandate.');
+  else if(S.stability<=0)finish('Coup d’état','Political stability reached zero. Constitutional government is suspended.');
+  else if(S.debtNow>S.gdp*1.65)finish('Sovereign default','Debt has spiraled beyond the sustainable limit.');
+  else if(turn>=48){const win=S.approval>=50&&S.growth>=0;finish(win,win?'Mandate renewed':'A peaceful transfer',win?'You survived the four-year term and secured re-election.':'Voters chose a new direction at the end of your term.')}
+  else{currentCrisis=crises[evt++%crises.length];$('alertBadge').style.display='grid'}
+  sound(740);
+}
+function finish(title,text){$('end').style.display='grid';$('endTitle').textContent=title;$('endText').textContent=text;setTimeout(translateTree,0)}
+function diplomacy(n,a){
+  let cost={trade:1,alliance:2,sanction:0,aid:3,war:6}[a];
+  if(S.treasury<cost){toast('Not enough treasury to authorize this action.');sound(190);return}
+  S.treasury-=cost;let msg;
+  if(a==='trade'){relations[n]=Math.min(100,relations[n]+12);S.growth+=.15;msg='Trade agreement signed with '+n+' opens new market access.'}
+  if(a==='alliance'){relations[n]=Math.min(100,relations[n]+22);S.military+=2;msg='Defense pact with '+n+' strengthens deterrence.'}
+  if(a==='sanction'){relations[n]=Math.max(-100,relations[n]-23);msg='Sanctions imposed on '+n+'; bilateral relations sharply deteriorate.'}
+  if(a==='aid'){relations[n]=Math.min(100,relations[n]+18);S.approval+=1;msg='Foreign aid delivered to '+n+'; diplomatic goodwill rises.'}
+  if(a==='war'){let target=nations.find(x=>x.n===n);let won=Math.random()<Math.min(.88,Math.max(.12,S.military*S.gdp/(S.military*S.gdp+target.m*target.gdp)));relations[n]=-100;S.stability-=won?12:26;S.military-=won?8:21;S.approval+=won?5:-13;msg=won?'Forces prevail in conflict with '+n+', but losses strain stability.':'Campaign against '+n+' suffers a major defeat; national stability falters.';$('map').classList.add('attack');setTimeout(()=>$('map').classList.remove('attack'),900)}
+  addNews('DIPLOMATIC CABLE: '+msg);updateHUD();openModal('diplomacy');sound(a==='war'?160:560);
+}
+function enact(k){
+  if(cooldown[k]&&turn<cooldown[k]+12){toast('This decree is still on its 12-month cooldown.');sound(190);return}
+  cooldown[k]=turn;
+  let e={health:[-5,5,2,0,.1],tech:[-1,1,0,0,.5],service:[-2,-2,0,5,0],clean:[-1,4,4,0,0],martial:[0,-5,-8,6,0],infra:[-5,1,1,0,.6]}[k];
+  S.treasury+=e[0];S.approval+=e[1];S.stability+=e[2];S.military+=e[3];S.growth+=e[4];
+  addNews('EXECUTIVE DECREE: '+k.toUpperCase()+' enacted; cabinet begins implementation.');
+  updateHUD();openModal('laws');
+}
+function chooseCrisis(i){
+  let e=currentCrisis;let key=(evt-1)%crises.length;
+  let eff=[[[-.4,0,0,0,-.2],[0,3,0,0,0],[.2,0,0,0,.3]],[[0,0,0,3,0],[0,0,0,0,0],[0,2,0,-2,0]],[[0,3,0,2,0],[0,4,0,0,0],[0,-5,0,-4,0]],[[.5,0,0,0,-.1],[.2,2,0,0,0],[-.2,1,0,0,0]],[[.4,0,0,0,0],[.1,0,0,1,0],[0,1,0,0,0]],[[0,3,0,1,0],[0,0,0,2,0],[0,-4,0,-3,0]]][key][i];
+  S.growth+=eff[0];S.approval+=eff[1];S.stability+=eff[3];S.inflation+=eff[4];S.treasury-=3;
+  addNews('DECISION: '+e[2][i][0]+'. '+e[0]+' response is now in effect.');
+  $('alertBadge').style.display='none';closeModal();updateHUD();sound(500);
+}
+function sound(f){try{audio=audio||new AudioContext();let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.13);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.13)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))sound(520)});
+/* ============================= World geometry ============================= */
+const N=20,TW=64,TH=32;
+const WORLD_X=-960,WORLD_Y=-640,WORLD_W=1920,WORLD_H=1290; // world rect covering diamond + env
+function g2s(i,j){return {x:(i-j)*TW/2,y:(i+j-N)*TH/2}}
+const canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false});
+let view={x:0,y:0,z:1},dpr=Math.min(window.devicePixelRatio||1,2),off=null,offCtx=null,staticDirty=true;
+const SEED=7.31;
+function rnd(i,j){let s=Math.sin(i*127.1+j*311.7+SEED)*43758.5453;return s-Math.floor(s)}
+function centerView(){
+  const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
+  view.z=Math.min(Math.max(Math.min(w/1500,h/1150),.5),1);
+  view.x=w/2;view.y=h/2+10;
+  staticDirty=true;
+}
+function applyView(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);ctx.translate(view.x,view.y);ctx.scale(view.z,view.z)}
+function resizeCanvas(){
+  const r=canvas.parentElement.getBoundingClientRect();
+  const w=Math.max(1,r.width),h=Math.max(1,r.height);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  staticDirty=true;
+}
+window.addEventListener('resize',resizeCanvas);
+/* ---- low level helpers ---- */
+function diaPath(c,i,j,w,d){const a=g2s(i,j),b=g2s(i+w,j),cc=g2s(i+w,j+d),dd=g2s(i,j+d);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineTo(cc.x,cc.y);c.lineTo(dd.x,dd.y);c.closePath()}
+function fillDiamond(c,i,j,w,d,col,stroke,lw){diaPath(c,i,j,w,d);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1;c.stroke()}}
+function box(c,i,j,w,d,H,top,left,right,shade){
+  const a=g2s(i,j),b=g2s(i+w,j),cc=g2s(i+w,j+d),dd=g2s(i,j+d);
+  // right face (i+)
+  c.fillStyle=right;c.beginPath();c.moveTo(b.x,b.y-H);c.lineTo(cc.x,cc.y-H);c.lineTo(cc.x,cc.y);c.lineTo(b.x,b.y);c.closePath();c.fill();
+  // left face (j+)
+  c.fillStyle=left;c.beginPath();c.moveTo(dd.x,dd.y-H);c.lineTo(cc.x,cc.y-H);c.lineTo(cc.x,cc.y);c.lineTo(dd.x,dd.y);c.closePath();c.fill();
+  // top
+  c.fillStyle=top;c.beginPath();c.moveTo(a.x,a.y-H);c.lineTo(b.x,b.y-H);c.lineTo(cc.x,cc.y-H);c.lineTo(dd.x,dd.y-H);c.closePath();c.fill();
+  if(shade){c.strokeStyle='rgba(0,0,0,.14)';c.lineWidth=1;c.stroke()}
+}
+function dome(c,i,j,r,H,col,rim){const p=g2s(i,j);c.save();c.translate(p.x,p.y-H);c.fillStyle=rim||'rgba(0,0,0,.22)';c.beginPath();c.ellipse(0,2,r*1.5,r*.75,0,0,Math.PI*2);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(0,2,r*1.5,r*.75,0,Math.PI,0,false);c.fill();c.restore()}
+function shadowAt(c,i,j,w,d){diaPath(c,i-.16,j-.16,w+.32,d+.32);c.fillStyle='rgba(18,38,26,.30)';c.fill()}
+function ellipseShadow(c,cx,cy,rx,ry,alpha){const g=c.createRadialGradient(cx,cy,2,cx,cy,rx);g.addColorStop(0,'rgba(18,38,26,'+(alpha||.35)+')');g.addColorStop(1,'rgba(18,38,26,0)');c.fillStyle=g;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill()}
+function rrPath(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function text(c,str,x,y,font,fill,align){c.font=font;c.fillStyle=fill;c.textAlign=align||'center';c.textBaseline='middle';c.fillText(str,x,y)}
+function smallBox(c,i,j,w,d,H,top,left,right){box(c,i,j,w,d,H,top,left,right,true)}
+function drawFlagOnPole(c,px,py,flag,t,scale){
+  if(!flag)return;
+  const band=[flag[0]||'#b23a48',flag[1]||'#ffffff',flag[2]||'#ffffff'];
+  const W=15*scale,H=9*scale;
+  const segs=6;
+  for(let i=0;i<segs;i++){
+    const f0=i/segs*W,f1=(i+1)/segs*W;
+    const wob=Math.sin(t*4.1+i*0.95)*1.6*scale;
+    const y=py+wob;
+    c.fillStyle=band[0];c.fillRect(px+f0,y,f1-f0+.5,H/3);
+    c.fillStyle=band[1];c.fillRect(px+f0,y+H/3,f1-f0+.5,H/3);
+    c.fillStyle=band[2];c.fillRect(px+f0,y+2*H/3,f1-f0+.5,H/3);
+  }
+  c.fillStyle='rgba(255,255,255,.55)';c.fillRect(px+2,py+1.5*scale,W-4,1.2);
+  c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=.8;c.strokeRect(px+.5,py+.5,W-1,H-1);
+}
+/* ---- seeded hash for tile variation ---- */
+function tileShade(i,j){const r=rnd(i,j);return ['#7fbf68','#79b95d','#86c46e','#74b159'][Math.floor(r*4)]}
+function drawMeadow(c,OX,OY){
+  const g=c.createLinearGradient(0,OY-WORLD_H/2,0,OY+WORLD_H/2);
+  g.addColorStop(0,'#a5cf82');g.addColorStop(.45,'#8fbe70');g.addColorStop(1,'#6fa050');
+  c.fillStyle=g;c.fillRect(0,0,WORLD_W,WORLD_H);
+}
+function roadAlongI(c,j,a,b,width){ // strip along i axis (constant j)
+  const hh=width/2;
+  const p1=g2s(a,j-hh),p2=g2s(b,j-hh),p3=g2s(b,j+hh),p4=g2s(a,j+hh);
+  c.fillStyle='#49544d';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+  const q1=g2s(a,j-hh+.07),q2=g2s(b,j-hh+.07),q3=g2s(b,j+hh-.07),q4=g2s(a,j+hh-.07);
+  c.fillStyle='#36413b';c.beginPath();c.moveTo(q1.x,q1.y);c.lineTo(q2.x,q2.y);c.lineTo(q3.x,q3.y);c.lineTo(q4.x,q4.y);c.closePath();c.fill();
+  // lane dashes
+  c.save();c.setLineDash([7,9]);c.strokeStyle='#e8cf8e';c.lineWidth=2;c.beginPath();
+  const c1=g2s(a+.3,j),c2=g2s(b-.3,j);c.moveTo(c1.x,c1.y);c.lineTo(c2.x,c2.y);c.stroke();c.restore();
+}
+function roadAlongJ(c,i,a,b,width){
+  const hh=width/2;
+  const p1=g2s(i-hh,a),p2=g2s(i+hh,a),p3=g2s(i+hh,b),p4=g2s(i-hh,b);
+  c.fillStyle='#49544d';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+  const q1=g2s(i-hh+.07,a),q2=g2s(i+hh-.07,a),q3=g2s(i+hh-.07,b),q4=g2s(i-hh+.07,b);
+  c.fillStyle='#36413b';c.beginPath();c.moveTo(q1.x,q1.y);c.lineTo(q2.x,q2.y);c.lineTo(q3.x,q3.y);c.lineTo(q4.x,q4.y);c.closePath();c.fill();
+  c.save();c.setLineDash([7,9]);c.strokeStyle='#e8cf8e';c.lineWidth=2;c.beginPath();
+  const c1=g2s(i,a+.3),c2=g2s(i,b-.3);c.moveTo(c1.x,c1.y);c.lineTo(c2.x,c2.y);c.stroke();c.restore();
+}
+/* ---- environment ---- */
+function drawHill(c,i,j,r,col){
+  const p=g2s(i,j);
+  const g=c.createRadialGradient(p.x,p.y-r*.35,2,p.x,p.y,r*1.8);
+  g.addColorStop(0,col);g.addColorStop(1,'rgba(90,140,80,0)');
+  c.fillStyle=g;c.beginPath();c.ellipse(p.x,p.y-r*.2,r*1.8,r*.72,0,0,Math.PI*2);c.fill();
+}
+function drawTree(c,x,y,s,shade){ // screen-space
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x,y+3,7*s,3.4*s,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#6d4c33';c.fillRect(x-1.8*s,y-6*s,3.6*s,8*s);
+  c.fillStyle=shade?'#2f6a38':'#3d7a42';c.beginPath();c.arc(x,y-10*s,7.5*s,0,Math.PI*2);c.fill();
+  c.fillStyle=shade?'#4c8c4b':'#5a9c54';c.beginPath();c.arc(x-3*s,y-13*s,4.5*s,0,Math.PI*2);c.fill();
+}
+function drawTreeGrid(c,i,j,s,shade){const p=g2s(i,j);drawTree(c,p.x,p.y,s,shade)}
+function drawField(c,i,j,w,d,base,furrow){
+  const p1=g2s(i,j),p2=g2s(i+w,j),p3=g2s(i+w,j+d),p4=g2s(i,j+d);
+  c.fillStyle=base;c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+  c.strokeStyle=furrow;c.lineWidth=1.6;
+  for(let k=.25;k<w;k+=.7){const a=g2s(i+k,j),b=g2s(i+k,j+d);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
+}
+function drawCliff(c,i,j,w,d){
+  // jagged rock outcrop sitting on the grid edge — screen-space rock mounds
+  const p=g2s(i,j);
+  const rx=w*TW*.56,ry=rx*.34;
+  c.fillStyle='#6f6350';c.beginPath();c.ellipse(p.x,p.y,rx,ry,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#867864';c.beginPath();c.ellipse(p.x-rx*.25,p.y-6,rx*.5,ry*.55,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#5c5140';c.beginPath();c.ellipse(p.x+rx*.38,p.y+4,rx*.45,ry*.5,0,0,Math.PI*2);c.fill();
+}
+function drawRiver(c){
+  // sandy bank + water ribbon along j > N (bottom-left edge)
+  const bank=[g2s(-6,20.6),g2s(24,20.6),g2s(24,21.5),g2s(-6,21.5)];
+  const water=[g2s(-6,21.5),g2s(24,21.5),g2s(24,24.7),g2s(-6,24.7)];
+  c.fillStyle='#e2d291';c.beginPath();c.moveTo(bank[0].x,bank[0].y);bank.forEach(p=>c.lineTo(p.x,p.y));c.closePath();c.fill();
+  const g=c.createLinearGradient(0,bank[0].y,0,water[3].y);
+  g.addColorStop(0,'#59b3c4');g.addColorStop(.45,'#3e95ae');g.addColorStop(1,'#2f7f9c');
+  c.fillStyle=g;c.beginPath();c.moveTo(water[0].x,water[0].y);water.forEach(p=>c.lineTo(p.x,p.y));c.closePath();c.fill();
+}
+function drawHighways(c){
+  // two highways entering the city from upper-right and upper-left edges
+  roadAlongI(c,-3.1,-7,21,.62,'highway');
+  // second highway along j axis (upper-right): i = -3.1
+  const p1=g2s(-3.75,-7),p2=g2s(-2.45,-7),p3=g2s(-2.45,21),p4=g2s(-3.75,21);
+  c.fillStyle='#404a52';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+}
+/* ---- walls ---- */
+function drawWallRun(c,axis,start,end,fixed,gates){
+  // axis 'x': wall runs along i (constant j=fixed). axis 'y': constant i.
+  const H=11, half=.15;
+  const segments=[];
+  let cur=start;
+  const gates2=(gates||[]).slice().sort((a,b)=>a[0]-b[0]);
+  for(const [g0,g1] of gates2){if(g0>cur)segments.push([cur,g0]);cur=Math.max(cur,g1)}
+  if(cur<end)segments.push([cur,end]);
+  for(const [a,b] of segments){
+    if(b-a<.05)continue;
+    const segs2=Math.max(1,Math.round((b-a)/1.05));
+    const step=(b-a)/segs2;
+    for(let k=0;k<segs2;k++){
+      const s0=a+k*step,s1=s0+step*.86;
+      if(axis==='x'){ // constant j
+        drawWallBlockAlongI(c,s0,s1,fixed,half,H);
+      }else{ // constant i
+        drawWallBlockAlongJ(c,fixed,s0,s1,half,H);
+      }
     }
-    ctx.fillStyle='#f6d76d';ctx.font='bold 11px DM Mono';ctx.textAlign='left';ctx.fillText('MURUNTAU · GOLD / URANIUM',mx-48,my-24);
-    // Animated excavator and dump truck on the mine bench.
-    const machineX=mx+Math.sin(timestamp*.0008)*13;
-    ctx.fillStyle='#e7b43f';ctx.fillRect(machineX,my+4,19,8);ctx.fillRect(machineX+7,my-5,8,10);
-    ctx.strokeStyle='#e7b43f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(machineX+12,my-4);ctx.lineTo(machineX+24,my-13);ctx.lineTo(machineX+30,my-7);ctx.stroke();
-    ctx.fillStyle='#292f2b';ctx.beginPath();ctx.arc(machineX+3,my+13,3,0,7);ctx.arc(machineX+15,my+13,3,0,7);ctx.fill();
-    // Tashkent TV tower and Samarkand's turquoise Registan domes.
-    ctx.fillStyle='#e8d8ae';ctx.fillRect(sx*.50-6,sy*.235,12,83);ctx.fillStyle='#b75e49';ctx.beginPath();ctx.arc(sx*.50,sy*.235,9,0,7);ctx.fill();
-    ctx.fillStyle='#f8edbd';ctx.fillText('TASHKENT TV TOWER',sx*.50+12,sy*.25);
-    for(let dome=0;dome<3;dome++){
-      const dx=sx*.32+dome*17,dy=sy*.34;ctx.fillStyle='#b38c5c';ctx.fillRect(dx-8,dy,16,14);
-      ctx.fillStyle='#36b9b2';ctx.beginPath();ctx.ellipse(dx,dy,9,9,0,Math.PI,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#f3d990';ctx.fillRect(dx-9,dy+5,18,2);
+  }
+  for(const [g0,g1] of gates2){
+    if(axis==='x')drawGateAlongI(c,g0,g1,fixed);
+    else drawGateAlongJ(c,fixed,g0,g1);
+  }
+}
+function drawWallBlockAlongI(c,a,b,j,half,H){
+  const p1=g2s(a,j-half),p2=g2s(b,j-half),p3=g2s(b,j+half),p4=g2s(a,j+half);
+  c.fillStyle='#b7ab8e';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+  const t1=g2s(a,j-half),t2=g2s(b,j-half),t3=g2s(b,j+half),t4=g2s(a,j+half);
+  c.fillStyle='#d6cfb4';c.beginPath();c.moveTo(t1.x,t1.y-H);c.lineTo(t2.x,t2.y-H);c.lineTo(t3.x,t3.y-H);c.lineTo(t4.x,t4.y-H);c.closePath();c.fill();
+  c.strokeStyle='#8e846b';c.lineWidth=1;c.beginPath();c.moveTo(t2.x,t2.y-H);c.lineTo(t2.x,t2.y);c.stroke();
+  // small posts at segment ends
+  c.fillStyle='#5f5642';c.beginPath();c.ellipse(t2.x,t2.y-H-2,3,4,0,0,Math.PI*2);c.fill();
+}
+function drawWallBlockAlongJ(c,i,a,b,half,H){
+  const p1=g2s(i-half,a),p2=g2s(i+half,a),p3=g2s(i+half,b),p4=g2s(i-half,b);
+  c.fillStyle='#b7ab8e';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+  const t1=g2s(i-half,a),t2=g2s(i+half,a),t3=g2s(i+half,b),t4=g2s(i-half,b);
+  c.fillStyle='#d6cfb4';c.beginPath();c.moveTo(t1.x,t1.y-H);c.lineTo(t2.x,t2.y-H);c.lineTo(t3.x,t3.y-H);c.lineTo(t4.x,t4.y-H);c.closePath();c.fill();
+  c.strokeStyle='#8e846b';c.lineWidth=1;c.beginPath();c.moveTo(t2.x,t2.y-H);c.lineTo(t2.x,t2.y);c.stroke();
+  c.fillStyle='#5f5642';c.beginPath();c.ellipse(t2.x,t2.y-H-2,3,4,0,0,Math.PI*2);c.fill();
+}
+function drawGateAlongI(c,g0,g1,j){
+  const p=g2s((g0+g1)/2,j);
+  // posts
+  for(const x of [g0+.12,g1-.12]){const pp=g2s(x,j);c.fillStyle='#4a4438';c.beginPath();c.ellipse(pp.x,pp.y-9,4,4.6,0,0,Math.PI*2);c.fill();c.fillStyle='#8f8a76';c.fillRect(pp.x-4,pp.y-22,8,18)}
+  // barrier arm
+  c.strokeStyle='#e0483e';c.lineWidth=3;c.beginPath();const b1=g2s(g0+.25,j-.28),b2=g2s(g1-.25,j-.28);c.moveTo(b1.x,b1.y-8);c.lineTo(b2.x,b2.y-8);c.stroke();
+  c.strokeStyle='#f4efe0';c.lineWidth=1.4;c.beginPath();c.moveTo(b1.x+2,b1.y-8);c.lineTo(b1.x+9,b1.y-8);c.moveTo(b2.x-9,b2.y-8);c.lineTo(b2.x-2,b2.y-8);c.stroke();
+}
+function drawGateAlongJ(c,i,g0,g1){
+  const p=g2s(i,g0),p2=g2s(i,g1);
+  for(const y of [g0+.12,g1-.12]){const pp=g2s(i,y);c.fillStyle='#4a4438';c.beginPath();c.ellipse(pp.x,pp.y-9,4,4.6,0,0,Math.PI*2);c.fill();c.fillStyle='#8f8a76';c.fillRect(pp.x-4,pp.y-22,8,18)}
+  c.strokeStyle='#e0483e';c.lineWidth=3;c.beginPath();const b1=g2s(i+.28,g0+.25),b2=g2s(i+.28,g1-.25);c.moveTo(b1.x,b1.y-8);c.lineTo(b2.x,b2.y-8);c.stroke();
+}
+/* ---- building art ---- */
+function drawBuildingBase(c,b,margin,col){shadowAt(c,b.i-.05,b.j-.05,b.w+.1,b.h+.1);fillDiamond(c,b.i+.04,b.j+.04,b.w-.08,b.h-.08,col||'#cfc8ac','#8f8769',1.2)}
+function windowsOnLeftFace(c,i,j,w,d,H,floors,cols,onX,dark){
+  // draw windows on the j+ face (left face of box)
+  const step=d/(cols+1),hs=H/((floors+1)*1.6);
+  for(let f=0;f<floors;f++){
+    for(let wcol=0;wcol<cols;wcol++){
+      const kk=(wcol+1)/(cols+1);
+      const px=i+step*kk;
+      const a=g2s(px,j+d),b=g2s(px+.5,j+d);
+      const x=a.x+(b.x-a.x)*0.5-3,y=a.y-hs*(f+1.5);
+      c.fillStyle=dark?'#2c3a38':'#9ed0d8';c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;
+      c.beginPath();c.rect(x,y,7,5);c.fill();c.stroke();
     }
-    ctx.fillStyle='#fff0b1';ctx.fillText('REGISTAN',sx*.29,sy*.32);
-    // Cotton rows and a pipeline connecting the gas fields to the city.
-    for(let plot=0;plot<4;plot++){ctx.fillStyle='#58a36d';ctx.fillRect(sx*(.08+plot*.085),sy*.82,64,27);ctx.fillStyle='#f4f3de';for(let tuft=0;tuft<7;tuft++){ctx.beginPath();ctx.arc(sx*(.09+plot*.085)+tuft*8,sy*.833,2,0,7);ctx.fill();}}
-  }else if(['Saudi Arabia','United States','Brazil'].includes(S.n)){
-    for(let rig=0;rig<4;rig++){
-      const rx=sx*(.78+rig*.035),ry=sy*(.68+(rig%2)*.03);ctx.strokeStyle='#424a42';ctx.lineWidth=3;
-      ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx,ry-39);ctx.lineTo(rx+22,ry-39);ctx.lineTo(rx+22,ry);ctx.stroke();
-      ctx.fillStyle='#ffc955';ctx.beginPath();ctx.arc(rx+7,ry-39,3,0,7);ctx.fill();
+  }
+}
+function windowsOnRightFace(c,i,j,w,d,H,floors,cols,dark){
+  const step=w/(cols+1),hs=H/((floors+1)*1.6);
+  for(let f=0;f<floors;f++){
+    for(let wcol=0;wcol<cols;wcol++){
+      const kk=(wcol+1)/(cols+1);
+      const px=i+w-step*kk;
+      const a=g2s(px,j+d),b=g2s(i+w,j+d);
+      const x=a.x-(b.x-a.x)*.5-3,y=a.y-hs*(f+1.5);
+      c.fillStyle=dark?'#23302c':'#7db9c2';c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;
+      c.beginPath();c.rect(x,y,7,5);c.fill();c.stroke();
     }
-    ctx.fillStyle='#fff0bd';ctx.font='10px DM Mono';ctx.fillText(S.n==='Brazil'?'OFFSHORE ENERGY':'OIL & GAS FIELD',sx*.78,sy*.74);
-  }else if(['Japan','South Korea','China'].includes(S.n)){
-    ctx.fillStyle='#596e73';ctx.fillRect(sx*.75,sy*.58,145,13);ctx.fillStyle='#dcebe6';ctx.fillRect(sx*.77,sy*.575,95,5);
-    ctx.fillStyle='#cf4540';ctx.fillRect(sx*.81,sy*.566,46,7);ctx.fillStyle='#f5f3e5';ctx.font='9px DM Mono';ctx.fillText('HIGH-SPEED RAIL',sx*.77,sy*.62);
-    for(let chip=0;chip<3;chip++){ctx.fillStyle='#738e86';ctx.fillRect(sx*(.8+chip*.025),sy*.66,18,15);ctx.fillStyle='#87c5cb';ctx.fillRect(sx*(.805+chip*.025),sy*.665,8,8);}
-  }else if(S.n==='Germany'){
-    for(let turbine=0;turbine<5;turbine++){
-      const tx=sx*(.76+turbine*.04),ty=sy*.76,spin=timestamp*.001+turbine;
-      ctx.strokeStyle='#f2f0dc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx,ty-38);ctx.stroke();
-      for(let blade=0;blade<3;blade++){const a=spin+blade*Math.PI*2/3;ctx.beginPath();ctx.moveTo(tx,ty-38);ctx.lineTo(tx+Math.cos(a)*15,ty-38+Math.sin(a)*15);ctx.stroke();}
+  }
+}
+function drawPalace(c,b,t){
+  const i=b.i,j=b.j,w=b.w,h=b.h,m=.75+b.level*.06;
+  drawBuildingBase(c,b,null,'#ddd3b4');
+  const cx=i+w/2,cy=j+h/2,base=g2s(cx,cy);
+  const HallI=i+.55,HallJ=j+.55,HallW=2.4,HallH=2.6;
+  // main hall: marble base + glass upper
+  box(c,HallI,HallJ,HallW,HallH,20,'#e9dfc4','#d9cba6','#bfae82',true);
+  box(c,HallI+.28,HallJ+.28,HallW-.56,HallH-.56,44,'#bfe0e6','#8ec6cd','#6fa5ad',true);
+  // marble columns on left face
+  for(let k=0;k<4;k++){const a=g2s(HallI+.34+k*.55,HallJ+HallH+.02);c.fillStyle='#f3ecd4';c.fillRect(a.x-2,a.y-12,4,12);c.fillStyle='#8a7a56';c.fillRect(a.x-2,a.y-12,4,1.6)}
+  // glass mullions on left face
+  for(let k=0;k<4;k++){const a=g2s(HallI+.34+k*.58,HallJ+HallH+.02);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(a.x,a.y-44,1.2,24)}
+  // corner towers
+  for(const [ti,tj] of [[i+.22,j+.22],[i+w-.85,j+.22],[i+.22,j+h-.85],[i+w-.85,j+h-.85]]){
+    box(c,ti,tj,.62,.62,34,'#efe7cd','#d9cba6','#bfae82',true);
+    c.fillStyle='#e8b54b';c.beginPath();c.ellipse(g2s(ti+.31,tj+.31).x,g2s(ti+.31,tj+.31).y-34,3,2,0,0,Math.PI*2);c.fill();
+  }
+  // gold crown dome on hall roof
+  const topC=g2s(cx,cy);const r2=headlessDome(c,topC.x,topC.y-44,14,1.9,'#e8b54b');
+  // helipad on top: dark pad + white circle + H
+  c.save();c.translate(topC.x,topC.y-47.5);c.fillStyle='#3d4650';c.beginPath();c.ellipse(0,0,13,6.5,0,0,Math.PI*2);c.fill();c.strokeStyle='#f3f0dd';c.lineWidth=1.6;c.beginPath();c.ellipse(0,0,9,4.4,0,0,Math.PI*2);c.stroke();c.fillStyle='#f3f0dd';c.font='700 7px DM Mono';c.textAlign='center';c.textBaseline='middle';c.fillText('H',0,0);c.restore();
+  // fountain pools along south edge
+  for(let k=0;k<3;k++){const p=g2s(i+.45+k*.85,j+h+.14);c.fillStyle='#7fc4cc';c.beginPath();c.ellipse(p.x,p.y,10,4.6,0,0,Math.PI*2);c.fill();c.strokeStyle='#e8e2c8';c.lineWidth=1.4;c.stroke()}
+  // flag pole + wavy flag (static mid-wave; animated version drawn per frame)
+  const pole=g2s(cx,cy);c.strokeStyle='#e8e4d2';c.lineWidth=2;c.beginPath();c.moveTo(pole.x,pole.y-44);c.lineTo(pole.x,pole.y-72);c.stroke();
+}
+function headlessDome(c,x,y,r,k,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y-4,r,r*.52,0,Math.PI,0);c.fill();c.fillStyle='#f6e3a0';c.beginPath();c.ellipse(x,y-4,r*.78,r*.38,0,Math.PI,0);c.fill();return r}
+function drawBank(c,b,t){
+  const i=b.i,j=b.j;drawBuildingBase(c,b,null,'#e0ddc2');
+  // left main tower (gold-trimmed)
+  box(c,i+.3,j+.35,1.7,1.7,40,'#dfe3d6','#b9c0b3','#89928a',true);
+  box(c,i+.3,j+.35,1.7,1.7,50,'#8fc6cf','#6fa5ad','#54838e',true);
+  c.fillStyle='#e8b54b';c.fillRect(g2s(i+.3,j+2.2).x-1,g2s(i+.3,j+2.2).y-50,1,50);
+  // right tower
+  box(c,i+2.35,j+.35,1.55,1.55,33,'#e8e2c9','#cbc49e','#a89e78',true);
+  box(c,i+2.35,j+.35,1.55,1.55,41,'#7faec0','#6fa5ad','#54838e',true);
+  windowsOnRightFace(c,i+2.35,j+.35,1.55,1.55,34,3,3,true);
+  // gold vault at south-east: dome + bars
+  box(c,i+4.15,j+.55,1.7,1.7,22,'#e8dfc2','#d6c69e','#b3a276',true);
+  dome(c,i+4.95,j+1.35,16,24,'#e8d194','rgba(0,0,0,.18)');
+  c.fillStyle='#e8b54b';c.beginPath();c.ellipse(g2s(i+4.95,j+1.35).x,g2s(i+4.95,j+1.35).y-30,6,4,0,0,Math.PI*2);c.fill();
+  // gold bars stack
+  const bx=i+4.3,by=j+2.35;const bp=g2s(bx+.42,by+.84);
+  c.fillStyle='#e8b54b';c.beginPath();c.moveTo(bp.x-4,bp.y-8);c.lineTo(bp.x+4,bp.y-6);c.lineTo(bp.x+5,bp.y-2);c.lineTo(bp.x-5,bp.y-4);c.closePath();c.fill();
+  c.fillStyle='#f6d76d';c.beginPath();c.moveTo(bp.x-4,bp.y-13);c.lineTo(bp.x+4,bp.y-11);c.lineTo(bp.x+5,bp.y-7);c.lineTo(bp.x-5,bp.y-9);c.closePath();c.fill();
+  // slim skyscrapers row (south edge)
+  for(let k=0;k<3;k++){const ti=i+.35+k*1.9;const th=20+(k%2)*8+b.level*2.4;box(c,ti,j+3.7,1.05,1.05,th,'#a7c9cf','#7fa5ad','#5d8890',true)}
+  // podium entry
+  box(c,i+3.1,j+3.15,1.15,1.15,10,'#d4cba6','#b8ad85','#98906c',true);
+}
+function drawMilitary(c,b,t){
+  const i=b.i,j=b.j;drawBuildingBase(c,b,null,'#c3c9bd');
+  // radar tower (west) — mast + dish
+  box(c,i+.3,j+.3,1.3,1.3,24,'#b6bfb0','#93a08c','#6f7c6a',true);
+  const dish=g2s(i+.95,j+.95);
+  c.fillStyle='#4b544a';c.beginPath();c.ellipse(dish.x,dish.y-30,9,4.5,-.2,0,Math.PI*2);c.fill();
+  c.fillStyle='#8e9b90';c.beginPath();c.ellipse(dish.x,dish.y-31,7,3.4,-.2,0,Math.PI*2);c.fill();
+  c.strokeStyle='#3d453d';c.lineWidth=2.4;c.beginPath();c.moveTo(dish.x,dish.y-27);c.lineTo(dish.x,dish.y-38);c.stroke();
+  // air-defense battery (east): 3 missile canisters
+  for(let k=0;k<3;k++){box(c,i+5.5+k*.48,j+.35,.4,.4,30,'#a7b098','#86937e','#63705a',true);const pp=g2s(i+5.7+k*.48,j+.55);c.fillStyle='#3c463c';c.beginPath();c.ellipse(pp.x,pp.y-30,3.4,2.1,0,0,Math.PI*2);c.fill()}
+  // barracks (south-west): wide flat building
+  box(c,i+.45,j+3.1,2.1,1.35,16,'#c4b795','#a8956e','#87744f',true);
+  windowsOnLeftFace(c,i+.45,j+3.1,2.1,1.35,15,1,5,true);
+  // helicopter pad (south-east)
+  const pad=g2s(i+5.35,j+4.6);
+  c.fillStyle='#3d4650';c.beginPath();c.ellipse(pad.x,pad.y,13,7.4,0,0,Math.PI*2);c.fill();
+  c.strokeStyle='#f3f0dd';c.lineWidth=2;c.beginPath();c.ellipse(pad.x,pad.y,9.4,5.2,0,0,Math.PI*2);c.stroke();
+  c.fillStyle='#f3f0dd';c.font='700 7px DM Mono';c.textAlign='center';c.fillText('H',pad.x,pad.y);
+}
+function drawUniversity(c,b,t){
+  const i=b.i,j=b.j,w=b.w;drawBuildingBase(c,b,null,'#ddd6ba');
+  // central hall with gold dome
+  box(c,i+.35,j+1.5,2.3,2.0,22,'#e6ddc0','#c9b98d','#a59772',true);
+  dome(c,i+1.5,j+2.5,12,24,'#c9a94e','rgba(0,0,0,.18)');
+  const domeT=g2s(i+1.5,j+2.5);c.fillStyle='#c9a94e';c.beginPath();c.ellipse(domeT.x,domeT.y-24,7,5,0,0,Math.PI*2);c.fill();c.fillStyle='#fff';c.fillRect(domeT.x-1.2,domeT.y-30,2.4,7);
+  // side blocks with windows
+  for(const [bi,bj] of [[i-.95,j+.2],[i+w+.0,j+.2]]){
+    box(c,bi,bj,.9,2.2,13,'#d8ccae','#b8a87e','#8f7e57',true);
+    windowsOnLeftFace(c,bi,bj,.9,2.2,12,2,1,true);
+  }
+  // flag on central hall
+  const pole=g2s(i+1.5,j+2.2);c.strokeStyle='#e8e4d2';c.lineWidth=1.6;c.beginPath();c.moveTo(pole.x,pole.y-24);c.lineTo(pole.x,pole.y-42);c.stroke();
+  // plaza lamps + book symbol
+  const lamp=g2s(i+1.5,j+4.35);c.fillStyle='#4a4438';c.fillRect(lamp.x-1,lamp.y-13,2,13);c.fillStyle='#ffefb1';c.beginPath();c.arc(lamp.x,lamp.y-13,2.6,0,Math.PI*2);c.fill();
+}
+function drawResidential(c,b,t){
+  const i=b.i,j=b.j;drawBuildingBase(c,b,null,'#d8d2ae');
+  // two apartment blocks
+  for(const [bi,bj,floors] of [[i+.3,j+.3,3],[i+2.6,j+.3,3]]){
+    box(c,bi,bj,1.9,1.5,9+floors*5,'#e5dfc8','#c7b98f','#a1916b',true);
+    box(c,bi+.25,bj+.25,1.4,1.0,9+floors*5+8,'#2f4a5c','#24506a','#1a3346',true);
+    windowsOnLeftFace(c,bi,bj,1.9,1.5,9+floors*5,floors,5,true);
+  }
+  // park (east): grass + trees + pond
+  fillDiamond(c,i+4.35,j+.3,1.45,2.3,'#5f9e52','#4a8142',1);
+  const pk=g2s(i+4.9,j+1.15);drawTree(c,pk.x+.1,pk.y,1.15);
+  const pk2=g2s(i+5.45,j+1.95);drawTree(c,pk2.x-.1,pk2.y,.95,true);
+  const pond=g2s(i+5.05,j+2.85);c.fillStyle='#79c2cd';c.beginPath();c.ellipse(pond.x,pond.y,11,5.6,0,0,Math.PI*2);c.fill();c.strokeStyle='#e8e2c8';c.stroke();
+  // solar panel field (south-west)
+  for(let k=0;k<4;k++){
+    const px=i+.3+(k%2)*1.8,py=j+2.6+Math.floor(k/2)*1.35;
+    const p1=g2s(px,py),p2=g2s(px+1.5,py),p3=g2s(px+1.5,py+1.25),p4=g2s(px,py+1.25);
+    c.fillStyle='#1d3d5e';c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.lineTo(p3.x,p3.y);c.lineTo(p4.x,p4.y);c.closePath();c.fill();
+    c.strokeStyle='#67b8d4';c.lineWidth=1;c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p3.x,p3.y);c.moveTo(p2.x,p2.y);c.lineTo(p4.x,p4.y);c.stroke();
+  }
+  // villa
+  box(c,i+4.35,j+4.05,1.0,.8,9,'#efe8d2','#cfc2a0','#a89c74',true);
+}
+function drawPower(c,b,t){
+  const i=b.i,j=b.j;drawBuildingBase(c,b,null,'#d8d5c4');
+  for(let k=0;k<2;k++){
+    box(c,i+.35+k*1.15,j+.35,.95,.95,26,'#d9d4c2','#b8b29c','#8f897a',true);
+  }
+  box(c,i+.3,j+1.55,2.1,1.35,17,'#cdc7b2','#ab9f80','#877c5e',true);
+  box(c,i+1.45,j+1.8,.55,.55,30,'#8f9aa2','#6f7a84','#555f69',true);
+  c.fillStyle='#e8b54b';c.fillRect(g2s(i+1.7,j+2.0).x-3,g2s(i+1.7,j+2.0).y-30,6,2.4);
+}
+function drawIndustrial(c,b,t){
+  const i=b.i,j=b.j,mode=INDUSTRY_MODE[S.n]||'generic';
+  drawBuildingBase(c,b,null,'#cec9b1');
+  if(mode==='mine'){
+    // terraced pit
+    for(let k=5;k>=1;k--){
+      const p=g2s(i+3.0,j+.9);
+      c.fillStyle=k%2?'#8a6f45':'#75603a';c.beginPath();c.ellipse(p.x,p.y,9+k*6.4,4.4+k*2.4,0,0,Math.PI*2);c.fill();
+      c.strokeStyle='#ceb765';c.lineWidth=1.2;c.stroke();
     }
-    ctx.fillStyle='#f3f0dc';ctx.font='9px DM Mono';ctx.fillText('WIND & AUTO CORRIDOR',sx*.76,sy*.8);
-  }
-  // Gas pipelines, industrial chimneys and gently drifting steam.
-  ctx.strokeStyle='#656c58';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(sx*.10,sy*.82);ctx.bezierCurveTo(sx*.32,sy*.75,sx*.58,sy*.82,sx*.84,sy*.65);ctx.stroke();
-  for(let stack=0;stack<3;stack++){
-    const fx=sx*(.57+stack*.028),fy=sy*.64;ctx.fillStyle='#77867a';ctx.fillRect(fx,fy-33,10,34);ctx.fillStyle='#465b54';ctx.fillRect(fx-4,fy-4,27,4);
-    for(let puff=0;puff<3;puff++){const rise=(timestamp*.022+puff*17+stack*9)%43;ctx.fillStyle=`rgba(240,244,221,${.28*(1-rise/43)})`;ctx.beginPath();ctx.arc(fx+5+Math.sin(timestamp*.001+puff)*5,fy-37-rise,3+rise*.08,0,Math.PI*2);ctx.fill();}
-  }
-  // Scale traffic by national economy and population; keep every vehicle in view.
-  const density=Math.min(48,Math.max(16,Math.round(14+S.gdp/700+S.pop/35)));
-  while(traffic.length<density)traffic.push({p:Math.random(),route:Math.floor(Math.random()*5),speed:.000025+Math.random()*.000035,type:Math.random()});
-  traffic.length=density;
-  const routes=[[.06,.56,.94,.53],[.16,.79,.83,.37],[.31,.24,.61,.90],[.39,.49,.39,.37],[.67,.53,.80,.69]];
-  traffic.forEach(vehicle=>{
-    vehicle.p=(vehicle.p+vehicle.speed*16)%1;const route=routes[vehicle.route];
-    const vx=(route[0]+(route[2]-route[0])*vehicle.p)*sx,vy=(route[1]+(route[3]-route[1])*vehicle.p)*sy;
-    ctx.save();ctx.translate(vx,vy);ctx.rotate(Math.atan2((route[3]-route[1])*sy,(route[2]-route[0])*sx));
-    const paint=vehicle.type<.08?'#f4e0a4':vehicle.type<.17?'#d24e3f':vehicle.type<.29?'#516879':vehicle.type<.4?'#d8ad4b':'#e9eee4';
-    ctx.fillStyle='#26302c';ctx.fillRect(-8,2,5,3);ctx.fillRect(4,2,5,3);ctx.fillStyle=paint;ctx.fillRect(-8,-3,17,6);
-    ctx.fillStyle='#e8f1da';ctx.fillRect(3,-2,4,2);
-    if(vehicle.type<.12){ctx.fillStyle='#ffef9b';ctx.fillRect(8,-2,2,1);ctx.fillRect(8,1,2,1);}
-    ctx.restore();
-  });
-  // Animated residents stroll on the sidewalks around each downtown plaza.
-  walkers.forEach((person,index)=>{
-    person.phase+=person.spd*16;const center=centers[index%centers.length];
-    const px=sx*center[0]+Math.sin(person.phase*7+index)*60;
-    const py=sy*center[1]+Math.cos(person.phase*5+index)*35;
-    ctx.fillStyle=index%5===0?'#d95443':'#f7edcf';ctx.beginPath();ctx.arc(px,py+Math.sin(person.phase*12)*1.5,2,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle='#3b5443';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py+2);ctx.lineTo(px,py+6);ctx.stroke();
-  });
-  // Visible, clickable capital buildings and level markers.
-  buildings.forEach(building=>{
-    const bx=sx*building.x/100,by=sy*building.y/100,scale=.72+building.level*.055;
-    ctx.fillStyle='#71845a';ctx.beginPath();ctx.ellipse(bx,by+8,23*scale,12*scale,-.12,0,Math.PI*2);ctx.fill();
-    ctx.setLineDash([4,3]);ctx.strokeStyle='#f0d995';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
-    if(building.type==='palace'){house(ctx,bx-10,by,scale*1.15,2);house(ctx,bx+10,by+2,scale*.78,1);}
-    else if(building.type==='tower'){block(ctx,bx-10,by,scale);ctx.fillStyle='#789da2';ctx.fillRect(bx+8,by-30*scale,6*scale,30*scale);}
-    else if(building.type==='university'){house(ctx,bx-9,by,scale,1);house(ctx,bx+10,by+2,scale*.8,1);}
-    else{ctx.fillStyle='#72817a';ctx.fillRect(bx-13*scale,by-17*scale,26*scale,25*scale);ctx.fillStyle='#495b56';ctx.fillRect(bx+5*scale,by-29*scale,5*scale,21*scale);}
-    ctx.fillStyle='#26392b';ctx.font='bold 9px DM Mono';ctx.textAlign='center';ctx.fillText(building.name.toUpperCase(),bx,by+24);
-    ctx.fillStyle='#ffdf79';ctx.fillText(`LV ${building.level}`,bx,by+34);
-  });
-  // Subtle warm-hour ambience without obscuring map detail.
-  const dusk=(Math.sin(timestamp*.00008)+1)/2;ctx.fillStyle=`rgba(244,145,75,${.06*dusk})`;ctx.fillRect(-worldX/worldScale,-worldY/worldScale,sx,sy);
-  ctx.restore();
-}
-function worldLoop(t){if(worldCtx&&(!lastStamp||t-lastStamp>13)){drawCityWorld(t);lastStamp=t}requestAnimationFrame(worldLoop)}
-function worldHit(e){let rect=worldCanvas.getBoundingClientRect(),x=(e.clientX-rect.left-worldX)/worldScale/rect.width*100,y=(e.clientY-rect.top-worldY)/worldScale/rect.height*100;let best=-1,dist=10000;buildings.forEach((b,i)=>{let d=Math.hypot((x-b.x)*.8,y-b.y);if(d<dist){best=i;dist=d}});if(best>=0&&dist<8)openBuilding(best)}
-let history=[];function sound(f){try{audio=audio||new AudioContext();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.13);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.13)}catch(e){}}document.addEventListener('click',e=>{if(e.target.closest('button'))sound(480)});let map=$('map'),panStart=null;worldSetup();window.addEventListener('resize',resizeWorld);map.addEventListener('pointerdown',e=>{if(e.target.closest('.building,.dock,.modal,.maptools,.next,.hudtop,.president,.month'))return;panStart={x:e.clientX,y:e.clientY,px:worldX,py:worldY,moved:false};map.setPointerCapture(e.pointerId)});map.addEventListener('pointermove',e=>{if(!panStart)return;let dx=e.clientX-panStart.x,dy=e.clientY-panStart.y;if(Math.abs(dx)+Math.abs(dy)>4)panStart.moved=true;worldX=panStart.px+dx;worldY=panStart.py+dy});map.addEventListener('pointerup',e=>{if(panStart&&!panStart.moved)worldHit(e);panStart=null});function zoom(v){worldScale=Math.max(.7,Math.min(1.65,worldScale*v))}function centerMap(){worldScale=1;worldX=0;worldY=0}
-</script><script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/":"https://cdn.jsdelivr.net/npm/three@0.160.0/"}}
-</script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-import { CSS2DRenderer, CSS2DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js';
-
-// Capital world uses a real perspective camera; the 2D canvas is retained only as a hidden fallback.
-const host=document.getElementById('threeWorld');
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9cc5d1);
-scene.fog=new THREE.FogExp2(0x9cc5d1,.0036);
-const camera=new THREE.PerspectiveCamera(43,1,.1,900);
-camera.position.set(0,95,132);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(host.clientWidth,host.clientHeight);
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.08;
-host.appendChild(renderer.domElement);
-const labels=new CSS2DRenderer();labels.setSize(host.clientWidth,host.clientHeight);
-labels.domElement.style.cssText='position:absolute;inset:0;pointer-events:none;';host.appendChild(labels.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=true;
-controls.minDistance=46;controls.maxDistance=230;controls.maxPolarAngle=Math.PI*.47;
-controls.target.set(0,0,0);controls.update();
-const hemi=new THREE.HemisphereLight(0xe6f6ff,0x526340,2.1);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe6b2,3.4);sun.position.set(-55,100,42);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-115;sun.shadow.camera.right=115;
-sun.shadow.camera.top=115;sun.shadow.camera.bottom=-115;sun.shadow.bias=-.00015;
-sun.shadow.radius=4;scene.add(sun);scene.add(sun.target);
-const ambientGlow=new THREE.PointLight(0xffc77a,0,115);ambientGlow.position.set(0,20,0);scene.add(ambientGlow);
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),_labelWorld=new THREE.Vector3();
-const world=new THREE.Group();scene.add(world);
-let activeNation=null,activeCityPoints=[],buildingMeshes=[],animated=[],lamps=[],worldLabels=[],waterMesh=null,clock=new THREE.Clock(),currentTurn=0;
-const mat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const mats={grass:mat(0x83ad61),grass2:mat(0x9abf71),road:mat(0x343d40),lane:mat(0xe8d89b),stone:mat(0xd7c69c),wall:mat(0xe6d6b2),roof:mat(0xa95442),glass:mat(0x82bdc5,.25,.3),gold:mat(0xe8bd55,.3,.4),water:new THREE.MeshStandardMaterial({color:0x4eafc2,roughness:.2,metalness:.28,transparent:true,opacity:.88}),tree:mat(0x397647),trunk:mat(0x72513a)};
-function addMesh(parent,geometry,material,x,y,z,cast=true,receive=true){const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=cast;mesh.receiveShadow=receive;parent.add(mesh);return mesh;}
-function box(parent,x,y,z,sx,sy,sz,material){return addMesh(parent,new THREE.BoxGeometry(sx,sy,sz),material,x,y,z);}
-function clearWorld(){
-  world.traverse(object=>{
-    if(object.isMesh&&object.geometry)object.geometry.dispose();
-    if(object.isMesh&&object.material){
-      const materials=Array.isArray(object.material)?object.material:[object.material];
-      materials.forEach(material=>material.dispose());
-    }
-  });
-  world.clear();buildingMeshes=[];animated=[];lamps=[];worldLabels=[];waterMesh=null;
-}
-function addLabel(text,x,z,primary=false){
-  const el=document.createElement('div');el.className='citytag3d';el.textContent=window.translateText?window.translateText(text.toUpperCase()):text.toUpperCase();
-  const label=new CSS2DObject(el);label.position.set(x,primary?3.2:2.4,z);label.userData.sourceText=text.toUpperCase();label.userData.primary=primary;world.add(label);worldLabels.push(label);return label;
-}
-window.refreshThreeLabels=()=>worldLabels.forEach(label=>{label.element.textContent=window.translateText?window.translateText(label.userData.sourceText):label.userData.sourceText;});
-function makeTerrain(){
-  const n=120,size=190,positions=[],colors=[],indices=[];
-  for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){
-    const x=(ix/n-.5)*size,z=(iz/n-.5)*size;
-    const edge=Math.max(Math.abs(x),Math.abs(z))/95;
-    let y=Math.sin(x*.075)*.9+Math.cos(z*.061)*.7+Math.sin((x+z)*.035)*1.2;
-    if(edge>.68)y+=Math.pow((edge-.68)/.32,1.7)*(9+4*Math.sin(x*.18)*Math.cos(z*.16));
-    positions.push(x,y,z);
-    const c=new THREE.Color(edge>.8?0x829878:(Math.sin(x*.09+z*.03)>.45?0x90b668:0x83ad61));
-    if(y>6)c.lerp(new THREE.Color(0xe4e7dd),Math.min(.85,(y-6)/12));
-    colors.push(c.r,c.g,c.b);
-    if(ix<n&&iz<n){const a=iz*(n+1)+ix,b=a+n+1;indices.push(a,b,a+1,b,b+1,a+1);}
-  }
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.setIndex(indices);geo.computeVertexNormals();
-  const groundMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
-  const terrain=addMesh(world,geo,groundMat,0,0,0,false,true);terrain.receiveShadow=true;
-  // Distinct raised mountain ridges and snowy crown caps at the national border.
-  for(let i=0;i<34;i++){
-    const angle=i/34*Math.PI*2,r=84+(i%4)*2.3,height=9+(i%7)*2.7;
-    const mountain=addMesh(world,new THREE.ConeGeometry(5+(i%4),height,6),mat(i%3?0x73866e:0x8a9788),Math.cos(angle)*r,height/2-1,Math.sin(angle)*r);
-    mountain.rotation.y=angle*.3;
-    if(height>17)addMesh(world,new THREE.ConeGeometry(2.4,height*.23,6),mat(0xe8eee5),Math.cos(angle)*r,height*.89,Math.sin(angle)*r,false,false);
-  }
-}
-function makeRiver(){
-  const pts=[];for(let i=0;i<=48;i++){const x=-91+i*3.8;pts.push(new THREE.Vector3(x,1.15,Math.sin(x*.047)*12+Math.sin(x*.11)*3));}
-  const curve=new THREE.CatmullRomCurve3(pts);const geo=new THREE.BufferGeometry().setFromPoints(curve.getPoints(180));
-  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,180,2.8,8,false),mats.water);tube.receiveShadow=true;world.add(tube);waterMesh=tube;
-  const bankGeo=new THREE.TubeGeometry(curve,140,3.7,6,false);
-  const bank=addMesh(world,bankGeo,mat(0xb4bd79),0,.25,0,false,true);bank.position.y=.25;
-}
-function makeRoad(a,b,width=3.6){
-  const start=new THREE.Vector3(a[0],.52,a[1]),end=new THREE.Vector3(b[0],.52,b[1]);
-  const dir=end.clone().sub(start),len=dir.length(),angle=Math.atan2(dir.x,dir.z);
-  const asphalt=box(world,(start.x+end.x)/2,.48,(start.z+end.z)/2,width,.25,len,mats.road);asphalt.rotation.y=angle;
-  for(let lane=-1;lane<=1;lane+=2){const dashCount=Math.floor(len/7);for(let i=0;i<dashCount;i++){
-    const p=(i+.5)/dashCount,pos=start.clone().lerp(end,p);const dash=box(world,pos.x+Math.cos(angle)*lane*.55,.64,pos.z-Math.sin(angle)*lane*.55,.16,.025,2.1,mats.lane);dash.rotation.y=angle;
-  }}
-}
-function makeBridge(x,z,length=17){
-  const deck=box(world,x,2,z,8,.7,length,mat(0x8a8777));
-  for(const side of [-1,1]){box(world,x+side*4.3,2.8,z,.35,1,length,mat(0xd6c99c));for(let i=-2;i<=2;i++)box(world,x+side*4.3,1,z+i*3,.8,2,.8,mat(0x777c6d));}
-  return deck;
-}
-function makeHouse(x,z,scale=.8,kind=0){
-  const group=new THREE.Group();world.add(group);group.position.set(x,0,z);group.scale.setScalar(scale);
-  const wall=kind===1?mat(0xd4d9d2):kind===2?mat(0xe4c99e):mats.wall;
-  addMesh(group,new THREE.BoxGeometry(3.2,2.6,3),wall,0,1.3,0);
-  const roof=addMesh(group,new THREE.ConeGeometry(2.65,1.65,4),kind===1?mat(0x54727b):mats.roof,0,3.2,0);roof.rotation.y=Math.PI/4;
-  for(const side of [-1,1]){const windowMesh=addMesh(group,new THREE.BoxGeometry(.55,.65,.08),new THREE.MeshStandardMaterial({color:0x9ddce0,emissive:0x264d53}),side*.8,1.6,1.53,false,false);}
-  return group;
-}
-function makeTree(x,z,scale=1){
-  addMesh(world,new THREE.CylinderGeometry(.16,.24,1.7,6),mats.trunk,x,.85*scale,z);
-  const crown=addMesh(world,new THREE.ConeGeometry(1.15*scale,2.7*scale,7),mats.tree,x,2.6*scale,z);crown.castShadow=true;
-}
-function makeCityDistrict(name,x,z,index){
-  const plaza=addMesh(world,new THREE.CylinderGeometry(17,19,.45,12),mats.stone,x,.12,z,false,true);plaza.scale.z=.72;
-  const cityStructureIndex=(window.currentStructures||[]).findIndex(building=>building.city===name);
-  if(cityStructureIndex>=0)registerClickable(plaza,cityStructureIndex);
-  // Ring boulevard around each named city and its cross streets.
-  const loop=new THREE.Mesh(new THREE.TorusGeometry(19,.65,5,64),mats.road);loop.rotation.x=Math.PI/2;loop.position.set(x,.56,z);loop.receiveShadow=true;world.add(loop);if(cityStructureIndex>=0)registerClickable(loop,cityStructureIndex);
-  for(let i=0;i<34;i++){
-    const angle=i*2.399+index,rad=5+(i%6)*2.2,hx=x+Math.cos(angle)*rad,hz=z+Math.sin(angle)*rad*.72;
-    if(i%8===0){const height=6+(i%4)*2.4;const tower=addMesh(world,new THREE.BoxGeometry(3.2,height,3.3),i%2?mats.glass:mat(0xc2c9c1),hx,height/2,hz);tower.castShadow=true;
-      for(let floor=1;floor<height/2;floor++)box(world,hx,height-floor*1.8,hz+1.68,2,.12,.06,mat(0xf4d77b));
-    }else if(i%7===0){makeTree(hx,hz,1+(i%3)*.13);}else makeHouse(hx,hz,.64+(i%4)*.1,i%3);
-  }
-  for(let i=0;i<10;i++){
-    const a=i*Math.PI/5,lx=x+Math.cos(a)*20,lz=z+Math.sin(a)*15;
-    const pole=addMesh(world,new THREE.CylinderGeometry(.12,.16,3.4,6),mats.trunk,lx,1.7,lz,false,false);
-    const bulb=addMesh(world,new THREE.SphereGeometry(.36,8,8),new THREE.MeshStandardMaterial({color:0xffefb1,emissive:0x000000}),lx,3.5,lz,false,false);lamps.push(bulb);
-  }
-  addLabel(name,x,z-24,true);
-}
-function makePalace(x,z,index){
-  const group=new THREE.Group();world.add(group);group.position.set(x,0,z);
-  const plinth=addMesh(group,new THREE.BoxGeometry(20,1.1,14),mat(0xd8cfb7),0,.65,0);plinth.receiveShadow=true;
-  addMesh(group,new THREE.BoxGeometry(15,6,10),mat(0xeee4ce),0,4,0);
-  const roof=addMesh(group,new THREE.ConeGeometry(7,3.4,4),mats.gold,0,8.8,0);roof.rotation.y=Math.PI/4;
-  for(let i=-3;i<=3;i++)addMesh(group,new THREE.CylinderGeometry(.32,.42,5.3,10),mat(0xf5ead2),i*2,3.7,5.2);
-  const dome=addMesh(group,new THREE.SphereGeometry(3.7,18,12,0,Math.PI*2,0,Math.PI/2),mats.gold,0,9.4,-.3);dome.scale.y=.72;
-  addMesh(group,new THREE.CylinderGeometry(.08,.12,3,6),mats.gold,0,13,-.3);
-  const flagPole=addMesh(group,new THREE.CylinderGeometry(.08,.12,5,6),mat(0xe7e5d7),4,10,0);
-  const flag=addMesh(group,new THREE.BoxGeometry(2.6,1.35,.08),mat(0x28a8a0),5.3,11,0,false,false);animated.push({type:'flag',mesh:flag,phase:0});
-  for(let i=0;i<6;i++){const fountain=addMesh(world,new THREE.CylinderGeometry(.8,.9,.28,12),mats.water,x-13+i*5,.3,z+12,false,false);}
-  const target=group;target.traverse(o=>{if(o.isMesh){o.userData.buildingIndex=index;buildingMeshes.push(o);o.castShadow=true;}});
-}
-function makeBuilding(b,index){
-  const cityIndex=Math.max(0,(activeNation?.cities||[]).indexOf(b.city));
-  const home=activeCityPoints[cityIndex]||[0,0];
-  const offsets=[[0,0],[6,5],[-7,5],[6,-6],[-6,-6],[0,9]];
-  const offset=offsets[index%offsets.length];
-  const x=home[0]+offset[0],z=home[1]+offset[1],group=new THREE.Group();world.add(group);group.position.set(x,0,z);
-  const footprint=addMesh(group,new THREE.BoxGeometry(10,.42,8),mat(0x89956c),0,.22,0,false,true);
-  if(b.type==='palace'){makePalace(x,z,index);return;}
-  if(b.type==='tower'){
-    addMesh(group,new THREE.BoxGeometry(6,7,6),mat(0xb7c5bc),0,3.7,0);
-    addMesh(group,new THREE.CylinderGeometry(1.8,2.6,13,10),mat(0x738c8d),0,13.5,0);
-    addMesh(group,new THREE.ConeGeometry(2,3,10),mats.gold,0,21.5,0);
-  }else if(b.type==='university'){
-    addMesh(group,new THREE.BoxGeometry(9,4.5,7),mat(0xd9d4bd),0,2.5,0);
-    for(let i=-3;i<=3;i++)addMesh(group,new THREE.CylinderGeometry(.2,.25,3.5,8),mat(0xf3ead7),i*1.2,2.3,3.6);
-    addMesh(group,new THREE.ConeGeometry(3,2,4),mat(0x518c76),0,5.5,0);
+    const p=g2s(i+3.0,j+.9);c.fillStyle='#4a3d24';c.beginPath();c.ellipse(p.x,p.y,17,7.4,0,0,Math.PI*2);c.fill();
+    // conveyor racks + storage
+    box(c,i+.3,j+.3,1.1,1.0,8,'#a8a08a','#8a7e66','#6a604a',true);
+    box(c,i+.3,j+1.6,1.1,1.0,8,'#8e8f7d','#716f5c','#54523f',true);
+    // label plank
+    const lp=g2s(i+1.9,j+3.4);c.fillStyle='#2c2620';rrPath(c,lp.x-50,lp.y-26,100,15,4);c.fill();c.fillStyle='#ffd66d';c.font='700 7px DM Mono';c.textAlign='center';c.fillText('URAN / GOLD',lp.x,lp.y-18);
+  }else if(mode==='refinery'){
+    for(let k=0;k<3;k++){box(c,i+.35+k*1.5,j+.35,1.25,1.25,20,'#d6d3c4','#a89e82','#7d7460',true)}
+    // distillation tower
+    box(c,i+.45,j+2.15,.75,.75,34,'#e6e0cc','#b0a67e','#877d58',true);
+    const dT=g2s(i+.82,j+2.5);c.fillStyle='#5a5140';c.fillRect(dT.x-1,dT.y-42,2,10);
+    // refinery hall
+    box(c,i+2.3,j+2.15,1.4,1.0,13,'#c3b996','#9f9270','#756a49',true);
+    const lp=g2s(i+3.1,j+3.75);c.fillStyle='#2c2620';rrPath(c,lp.x-52,lp.y-26,104,15,4);c.fill();c.fillStyle='#ffd66d';c.font='700 7px DM Mono';c.textAlign='center';c.fillText('OIL / GAS',lp.x,lp.y-18);
+  }else if(mode==='chip'){
+    // fab building
+    box(c,i+.3,j+.35,2.6,2.2,19,'#e9ecec','#b8c2c2','#8a9697',true);
+    windowsOnRightFace(c,i+.3,j+.35,2.6,2.2,16,3,6,true);
+    // circular fab disc + antenna + high-speed rail spur
+    const disc=g2s(i+1.7,j+1.6);c.fillStyle='#3b4b57';c.beginPath();c.ellipse(disc.x,disc.y-19,9,9,0,0,Math.PI*2);c.fill();c.fillStyle='#7fd8e0';c.beginPath();c.ellipse(disc.x,disc.y-19,6,6,0,0,Math.PI*2);c.fill();
+    c.strokeStyle='#3d453d';c.lineWidth=1.6;c.beginPath();c.moveTo(disc.x+10,disc.y-17);c.lineTo(disc.x+10,disc.y-44);c.stroke();c.fillStyle='#e8b54b';c.beginPath();c.arc(disc.x+10,disc.y-44,2.2,0,Math.PI*2);c.fill();
+    // rail along south edge
+    roadAlongI(c,j+3.85,i+.3,i+2.6,.32);
+    box(c,i+3.15,j+.4,1.7,1.7,11,'#c9cdc4','#a3a896','#7d7a62',true);
+  }else if(mode==='auto'){
+    // assembly hall
+    box(c,i+.3,j+.3,2.5,2.3,17,'#dfe3da','#a8b0a4','#7e8577',true);
+    windowsOnRightFace(c,i+.3,j+.3,2.5,2.3,14,3,5,true);
+    // taller crane + hangar
+    c.strokeStyle='#4b544a';c.lineWidth=3;c.beginPath();const cr=g2s(i+2.0,j+2.7);c.moveTo(cr.x,cr.y-10);c.lineTo(cr.x,cr.y-42);c.lineTo(cr.x+26,cr.y-42);c.stroke();
+    box(c,i+3.3,j+.35,1.5,1.5,12,'#c9cdbd','#a3a78d','#7e7d60',true);
   }else{
-    addMesh(group,new THREE.BoxGeometry(8,5,7),mat(0x85978c),0,2.7,0);
-    addMesh(group,new THREE.CylinderGeometry(1,1.4,7,8),mat(0x515e5b),2.2,8.4,-1.5);
-    for(let i=0;i<4;i++)box(group,-3+i*2,3.5,3.56,.65,.75,.1,mat(0xffe59a));
+    // generic industrial
+    box(c,i+.3,j+.3,2.4,2.2,17,'#cfd1bd','#a3a48b','#7d7d63',true);
+    windowsOnRightFace(c,i+.3,j+.3,2.4,2.2,14,3,5,true);
+    box(c,i+3.1,j+.3,1.1,1.1,28,'#d8d3c1','#b0aa92','#8a8371',true);
+    c.fillStyle='#5a5140';c.fillRect(g2s(i+3.65,j+.8).x-1.4,g2s(i+3.65,j+.8).y-38,2.8,12);
+    box(c,i+.35,j+3.2,1.7,1.3,9,'#c3b996','#9f9270','#756a49',true);
   }
-  for(let i=1;i<=Math.min(8,b.level);i++){
-    const light=addMesh(group,new THREE.BoxGeometry(.5,.55,.08),new THREE.MeshStandardMaterial({color:0xffe3a0,emissive:0x100d03}),-3.2+(i%4)*2.1,1.5+Math.floor(i/5)*1.3,3.56,false,false);
-    lamps.push(light);
-  }
-  group.traverse(o=>{if(o.isMesh){o.userData.buildingIndex=index;buildingMeshes.push(o);o.castShadow=true;}});
-  addLabel(b.name,x,z-6);
 }
-function registerClickable(object,index){
-  if(!Number.isInteger(index)||index<0)return;
-  object.traverse(node=>{if(node.isMesh){node.userData.buildingIndex=index;buildingMeshes.push(node);}});
-}
-function structureIndexForCity(cityName,fallback=0){
-  const list=window.currentStructures||[];
-  const index=list.findIndex(building=>building.city===cityName);
-  return index>=0?index:fallback;
-}
-function makeUzbekLandmarks(){
-  // Registan ensemble: turquoise ribbed domes and three monumental portals.
-  const sam=[15,55];
-  const registanIndex=structureIndexForCity('Samarkand',0);
-  for(let i=0;i<3;i++){
-    const x=sam[0]+i*8,z=sam[1],madrasa=new THREE.Group();world.add(madrasa);madrasa.position.set(x,0,z);
-    addMesh(madrasa,new THREE.BoxGeometry(7,8,4),mat(0xd8b987),0,4,0);
-    addMesh(madrasa,new THREE.SphereGeometry(2.35,16,12,0,Math.PI*2,0,Math.PI/2),mat(0x2fc0ba),0,8.1,0);
-    addMesh(madrasa,new THREE.CylinderGeometry(.1,.1,2,8),mats.gold,0,10,0);
-    for(let k=-2;k<=2;k++)box(madrasa,k*1.1,4,2.05,.25,5,.14,mat(0x3a9b99));
-    registerClickable(madrasa,registanIndex);
+/* ---- static layer ---- */
+const animOps=[];
+function renderStatic(){
+  if(!S)return;
+  const sc=Math.min(dpr,1.6);
+  off=off||document.createElement('canvas');offCtx=off.getContext('2d',{alpha:false});
+  off.width=Math.round(WORLD_W*sc);off.height=Math.round(WORLD_H*sc);
+  const c=offCtx;c.setTransform(sc,0,0,sc,-WORLD_X*sc,-WORLD_Y*sc);
+  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  animOps.length=0;
+  // meadow
+  const g=c.createLinearGradient(0,WORLD_Y,0,WORLD_Y+WORLD_H);g.addColorStop(0,'#a9d084');g.addColorStop(.45,'#8fbe70');g.addColorStop(1,'#6da150');
+  c.fillStyle=g;c.fillRect(WORLD_X,WORLD_Y,WORLD_W,WORLD_H);
+  // distant hills + forests BEHIND the diamond (call with world coords)
+  drawHighways(c);
+  drawField(c,-3.4,-5.6,5.4,2.6,'#d2c273','#b9a75f');
+  drawField(c,2.6,-5.4,4.2,2.3,'#c9d27a','#aebf5e');
+  drawHill(c,-4.5,-6,90,'#7fae60');drawHill(c,9,-6.5,110,'#79a95b');
+  // upper-right forest (i < 0)
+  drawHill(c,-6.5,-2.5,80,'#7fae60');
+  for(let k=0;k<13;k++){const p=g2s(-4.5+rnd(k,1)*3.2,-2.5+rnd(k,2)*9);drawTree(c,p.x,p.y,.9+rnd(k,3)*.5,k%3===0)}
+  for(let k=0;k<6;k++){const p=g2s(-6.2+rnd(k,4)*2,1.5+rnd(k,5)*7);drawTree(c,p.x,p.y,.75+rnd(k,6)*.45,k%2===0)}
+  // Uzbek landmarks: Registan domes upper-left corner
+  if(S.n==='Uzbekistan'){
+    for(let k=0;k<3;k++){const p=g2s(4.6+k*1.05,-1.9);c.fillStyle='#b38c5c';c.fillRect(p.x-8,p.y-7,16,9);const dg=c.createLinearGradient(p.x-8,p.y-12,p.x+8,p.y-3);dg.addColorStop(0,'#3cc6bb');dg.addColorStop(1,'#249e94');c.fillStyle=dg;c.beginPath();c.ellipse(p.x,p.y-8,8,6.5,0,Math.PI,0);c.fill();c.strokeStyle='#7bcebd';c.lineWidth=1;for(let r=-1;r<=1;r++){c.beginPath();c.ellipse(p.x+r*2.4,p.y-8,2,5.6,0,0,Math.PI*2);c.stroke()}}
+    const tvp=g2s(7.6,1.05);c.fillStyle='#e8e4d2';c.fillRect(tvp.x-3,tvp.y-52,6,52);c.fillStyle='#7fd8e0';c.fillRect(tvp.x-4,tvp.y-38,8,8);c.fillStyle='#e8e4d2';c.beginPath();c.ellipse(tvp.x,tvp.y-52,4.5,2.2,0,0,Math.PI*2);c.fill();
   }
-  addLabel('SAMARKAND · REGISTAN',sam[0]+12,sam[1]+15);
-  // Tashkent TV tower with observation deck, shaft and antenna needle.
-  const tx=40,tz=-27,tower=new THREE.Group();world.add(tower);tower.position.set(tx,0,tz);
-  addMesh(tower,new THREE.CylinderGeometry(1.5,3,34,10),mat(0xb8c8c2),0,17,0);
-  addMesh(tower,new THREE.CylinderGeometry(4.5,4.5,2.1,12),mats.glass,0,20,0);
-  addMesh(tower,new THREE.CylinderGeometry(.8,1.8,4,10),mats.gold,0,38,0);
-  addMesh(tower,new THREE.CylinderGeometry(.12,.4,12,8),mat(0xd5d7cf),0,46,0);
-  registerClickable(tower,structureIndexForCity('Tashkent',0));
-  addLabel('TASHKENT TV TOWER',tx,tz-5);
-  // Deep terraced Muruntau open-pit with a working animated excavator and ore lorry.
-  const mx=-64,mz=-55;
-  for(let i=0;i<7;i++){
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(11-i*1.15,.9,5,48),mat(i%2?0x92784e:0x716748));
-    ring.rotation.x=Math.PI/2;ring.position.set(mx,.3+i*.7,mz);ring.scale.z=.72;ring.receiveShadow=true;world.add(ring);registerClickable(ring,3);
+  // oil derricks for oil countries (upper-right)
+  if(['Saudi Arabia','United States','Brazil'].includes(S.n)){
+    for(let k=0;k<3;k++){const p=g2s(-2.1+k*1.15,7.6+(k%2)*2.4);c.strokeStyle='#434a40';c.lineWidth=2.6;c.beginPath();c.moveTo(p.x-7,p.y);c.lineTo(p.x,p.y-38);c.lineTo(p.x+7,p.y);c.moveTo(p.x-5,p.y-16);c.lineTo(p.x+5,p.y-16);c.stroke();c.fillStyle='#e8b54b';c.beginPath();c.arc(p.x,p.y-38,2.8,0,Math.PI*2);c.fill()}
   }
-  for(let i=0;i<4;i++){
-    const roadRing=new THREE.Mesh(new THREE.TorusGeometry(12-i*1.1,.2,4,48),mats.gold);roadRing.rotation.x=Math.PI/2;roadRing.position.set(mx,.8+i*.8,mz);roadRing.scale.z=.72;world.add(roadRing);
+  // Germany: 3 wind turbine masts (animated blades per-frame)
+  if(S.n==='Germany'){
+    for(let k=0;k<3;k++){const p=g2s(-2.8+k*1.35,2.4+k*2.6);c.strokeStyle='#e8e6d2';c.lineWidth=3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y-46);c.stroke();c.fillStyle='#e8e6d2';c.beginPath();c.ellipse(p.x,p.y-4,2.2,2.2,0,0,Math.PI*2);c.fill();animOps.push((tt)=>{ctx.save();ctx.translate(p.x,p.y-46);const a=tt*1.9+k*2.1;for(let bl=0;bl<3;bl++){const aa=a+bl*Math.PI*2/3;ctx.strokeStyle='#f2f1e4';ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(aa)*19,Math.sin(aa)*19);ctx.stroke()}ctx.fillStyle='#d6d2ba';ctx.beginPath();ctx.arc(0,0,3.2,0,Math.PI*2);ctx.fill();ctx.restore()});
   }
-  addLabel('NAVOI · MURUNTAU GOLD MINE',mx-19,mz-4);
-  const excavator=new THREE.Group();world.add(excavator);excavator.position.set(mx+8,1,mz+4);
-  addMesh(excavator,new THREE.BoxGeometry(5,2,3),mat(0xe9b93d),0,1,0);
-  addMesh(excavator,new THREE.BoxGeometry(1,2,1),mat(0x35413b),-1,2.5,0);
-  const arm=addMesh(excavator,new THREE.BoxGeometry(.7,7,.7),mat(0xe9b93d),2,4,0);arm.rotation.z=-.6;
-  addMesh(excavator,new THREE.ConeGeometry(1.4,2,4),mat(0x4a4a3d),5,1.4,0);
-  registerClickable(excavator,3);animated.push({type:'excavator',mesh:arm,phase:0});
-  const truck=new THREE.Group();world.add(truck);truck.position.set(mx-4,1,mz+7);
-  addMesh(truck,new THREE.BoxGeometry(5,1.6,2.5),mat(0xd0a436),0,1,0);
-  addMesh(truck,new THREE.BoxGeometry(2.6,1.3,2.4),mat(0xa7b7b0),-.8,2.2,0);
-  for(const wx of [-1.6,1.6])addMesh(truck,new THREE.CylinderGeometry(.48,.48,.35,10),mat(0x303735),wx,.5,1.25).rotation.x=Math.PI/2;
-  registerClickable(truck,3);animated.push({type:'mineTruck',mesh:truck,phase:0});
+  }
+  // cherry blossoms (Japan / South Korea) upper-left
+  if(S.n==='Japan'||S.n==='South Korea'){
+    for(let k=0;k<9;k++){const p=g2s(3.4+rnd(k,7)*4.4,-1.6-rnd(k,8)*2.4);c.fillStyle='rgba(240,170,190,.9)';c.beginPath();c.arc(p.x,p.y,2.4+rnd(k,9)*1.6,0,Math.PI*2);c.fill()}
+  }
+  // ---- diamond base ----
+  fillDiamond(c,0,0,N,N,'#7cb65e');
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){fillDiamond(c,i+.02,j+.02,.96,.96,tileShade(i,j))}
+  // outer edge + grass overhang shadow
+  c.strokeStyle='#5f9447';c.lineWidth=2;diaPath(c,0,0,N,N);c.stroke();
+  // highway asphalt (over diamond? no—outside) + roads on diamond
+  roadAlongI(c,6.5,.2,19.8,.78);
+  roadAlongI(c,12.5,.2,19.8,.78);
+  // plaza ring around palace
+  fillDiamond(c,7.06,7.06,4.86,4.86,'#ddd3b2','#b9ad83',1.2);
+  c.save();c.setLineDash([4,4]);c.strokeStyle='#c3a967';c.lineWidth=1.4;diaPath(c,7.3,7.3,4.4,4.4);c.stroke();c.restore();
+  // ---- river + sand bank (front-left edge) ----
+  drawRiver(c);
+  // bridge over the river (lower-left edge)
+  drawBridge(c,3.6,20.2);
+  // ---- cliffs (right edge, front) ----
+  drawCliff(c,21.6,-2.5,3.2,3.2);drawCliff(c,21.9,3.5,3.4,3.4);drawCliff(c,21.5,8.5,2.6,2.6);drawCliff(c,22.2,13.4,3.0,3.0);
+  // ---- walls & ops (sorted by depth) ----
+  const ops=[];
+  const topX=(i)=>i;
+  // walls — split per segment for painter order
+  const wallDefs=[
+    ['x',1,8,1,null],['x',1,8,6,[[3.6,4.4]]],['y',1,6,1,null],['y',1,6,8,null],                    // military
+    ['x',12,18,1,null],['x',12,18,6,[[14.6,15.4]]],['y',1,6,12,null],['y',1,6,18,null],           // financial
+    ['x',12,18,13,[[14.6,15.4]]],['x',12,18,18,null],['y',13,18,12,null],['y',13,18,18,null],       // industrial
+    ['x',7,12,7,[[8.7,9.3]]],['x',7,12,12,[[8.7,9.3]]],['y',7,12,7,null],['y',7,12,12,null]         // palace
+  ];
+  for(const [axis,a,b,fixed,gates] of wallDefs){
+    const segments=[];let cur=a;const gates2=(gates||[]).slice().sort((x,y)=>x[0]-y[0]);
+    for(const [g0,g1] of gates2){if(g0>cur)segments.push([cur,g0]);cur=Math.max(cur,g1)}
+    if(cur<b)segments.push([cur,b]);
+    for(const [s0,s1] of segments){const mid=(s0+s1)/2;const depth=axis==='x'?fixed+mid:fixed+mid;ops.push({d:depth,f:()=>{if(axis==='x')drawWallBlockAlongIBlock(c,s0,s1,fixed);else drawWallBlockAlongJBlock(c,fixed,s0,s1)}})}
+    for(const [g0,g1] of gates2){const mid=(g0+g1)/2;const depth=axis==='x'?fixed+mid:fixed+mid;ops.push({d:depth,f:()=>{if(axis==='x')drawGateAlongI(c,g0,g1,fixed);else drawGateAlongJ(c,fixed,g0,g1)}})}
+  }
+  // buildings
+  for(const bk of buildings){const d=bk.i+bk.j;ops.push({d:d-1,f:()=>drawBuilding(c,bk,0)})}
+  ops.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
+  registerAnimations();
 }
-function makeGenericLandmarks(){
-  if(['Saudi Arabia','United States','Brazil'].includes(activeNation?.n)){
-    for(let i=0;i<5;i++){
-      const x=57+i*5,z=31+(i%2)*6;
-      const derrick=new THREE.Group();world.add(derrick);derrick.position.set(x,0,z);
-      for(const dx of [-1.8,1.8]){const leg=addMesh(derrick,new THREE.CylinderGeometry(.16,.28,13,6),mat(0x4a5149),dx,6.5,0);leg.rotation.z=dx*.16;}
-      addMesh(derrick,new THREE.BoxGeometry(5,1,1),mat(0x3f4941),0,13,0);
-      const pump=addMesh(derrick,new THREE.BoxGeometry(8,.65,.8),mats.gold,0,14,0);animated.push({type:'pump',mesh:pump,phase:i});registerClickable(derrick,3);
+/* bridge artwork */
+function drawBridge(c,i,j){
+  const p1=g2s(i,j),p2=g2s(i,j+1.7);
+  c.fillStyle='#3f4a42';c.beginPath();c.moveTo(p1.x-14,p1.y);c.lineTo(p2.x-14,p2.y);c.lineTo(p2.x+14,p2.y);c.lineTo(p1.x+14,p1.y);c.closePath();c.fill();
+  c.fillStyle='#84907d';c.beginPath();c.moveTo(p1.x-14,p1.y);c.lineTo(p1.x+14,p1.y);c.lineTo(p1.x+14,p1.y+7);c.lineTo(p1.x-14,p1.y+7);c.closePath();c.fill();
+  c.fillStyle='#d6cfb4';c.beginPath();c.moveTo(p1.x-12,p1.y-2);c.lineTo(p1.x+12,p1.y-2);c.lineTo(p1.x+12,p1.y-5);c.lineTo(p1.x-12,p1.y-5);c.closePath();c.fill();
+}
+function drawWallBlockAlongIBlock(c,a,b,j,half,H){drawWallBlockAlongI(c,a,b,j,half===undefined?.15:half,H||11)}
+function drawWallBlockAlongJBlock(c,i,a,b,half,H){drawWallBlockAlongJ(c,i,a,b,half===undefined?.15:half,H||11)}
+function drawBuilding(c,bk,t){
+  const m=.8+bk.level*.045;
+  c.save();c.translate(0,-(bk.level*1.1));
+  if(bk.type==='palace')drawPalace(c,bk,t);
+  else if(bk.type==='bank')drawBank(c,bk,t);
+  else if(bk.type==='military')drawMilitary(c,bk,t);
+  else if(bk.type==='university')drawUniversity(c,bk,t);
+  else if(bk.type==='residential')drawResidential(c,bk,t);
+  else if(bk.type==='power')drawPower(c,bk,t);
+  else if(bk.type==='industrial')drawIndustrial(c,bk,t);
+  c.restore();
+  // name plank (small label under building)
+  // (drawn after loop below)
+}
+/* ---- animated layer registration (called by renderStatic) ---- */
+function registerAnimations(){
+  const palace=buildings.find(b=>b.type==='palace');
+  if(palace){const topC=g2s(palace.i+1.5,palace.j+1.5);animOps.push((tt)=>{drawFlagOnPole(ctx,topC.x,topC.y-71,S.flag,tt,1.05)})}
+  const uni=buildings.find(b=>b.type==='university');
+  if(uni){const p=g2s(uni.i+1.5,uni.j+2.2);animOps.push((tt)=>{drawFlagOnPole(ctx,p.x,p.y-41,S.flag,tt+0.7,.62)})}
+  // helicopters
+  const mil=buildings.find(b=>b.type==='military');
+  if(mil){
+    animOps.push((tt)=>{const p=g2s(mil.i+2.2,mil.j+3.6);const a=tt*0.7;const hx=p.x+Math.cos(a)*46,hy=p.y-88+Math.sin(a)*22;drawHelicopter(ctx,hx,hy,tt,1)});
+  }
+  if(palace){animOps.push((tt)=>{const p=g2s(palace.i+1.5,palace.j+1.5);const a=tt*0.42+2.1;const hx=p.x+Math.cos(a)*70,hy=p.y-118+Math.sin(a)*26;drawHelicopter(ctx,hx,hy,tt,.92)})}
+  // radar sweep
+  if(mil){const dish=g2s(1.95,1.95);animOps.push((tt)=>{ctx.save();ctx.translate(dish.x,dish.y-38);const a=tt*1.15;const sg=ctx.createLinearGradient(0,0,Math.cos(a)*72,Math.sin(a)*72);sg.addColorStop(0,'rgba(140,240,190,.5)');sg.addColorStop(1,'rgba(140,240,190,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,72,a-.28,a+.28);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(140,240,190,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*72,Math.sin(a)*72);ctx.stroke();ctx.restore()})}
+  // bank $ bubbles
+  const bank=buildings.find(b=>b.type==='bank');
+  if(bank){const vault=g2s(bank.i+4.95,bank.j+1.35);animOps.push((tt)=>{for(let k=0;k<3;k++){const ph=(tt*.5+k*.33)%1;const bx=vault.x-18+Math.sin(tt*1.7+k*2.1)*8,by=vault.y-26-ph*30;const al=.9*(1-ph);ctx.fillStyle='rgba(20,18,8,.55)';ctx.beginPath();ctx.arc(bx+1,by+2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffd66d';ctx.beginPath();ctx.arc(bx,by,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#2e2410';ctx.lineWidth=1.4;ctx.stroke();ctx.fillStyle='#2e2410';ctx.font='800 11px DM Mono';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$',bx,by+1);ctx.globalAlpha=al;ctx.fillText('$',bx,by);ctx.globalAlpha=1}})}
+  // power plant steam
+  const pwr=buildings.find(b=>b.type==='power');
+  if(pwr){const st=g2s(pwr.i+1.7,pwr.j+2.05);animOps.push((tt)=>{for(let k=0;k<5;k++){const ph=(tt*.3+k*.2)%1;const sx2=st.x+Math.sin(tt*1.3+k*2.3)*4,sy2=st.y-44-ph*36;ctx.fillStyle='rgba(238,244,235,'+(0.34*(1-ph))+')';ctx.beginPath();ctx.arc(sx2,sy2,3+ph*7,0,Math.PI*2);ctx.fill()}})}
+  // industrial smoke
+  const ind=buildings.find(b=>b.type==='industrial');
+  if(ind){const mode=INDUSTRY_MODE[S.n]||'generic';
+    if(mode==='mine'){
+      const truck=g2s(ind.i+3.0,ind.j+4.55);
+      animOps.push((tt)=>{const ph=(tt*0.11)%1;const tx=ind.i+.9+ph*4.6,ty=ind.j+4.62;const p=g2s(tx,ty);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(.14);ctx.fillStyle='#3a3126';ctx.fillRect(-7,-2,14,5);ctx.fillStyle='#e8a834';ctx.beginPath();ctx.moveTo(-6,-2);ctx.lineTo(6,-2);ctx.lineTo(6,-5);ctx.lineTo(-6,-5);ctx.closePath();ctx.fill();ctx.fillStyle='#33302e';ctx.fillRect(-7,2,3,3);ctx.fillRect(4,2,3,3);ctx.restore()});
+      animOps.push((tt)=>{const ex=g2s(ind.i+2.35,ind.j+1.15);ctx.save();ctx.translate(ex.x,ex.y-8);ctx.strokeStyle='#e8b54b';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(0,0);const a=-1.15+Math.sin(tt*1.35)*.34;ctx.lineTo(Math.cos(a)*15,Math.sin(a)*15);ctx.stroke();ctx.fillStyle='#e8b54b';ctx.beginPath();ctx.arc(Math.cos(a)*15,Math.sin(a)*15,2.4,0,Math.PI*2);ctx.fill();ctx.restore()});
+    }else{
+      const st=g2s(ind.i+3.55,ind.j+.85);
+      animOps.push((tt)=>{for(let k=0;k<5;k++){const ph=(tt*.34+k*.2)%1;const sx2=st.x+Math.sin(tt*1.1+k*2.3)*3,sy2=st.y-38-ph*30;ctx.fillStyle='rgba(238,244,235,'+(0.3*(1-ph))+')';ctx.beginPath();ctx.arc(sx2,sy2,3+ph*6.4,0,Math.PI*2);ctx.fill()}});
     }
-    addLabel('ENERGY & OIL FIELDS',65,25);
-  }else if(['Japan','South Korea','China'].includes(activeNation?.n)){
-    for(let i=0;i<9;i++){
-      const x=52+i*3,z=25+(i%2)*2;
-      const chip=box(world,x,2,z,2.2,4,2.2,mat(0x74b7bb));registerClickable(chip,3);
-      const chipCap=addMesh(world,new THREE.BoxGeometry(2.7,.18,2.7),mats.gold,x,4.1,z,false,false);registerClickable(chipCap,3);
+  }
+  // river shimmer
+  animOps.push((tt)=>{ctx.save();ctx.setLineDash([16,26]);ctx.lineDashOffset=-tt*14;ctx.strokeStyle='rgba(240,255,250,.55)';ctx.lineWidth=2.4;ctx.beginPath();const m1=g2s(-5,21.2),m2=g2s(23,27.7);ctx.moveTo(m1.x,m1.y);ctx.lineTo(m2.x,m2.y);ctx.stroke();ctx.restore()});
+  // boats
+  for(let k=0;k<2;k++){animOps.push((tt)=>{const ph=(tt*.045+k*.5)%1;const i=-5+ph*28,j=22.15+Math.sin(tt*.7+k*2)*.28;const p=g2s(i,j);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(.2);ctx.fillStyle='#4a3325';ctx.beginPath();ctx.moveTo(-11,0);ctx.lineTo(11,0);ctx.lineTo(7,7);ctx.lineTo(-7,7);ctx.closePath();ctx.fill();ctx.fillStyle='#f3f0dd';ctx.fillRect(-4.5,-9,9,9);ctx.fillStyle='#3b4b57';ctx.fillRect(-3.6,-7.4,3,3.4);ctx.fillStyle='#2b3947';ctx.fillRect(4,-8.4,6,3.2);ctx.fillRect(-9,-6,3.6,2.6);ctx.restore()})}
+  // cars on boulevards
+  const boulevards=[[6.5,1],[12.5,-1]];
+  for(let k=0;k<16;k++){const route=boulevards[k%2];animOps.push((tt)=>{const ph=(tt*.055+k*.166)%1;const ii=ph*20+(route[1]<0?0:0);const i=route[1]>0?ph*19.7+.2:19.7-ph*19.7+.2;const p=g2s(i,route[0]);const dir=route[1]>0?1:-1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(dir*0.142);const paint=(k%11===0)?'#d64d3f':(k%7===0)?'#d8b64f':(k%5===0)?'#516879':'#e9eee4';ctx.fillStyle='#26302c';ctx.fillRect(-6,-3.4,12,2);ctx.fillRect(-6,1.6,12,2);ctx.fillStyle=paint;ctx.fillRect(-6.5,-3,13,6.4);ctx.fillStyle='#e8f1da';ctx.fillRect(2,-2,2.6,2);ctx.restore()})}
+  // citizens (sidewalks near palace plaza & residential walkway)
+  for(let k=0;k<13;k++){const route=(k%3)===0?[11.9,9.9,7.3,11.7]:[12.35,9.9,7.3,11.7];animOps.push((tt)=>{const ph=(tt*.06+k*.29)%1;const i=route[2]+ph*(route[3]-route[2]);const j=route[0]+Math.sin(tt*3+k)*.05;const p=g2s(i,j);const bob=Math.abs(Math.sin(tt*6+k*2.2))*2;ctx.fillStyle='#f3d29b';ctx.beginPath();ctx.arc(p.x,p.y-7-bob,2.4,0,Math.PI*2);ctx.fill();ctx.fillStyle=k%5===0?'#d95443':'#3f5d7a';ctx.beginPath();ctx.arc(p.x,p.y-3.4-bob,2.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#3b5443';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(p.x,p.y-2.6);ctx.lineTo(p.x,p.y+2);ctx.stroke()})}
+  // patrol vehicle on the west sidewalk
+  animOps.push((tt)=>{const ph=(tt*.042)%1;const i=19.3-ph*18.9;const j=6.5;const p=g2s(i,j);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.176);ctx.fillStyle='#3d4a3a';ctx.fillRect(-8,-4.2,16,8.4);ctx.fillStyle='#2e3830';ctx.fillRect(-5.5,-5.6,8,3.2);ctx.fillStyle='#e8b54b';ctx.fillRect(4.2,-1.2,2.4,2.4);ctx.fillStyle='#8ec6cd';ctx.fillRect(-6.8,-2,3.4,4);ctx.strokeStyle='#2e3830';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-6,-5.6);ctx.lineTo(-6,-10);ctx.stroke();ctx.restore()});
+}
+function drawHelicopter(c,x,y,t,s){
+  c.save();c.translate(x,y);c.scale(s,s);
+  c.strokeStyle='#e8e4d2';c.lineWidth=1.2;c.beginPath();c.ellipse(0,0,11,8.6,0,0,Math.PI*2);c.stroke();
+  const rg=Math.sin(t*22)*2.6;
+  c.strokeStyle='#2f362f';c.lineWidth=2.6;c.beginPath();c.moveTo(-14,-8+Math.sin(t*21)*2.4);c.lineTo(14,-8-Math.sin(t*21)*2.4);c.stroke();
+  c.fillStyle='#3a453a';c.beginPath();c.moveTo(-8,6);c.lineTo(8,6);c.lineTo(11,-2);c.lineTo(6,-5);c.lineTo(-7,-4);c.closePath();c.fill();
+  c.fillStyle='#dfe8e2';c.beginPath();c.ellipse(6,-2,3.4,2.4,.4,0,Math.PI*2);c.fill();
+  c.fillStyle='#3a453a';c.fillRect(-13,2,6,1.6);c.strokeStyle='#e8e4d2';c.lineWidth=1;c.beginPath();c.moveTo(3,6);c.lineTo(3,9);c.moveTo(-8,6);c.lineTo(-8,9);c.moveTo(-9,9);c.lineTo(4,9);c.stroke();
+  c.restore();
+}
+/* ============================= Frame loop & badges ============================= */
+let lastStamp=0;
+function frame(t){
+  requestAnimationFrame(frame);
+  const tSec=t/1000;
+  if(!S)return;
+  if(staticDirty){renderStatic();staticDirty=false}
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  applyView();
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(off,WORLD_X,WORLD_Y,WORLD_W,WORLD_H);
+  for(const f of animOps)f(tSec);
+  drawBadges(tSec);
+  canvas.style.cursor='grab';
+}
+function screenPos(i,j){return {x:worldX(i,j)+view.x,y:worldY(i,j)+view.y}}
+function worldX(i,j){const p=g2s(i,j);return p.x*view.z}
+function worldY(i,j){const p=g2s(i,j);return p.y*view.z}
+function toWorldPoint(sx,sy){return {x:(sx-view.x)/view.z,y:(sy-view.y)/view.z}}
+function drawBadges(tSec){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  for(const b of buildings){
+    const p=g2s(b.i+b.w/2,b.j+b.h/2);
+    const sx=p.x*view.z+view.x,sy=p.y*view.z+view.y-(b.type==='palace'?78:58)*view.z-8;
+    if(sx<-60||sy<-40||sx>w+60)continue;
+    const cq = currentConstructionFor(b.key);
+    let label, badgeIcon, bg, fg, col, text;
+    if (cq) { label = cq.remaining + ' oy'; badgeIcon = '🕒'; bg = '#182830'; fg = '#ffdf79'; col = '#ffdf79'; text = label; }
+    else if (b.level >= 10) { label = 'To‘la!'; badgeIcon = '🏆'; bg = '#173327'; fg = '#83edbd'; col = '#83edbd'; text = label; }
+    else { label = 'Yangilash'; badgeIcon = '⬆'; bg = '#4a3312'; fg = '#ffd66d'; col = '#ffd66d'; text = label; }
+    const fsz = 11 * Math.max(0.8, view.z);
+    ctx.font = '800 ' + fsz + 'px DM Mono';
+    const disp = translateText(text);
+    const tw = ctx.measureText((badgeIcon ? badgeIcon + ' ' : '') + disp).width + 20;
+    const bob = Math.sin(tSec * 2.4 + b.i) * 4;
+    const yPos = sy + bob;
+    ctx.fillStyle = 'rgba(0,0,0,.45)'; rrPath(ctx, sx - tw / 2 + 1.5, yPos - 11 + 2, tw, 20, 7); ctx.fill();
+    ctx.fillStyle = bg; rrPath(ctx, sx - tw / 2, yPos - 11, tw, 20, 7); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.4; rrPath(ctx, sx - tw / 2, yPos - 11, tw, 20, 7); ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((badgeIcon ? badgeIcon + ' ' : '') + disp, sx, yPos - 1);
+    if (cq) {
+      const pct = Math.max(0, 1 - cq.remaining / cq.duration);
+      const bw = tw - 4;
+      ctx.fillStyle = 'rgba(0,0,0,.55)'; rrPath(ctx, sx - bw / 2, yPos + 13, bw, 7, 3.5); ctx.fill();
+      ctx.fillStyle = '#ffdf79'; rrPath(ctx, sx - bw / 2 + 1.5, yPos + 14.5, (bw - 3) * pct, 4, 2); ctx.fill();
     }
-    const rail=box(world,61,.9,39,58,.6,2,mat(0x667b7d));registerClickable(rail,3);
-    const train=new THREE.Group();world.add(train);
-    for(let car=0;car<5;car++)addMesh(train,new THREE.BoxGeometry(6,2,2.3),mat(car?0xd7e2dc:0xc64440),car*6,2,0);
-    registerClickable(train,3);animated.push({type:'train',mesh:train,phase:0});addLabel('HIGH-SPEED RAIL & CHIP DISTRICT',62,20);
-  }else if(activeNation?.n==='Germany'){
-    for(let i=0;i<6;i++){
-      const x=57+i*5,z=35+(i%2)*5,rotor=new THREE.Group();world.add(rotor);rotor.position.set(x,19,z);
-      const mast=addMesh(world,new THREE.CylinderGeometry(.22,.45,19,8),mat(0xf0eee0),x,9.5,z);registerClickable(mast,3);
-      for(let blade=0;blade<3;blade++){const wing=box(rotor,0,5,0,.48,10,.3,mat(0xf4f0df));wing.rotation.z=blade*Math.PI*2/3;}
-      registerClickable(rotor,3);animated.push({type:'wind',mesh:rotor,phase:i});
-    }addLabel('WIND & AUTOMOTIVE CORRIDOR',68,29);
+  }
+  // total progress ribbon for construction queue shown as gold ticks at bottom of palace badge area? skip
+}
+/* ============================= HUD ============================= */
+function updateHUD(){
+  if(!S)return;
+  $('treasury').textContent=money(S.treasury);
+  $('energy').textContent=energyLevel()+'%';
+  $('military').textContent=Math.round(S.military)+' / 100';
+  $('influence').textContent=influenceLevel()+' / 100';
+  $('builderCount').textContent=queue.length+'/4';
+  $('shieldMonths').textContent=shieldMonths()+' oy';
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const mo=turn%12,yr=2026+Math.floor(turn/12);
+  $('monthLabel').textContent=translateText(months[mo]+' '+yr+' · MONTH '+String(turn+1).padStart(2,'0')+' / 48');
+  $('nextDate').textContent=translateText(months[(turn+1)%12]+' '+(2026+Math.floor((turn+1)/12)));
+  const lv=Math.max(1,Math.round(buildings.reduce((a,b)=>a+b.level,0)/buildings.length));
+  $('pAvatar').textContent=S.f;
+  $('pName').textContent=S.n;
+  $('pSub').textContent='GDP '+money(S.gdp)+' · Inf '+S.inflation.toFixed(1)+'% · '+S.pop+'M '+translateText('citizens');
+  $('pLevel').textContent='Lv. '+lv;
+  $('pFill').style.width=Math.min(100,lv*10)+'%';
+  $('pApproval').textContent=Math.round(S.approval)+'%';
+  const nUp=upgradeableCount();
+  $('buildBadge').style.display=nUp>0?'grid':'none';$('buildBadge').textContent=nUp;
+  $('mailBadge').style.display=currentCrisis&& $('alertBadge').style.display!=='none'?'grid':'none';
+  $('advLabel').textContent=translateText('Advance Month');
+}
+/* ============================= Modals ============================= */
+function modalHTML(type,content){
+  $('modalKicker').textContent=content.kicker;$('modalTitle').textContent=content.title;$('modalContent').innerHTML=content.html;
+  $('shade').style.display='flex';
+}
+function closeModal(){$('shade').style.display='none'}
+function openModal(type){
+  if(!S)return;
+  if(type==='build'){
+    const items=buildings.map((b,i)=>{const cq=currentConstructionFor(b.key);const pct=b.level*10;return `<article class="card"><h3><span class="mi">${b.icon}</span>${b.name}</h3><p>${b.desc}</p><div class="meter"><i style="width:${pct}%"></i></div><p class="mono" style="font-size:9.5px;color:#b7c8b2">${cq?'⟳ '+translateText('Construction')+' · '+cq.remaining+' oy':'LVL '+b.level+' / 10'}</p><button class="btn" onclick="openBuilding(${i})">${translateText('INSPECT / UPGRADE')} →</button></article>`}).join('');
+    modalHTML('build',{kicker:translateText('Capital development'),title:translateText('Build & upgrade'),html:`<p style="color:#bdcabe;font-size:11.5px;margin:0 0 12px">${translateText('Select a building to inspect its upgrade path, construction time and monthly bonuses.')}</p><div class="cards">${items}</div>`});
+  }else if(type==='diplomacy'){
+    const rows=nations.filter(x=>x.n!==S.n).map(x=>`<article class="card"><h3><span class="mi">${x.f}</span>${x.n}<span class="mono" style="float:right;color:${relations[x.n]<0?'#ff8b7c':'#8befbd'};font-size:13px">${relations[x.n]>0?'+':''}${relations[x.n]}</span></h3><div class="meter"><i style="width:${Math.max(3,Math.min(100,(relations[x.n]+100)/2))}%"></i></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${[['Trade','trade'],['Alliance','alliance'],['Sanctions','sanction'],['Aid','aid'],['War','war']].map(a=>`<button class="btn ${a[1]==='war'?'red':''}" onclick="diplomacy('${x.n}','${a[1]}')">${a[0]}</button>`).join('')}</div></article>`).join('');
+    modalHTML('diplomacy',{kicker:translateText('Foreign relations'),title:translateText('Diplomatic desk'),html:`<p style="color:#bdcabe;font-size:11.5px;margin:0 0 12px">${translateText('Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.')}</p><div class="cards">${rows}</div>`});
+  }else if(type==='laws'){
+    const rows=LAWS.map(l=>`<article class="card"><h3><span class="mi">📜</span>${l[0]}</h3><p>${l[1]}</p><button class="btn gold" onclick="enact('${l[2]}')">${translateText('ENACT DECREE · 12-MO COOLDOWN')}</button></article>`).join('');
+    modalHTML('laws',{kicker:translateText('Executive authority'),title:translateText('Laws & decrees'),html:`<div class="cards">${rows}</div>`});
+  }else if(type==='crisis'){
+    modalHTML('crisis',{kicker:'URGENT · '+translateText('Current month'),title:translateText('Intelligence briefing'),html:crisisHTML()});
   }
 }
-function makeFieldsAndTrees(){
-  for(let f=0;f<24;f++){
-    const x=-86+(f%8)*8,z=37+Math.floor(f/8)*9;
-    const field=box(world,x,.14,z,7,.22,7,mat(f%2?0x91b85f:0xb5c971));field.receiveShadow=true;
-    for(let row=0;row<4;row++)box(world,x-2.5+row*1.5,.3,z,.12,.08,6,mat(0xe2d99c));
-  }
-  for(let i=0;i<70;i++){
-    const angle=i*2.4,r=47+(i%6)*4,x=Math.cos(angle)*r,z=Math.sin(angle)*r*.78;
-    makeTree(x,z,.8+(i%4)*.13);
-  }
+function crisisHTML(){
+  if(!currentCrisis)return '<p>'+translateText('Cabinet has no active crisis alert.')+'</p>';
+  let e=currentCrisis;
+  return `<article class="card"><div class="eyebrow" style="color:#ffd66d">SITUATION REPORT · ${S.cities[0].toUpperCase()} DESK</div><h3 style="font-size:17px;margin:8px 0">${e[0]}</h3><p>${e[1]}</p><div class="choices">${e[2].map((c,i)=>`<button class="choice" onclick="chooseCrisis(${i})"><span>${c[0]}</span><small>${c[1]}</small></button>`).join('')}</div></article>`;
 }
-function makeTraffic(){
-  const roadPaths=[[[-82,13],[81,11]],[[-62,47],[56,-47]],[[-42,-62],[44,63]],[[-20,12],[-20,-41]],[[28,8],[60,42]]];
-  const count=Math.min(45,Math.max(18,Math.round(14+(activeNation?.gdp||1000)/800+(activeNation?.pop||50)/40)));
-  for(let i=0;i<count;i++){
-    const group=new THREE.Group();world.add(group);const color=i%11===0?0xd64d3f:i%5===0?0xd8b64f:0xe2e6d8;
-    addMesh(group,new THREE.BoxGeometry(i%9===0?5.8:3.4,1.15,1.8),mat(color,.38,.16),0,.8,0);
-    addMesh(group,new THREE.BoxGeometry(1.25,.72,1.6),mat(0x92c8d0,.22,.25),-.45,1.52,0,false,false);
-    for(const side of [-1,1]){
-      const head=addMesh(group,new THREE.BoxGeometry(.28,.2,.2),new THREE.MeshStandardMaterial({color:0xfff1b6,emissive:0xffdc75,emissiveIntensity:1.4}),1.7,.85,side*.55,false,false);
-      const tail=addMesh(group,new THREE.BoxGeometry(.22,.2,.2),new THREE.MeshStandardMaterial({color:0xff5244,emissive:0x8b160e}),-1.7,.85,side*.55,false,false);
-    }
-    animated.push({type:'car',mesh:group,phase:Math.random()*Math.PI*2,path:roadPaths[i%roadPaths.length],speed:.18+Math.random()*.28});
-  }
+function openBuilding(i){
+  const b=buildings[i];if(!b)return;
+  const cost=buildingCost(b),income=buildingIncome(b),time=buildingTime(b);
+  const cq=currentConstructionFor(b.key);
+  const html=`<div class="cards"><article class="card"><h3><span class="mi">${b.icon}</span>${translateText('Current structure')} · Level ${b.level} / 10</h3><p>${b.desc}</p><div class="meter"><i style="width:${b.level*10}%"></i></div><p>${translateText('Region')}: ${S.region} · ${b.city+1}${b.city===''?'':''}</p></article><article class="card"><h3><span class="mi">⬆️</span>${translateText('Upgrade to Level')} ${Math.min(10,Math.max(b.level+1,1))}</h3>${cq?`<p class="mono" style="color:#ffdf79;font-size:11px">⟳ ${translateText('Construction')} · ${cq.remaining} oy</p>`:`<p>${translateText('Construction time:')} <b>${time} ${translateText('months')}</b></p><p>${translateText('Upgrade cost:')} <b>${money(cost)}</b></p><p>${translateText('Monthly passive:')} <b>${money(income)}</b></p><div class="meter gold"><i style="width:${Math.min(100,cost/ (S.treasury+cost+1)*100)}%"></i></div><p>${translateText('Bonus:')} ${b.type==='military'?'military +2':b.type==='palace'?'stability +1':b.type==='university'?'approval +1':b.type==='bank'?'military +1':'growth +0.15%'}</p>`}<button class="btn gold" onclick="upgrade(${i})" ${b.level>=10||cq?'disabled':''}>${b.level>=10?translateText('MAX LEVEL'):(cq?translateText('Under construction'):translateText('Start construction'))}</button></article></div>`;
+  modalHTML('building',{kicker:translateText('Current structure'),title:b.icon+' '+b.name,html:html});
 }
-function makeRiverTraffic(){
-  for(let i=0;i<3;i++){
-    const boat=new THREE.Group();world.add(boat);
-    addMesh(boat,new THREE.ConeGeometry(1.8,7,4),mat(0x563d2d),0,.6,0).rotation.x=Math.PI/2;
-    addMesh(boat,new THREE.BoxGeometry(2.6,1.2,3),mat(i===0?0xd6a94f:0xe6ded0),0,1.3,0);
-    animated.push({type:'boat',mesh:boat,phase:i*2.1});
-  }
-}
-function rebuildWorld(state,structures){
-  if(!state||!state.n)return;
-  // The game starts hidden behind country selection, so size the renderer only
-  // after its parent becomes visible; a 1×1 WebGL canvas is otherwise stretched.
-  resize();
-  const isNewCountry=activeNation?.n!==state.n;
-  activeNation=state;
-  clearWorld();makeTerrain();makeRiver();makeFieldsAndTrees();
-  const cityNames=state.cities||['Capital','North City','East City','West City'];
-  const cityPoints=state.n==='Uzbekistan'?[[23,-14],[4,37],[-48,6],[-43,-40]]:[[0,-20],[38,-9],[-36,9],[7,41]];
-  activeCityPoints=cityPoints;
-  cityNames.forEach((name,i)=>makeCityDistrict(name,cityPoints[i%4][0],cityPoints[i%4][1],i));
-  makeRoad([-82,13],[81,11],4.4);makeRoad([-62,47],[56,-47],3.8);makeRoad([-42,-62],[44,63],3.4);makeRoad([-20,12],[-20,-41],3.4);makeRoad([28,8],[60,42],3.2);
-  makeBridge(-20,-7,18);makeBridge(5,8,17);
-  (structures||[]).forEach((b,i)=>makeBuilding(b,i));
-  if(state.n==='Uzbekistan')makeUzbekLandmarks();else makeGenericLandmarks();
-  makeTraffic();makeRiverTraffic();
-  if(isNewCountry){const capital=activeCityPoints[0]||[0,0];camera.position.set(capital[0],95,capital[1]+132);controls.target.set(capital[0],0,capital[1]);controls.update();}
-}
-window.refreshThreeWorld=(state,structures)=>rebuildWorld(state,structures);
-if(window.currentGameState)rebuildWorld(window.currentGameState,window.currentStructures||[]);
-renderer.domElement.addEventListener('pointerdown',event=>event.stopPropagation());
-renderer.domElement.addEventListener('pointerup',event=>event.stopPropagation());
-let didOrbitDrag=false;
-renderer.domElement.addEventListener('click',event=>{
-  if(didOrbitDrag){didOrbitDrag=false;return;}
-  const rect=renderer.domElement.getBoundingClientRect();
-  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
-  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(buildingMeshes,true);
-  if(hits.length){const index=hits[0].object.userData.buildingIndex;if(Number.isInteger(index)&&typeof window.openBuilding==='function')window.openBuilding(index);}
+function openCountrySelect(){$('countries').innerHTML=nations.map((n,i)=>`<button class="country ${n.n==='Uzbekistan'?'featured':''}" onclick="startGame(${i})">${n.n==='Uzbekistan'?'<span class="tag">UZ · KEY</span>':''}<span class="flag">${n.f}</span><b>${n.n}</b><small>${n.region.toUpperCase()} · GDP $${n.gdp.toLocaleString()}B</small></button>`).join('')}
+/* ============================= Interactions ============================= */
+const pointers=new Map();let panState=null,pinchState=null;
+const map=$('map');
+map.addEventListener('pointerdown',e=>{
+  map.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===1){panState={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};map.classList.add('panning')}
+  else if(pointers.size===2){const pts=[...pointers.values()];pinchState={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),z:view.z,cx:(pts[0].x+pts[1].x)/2,cy:(pts[0].y+pts[1].y)/2};panState=null}
 });
-renderer.domElement.addEventListener('wheel',()=>{}, {passive:true});
-window.addEventListener('keydown',event=>{
-  if(event.key.toLowerCase()==='q')controls.rotateLeft(Math.PI/12);
-  if(event.key.toLowerCase()==='e')controls.rotateLeft(-Math.PI/12);
+map.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinchState&&pointers.size===2){const pts=[...pointers.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);const z=Math.max(.45,Math.min(2.2,pinchState.z*d/pinchState.d));const cx=(pts[0].x+pts[1].x)/2,cy=(pts[0].y+pts[1].y)/2;const r=map.getBoundingClientRect();const wx=(cx-r.left-view.x)/view.z,wy=(cy-r.top-view.y)/view.z;view.z=z;view.x=cx-r.left-wx*z;view.y=cy-r.top-wy*z;applyView();return}
+  if(panState){const dx=e.clientX-panState.x,dy=e.clientY-panState.y;if(Math.abs(dx)+Math.abs(dy)>4)panState.moved=true;if(panState.moved){view.x=panState.vx+dx;view.y=panState.vy+dy;clampView();applyView()}}
 });
-let downX=0,downY=0;
-renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;});
-renderer.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)>5){didOrbitDrag=true;setTimeout(()=>didOrbitDrag=false,250);e.stopImmediatePropagation();}});
-function resize(){
-  const width=Math.max(1,host.clientWidth),height=Math.max(1,host.clientHeight);
-  camera.aspect=width/height;camera.updateProjectionMatrix();
-  renderer.setSize(width,height);labels.setSize(width,height);
+map.addEventListener('pointerup',e=>{
+  const wasPan=panState&&!panState.moved;
+  pointers.delete(e.pointerId);
+  if(pointers.size<2)pinchState=null;
+  if(pointers.size===0){map.classList.remove('panning');panState=null;if(wasPan&&S)handleTap(e)}
+});
+map.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);panState=null;pinchState=null;map.classList.remove('panning')});
+map.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=map.getBoundingClientRect();
+  const cx=e.clientX-r.left,cy=e.clientY-r.top;
+  const oldZ=view.z,newZ=Math.max(.45,Math.min(2.4,oldZ*Math.exp(-e.deltaY*0.0012)));
+  const wx=(cx-view.x)/oldZ,wy=(cy-view.y)/oldZ;
+  view.z=newZ;view.x=cx-wx*newZ;view.y=cy-wy*newZ;clampView();applyView();
+},{passive:false});
+function clampView(){
+  const r=map.getBoundingClientRect(),w=r.width,h=r.height;
+  view.x=Math.max(w*0.15,Math.min(w*0.85,view.x));view.y=Math.max(h*0.18,Math.min(h*0.82,view.y));
 }
-window.addEventListener('resize',resize);
-function animate(){
-  requestAnimationFrame(animate);const elapsed=clock.getElapsedTime();
-  const cycle=(Math.sin(elapsed*.035)+1)/2;
-  sun.intensity=.65+cycle*3.1;hemi.intensity=.8+cycle*1.35;
-  sun.color.setHSL(.1+cycle*.025,.42,.7+cycle*.15);
-  scene.background.setHSL(.56-cycle*.04,.35,.18+cycle*.45);
-  scene.fog.color.copy(scene.background);ambientGlow.intensity=(1-cycle)*2.6;
-  lamps.forEach((lamp,i)=>{if(lamp.material?.emissive)lamp.material.emissive.setHex(cycle<.35?0xffbc56:0x000000);});
-  animated.forEach(item=>{
-    item.phase+=.016*item.speed||.016;
-    if(item.type==='car'){
-      const [[ax,az],[bx,bz]]=item.path,p=(item.phase*.08)%1;
-      item.mesh.position.set(ax+(bx-ax)*p,.35,az+(bz-az)*p);
-      item.mesh.rotation.y=-Math.atan2(bx-ax,bz-az);
-    }else if(item.type==='boat'){
-      item.mesh.position.set(-78+(elapsed*3+item.phase*9)%156,.9,Math.sin((-78+(elapsed*3+item.phase*9)%156)*.047)*12);
-      item.mesh.rotation.y=.15;
-    }else if(item.type==='wind')item.mesh.rotation.z=elapsed*1.5+item.phase;
-    else if(item.type==='flag')item.mesh.rotation.y=Math.sin(elapsed*3)*.25;
-    else if(item.type==='excavator')item.mesh.rotation.z=-.65+Math.sin(elapsed*1.6)*.14;
-    else if(item.type==='mineTruck')item.mesh.position.x+=Math.sin(elapsed*.7)*.002;
-    else if(item.type==='train')item.mesh.position.x=-45+(elapsed*9)%90;
-    else if(item.type==='pump')item.mesh.rotation.z=Math.sin(elapsed*2+item.phase)*.18;
-  });
-  controls.update();
-  const occupied=[];
-  worldLabels.forEach(label=>{
-    const distance=camera.position.distanceTo(label.getWorldPosition(new THREE.Vector3()));
-    label.getWorldPosition(_labelWorld);_labelWorld.project(camera);
-    const screenX=(_labelWorld.x+1)*host.clientWidth/2,screenY=(1-_labelWorld.y)*host.clientHeight/2;
-    let visible=label.userData.primary?distance<260:distance<125;
-    if(visible&&occupied.some(point=>Math.hypot(point.x-screenX,point.y-screenY)<(label.userData.primary?72:92)))visible=false;
-    label.visible=visible;
-    if(visible){occupied.push({x:screenX,y:screenY});label.element.style.opacity=distance>95?String(Math.max(.35,1-(distance-95)/90)):'1';}
-  });
-  renderer.render(scene,camera);labels.render(scene,camera);
+function zoomBy(v){const w=map.clientWidth,h=map.clientHeight;const cx=w/2,cy=h/2;const oldZ=view.z,newZ=Math.max(.45,Math.min(2.4,oldZ*v));const wx=(cx-view.x)/oldZ,wy=(cy-view.y)/oldZ;view.z=newZ;view.x=cx-wx*newZ;view.y=cy-wy*newZ;clampView();applyView()}
+function resetView(){centerView();applyView()}
+function handleTap(e){
+  const r=map.getBoundingClientRect();
+  const sx=e.clientX-r.left,sy=e.clientY-r.top;
+  const p=toWorldPoint(sx,sy);
+  let best=null,bestD=1e9;
+  for(const b of buildings){
+    const p2=g2s(b.i+b.w/2,b.j+b.h/2);
+    const d=Math.hypot(p.x-p2.x,p.y-p2.y);
+    const rMax=90;
+    if(d<rMax&&d<bestD){best=b;bestD=d}
+  }
+  if(best)openBuilding(buildings.indexOf(best));
 }
-resize();animate();
+/* ============================= Init ============================= */
+function init(){
+  resizeCanvas();
+  openCountrySelect();
+  const loader=document.getElementById('loading');if(loader)loader.style.display='none';
+  setLanguage(uiLanguage);
+  requestAnimationFrame(frame);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{staticDirty=true});
+}
+window.addEventListener('DOMContentLoaded',init);
+setTimeout(init,0);
 </script>
-
 </body></html>
