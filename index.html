@@ -9,7 +9,7 @@ button{font-family:inherit}
 /* ---------- country select ---------- */
 #select{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:26px;background:radial-gradient(120% 90% at 50% -10%,#1d3a2c 0%,#0d1714 68%);}
 #select::before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(70% 70% at 50% 30%,#000 30%,transparent 100%);pointer-events:none}
-.selectbox{position:relative;width:min(1020px,100%);text-align:center;padding:34px 26px 30px;background:#101c1be6;border:1px solid #547263;border-radius:22px;box-shadow:0 34px 110px #000c}
+.selectbox{position:relative;width:min(1020px,100%);max-height:calc(100vh - 30px);display:flex;flex-direction:column;text-align:center;padding:24px 26px 20px;background:#101c1be6;border:1px solid #547263;border-radius:22px;box-shadow:0 34px 110px #000c}
 .eyebrow{font:700 10px 'DM Mono';letter-spacing:2.2px;color:#a8c5b2;text-transform:uppercase}
 .selectbox h1{font-size:clamp(26px,4.4vw,40px);font-weight:900;margin:12px 0 6px;letter-spacing:-.5px;background:linear-gradient(180deg,#fff,#d9e7d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .selectbox p{color:#b4c2b8;margin:0 auto 24px;max-width:560px;line-height:1.55;font-size:14px}
@@ -21,11 +21,24 @@ button{font-family:inherit}
 .country small{display:block;color:#8fa697;font:700 8.5px 'DM Mono';letter-spacing:.6px;margin-top:6px}
 .country.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 34px #ffd66d22}
 .country .tag{position:absolute;top:-9px;right:10px;background:linear-gradient(#ffe684,#e8a834);color:#3a2c07;border-radius:99px;padding:2px 8px;font:800 8px 'DM Mono';letter-spacing:1px;box-shadow:0 2px 6px #0007}
+.selecttools{display:flex;flex-direction:column;gap:10px;margin:0 auto 14px;max-width:860px}
+.searchbox{width:100%;background:#0b1713;border:1px solid #4c6350;border-radius:12px;color:#e8f0dc;padding:11px 14px;font:600 13px 'DM Sans';outline:none}
+.searchbox:focus{border-color:var(--gold)}
+.regionfilters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.rfbtn{background:#16241c;border:1px solid #38503f;color:#b7c8b2;border-radius:99px;padding:6px 12px;font:700 10px 'DM Mono';letter-spacing:.6px;cursor:pointer}
+.rfbtn:hover{border-color:var(--gold);color:#fff}
+.rfbtn.active{background:linear-gradient(#ffe684,#e8a834);color:#3a2c07;border-color:#ffedaa}
+.countinfo{font:700 10px 'DM Mono';color:#8fa697;letter-spacing:.8px;margin:2px 0 10px}
+.countries{max-height:min(52vh,560px);overflow:auto;padding:12px 4px 4px;scrollbar-width:thin}
+.countries::-webkit-scrollbar{width:8px}
+.countries::-webkit-scrollbar-thumb{background:#38503f;border-radius:99px}
+@media(max-width:900px){.countries{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.countries{grid-template-columns:repeat(2,1fr)}}
 /* ---------- game layout ---------- */
 .game{position:fixed;inset:0;display:none;background:#79a95a}
 #map{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab}
-#map.panning{cursor:grabbing}
-#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map.panning,#map.panning #world{cursor:grabbing}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(115% 115% at 50% 44%,transparent 62%,#0d2a2899 100%)}
 .hud{position:absolute;z-index:10;pointer-events:none}
 .hud>button{pointer-events:auto}
@@ -49,7 +62,8 @@ button{font-family:inherit}
 #mailBtn .ic{font-size:15px}
 #mailBtn .mbadge{background:#f25d4e;color:#fff;border-radius:99px;min-width:17px;height:17px;font:700 10px 'DM Mono';display:grid;place-items:center;padding:0 3px}
 /* top-center builders / shield */
-#builders{top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;pointer-events:auto}
+#topCenter{z-index:11}
+#topCenter #builders{position:static;top:auto;left:auto;right:auto;bottom:auto;transform:none;display:flex;gap:8px;align-items:center;pointer-events:auto}
 .hpill{display:flex;align-items:center;gap:7px;background:var(--glass);border:1px solid #ffffff33;border-radius:99px;padding:7px 13px;box-shadow:0 6px 18px #08151066;backdrop-filter:blur(8px);white-space:nowrap}
 .hpill .ic{font-size:16px}
 .hpill b{font:700 10.5px 'DM Mono';letter-spacing:.8px;color:#f1efd8}
@@ -141,8 +155,18 @@ button{font-family:inherit}
 #loading .mark{font-size:44px;animation:pulse 1.2s ease infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
 #loading p{font:700 11px 'DM Mono';letter-spacing:2.5px;color:#a8c5b2;margin-top:14px;text-transform:uppercase}
+@media(max-width:1200px){#topCenter{top:72px!important}#monthChip{top:122px!important}}
 @media(max-width:1100px){#president .name{max-width:140px}:root{--brand:1}}
 @media(max-width:900px){
+ #resources{top:12px;left:12px;right:auto;gap:4px}
+ #resources .rbar{min-width:42px;padding:7px;gap:0;justify-content:center}
+ #resources .rbar .rl{display:none}
+ #resources .rbar .ric{font-size:16px;width:auto}
+ #resources .rbar .rv{font-size:10px}
+ #langSwitch{gap:1px;padding:2px}#langSwitch button{padding:6px 7px}
+ #president{top:12px;left:auto;right:12px}
+ #topCenter{top:68px!important}
+ #monthChip{top:118px!important}
  #president{padding:7px 8px}#president .avatar{width:40px;height:40px;font-size:20px}
  #president .meta .name{display:none}#president .sub{display:none}#president .lvtrack{width:84px}#president .trophy b{font-size:10px}
  #mailBtn .ml{display:none}#mailBtn{padding:8px}
@@ -156,15 +180,30 @@ button{font-family:inherit}
  #resources .rbar:nth-child(2){display:none}
  #builders{top:112px;bottom:auto;left:14px;right:auto}#president{left:14px}
  #resources{top:12px;right:14px}
+ #bottomLeft{left:8px;bottom:8px;max-width:calc(100vw - 185px);gap:4px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#bottomLeft::-webkit-scrollbar{display:none}#bottomLeft>*{flex-shrink:0}
  #diploBtn{padding:9px 13px}#diploBtn .ic{font-size:20px}#diploBtn .tt b{font-size:11px}
- .iconbtn{width:44px;height:44px;font-size:18px}
+ .iconbtn{width:40px;height:40px;font-size:18px}
  #advanceBtn{padding:10px 13px;font-size:12px}
  #buildBtn{width:56px;height:56px}
 }
+@media(max-width:900px){
+ #resources{top:12px;left:8px;right:auto;gap:3px}
+ #resources .rbar{min-width:42px;padding:6px;gap:0;justify-content:center}
+ #resources .rbar .rl{display:none}
+ #resources .rbar .ric{font-size:15px;width:auto}
+ #resources .rbar .rv{font-size:10px}
+ #langSwitch{gap:1px;padding:2px}#langSwitch button{padding:5px 6px}
+ #president{top:12px;left:auto;right:8px;padding:6px}
+ #topCenter{top:68px!important}
+ #topCenter #builders{position:static;top:auto;left:auto;right:auto;bottom:auto;transform:none}
+ #monthChip{top:118px!important}
+}
+@media(max-width:620px){#president{left:auto}#resources .rbar:nth-child(2){display:none}}
+@media(max-width:380px){#resources .rbar:nth-child(4){display:none}#resources .rbar{min-width:38px;padding:5px}#president .trophy{display:none}}
 </style></head>
 <body>
 <div id="loading"><div class="inner"><div class="mark">◈</div><p>STATECRAFT / 2026</p></div></div>
-<div id="select"><div class="selectbox"><div class="eyebrow">◈ Statecraft · Capital Command · 2026 Scenario</div><h1>Choose your nation</h1><p>Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.</p><div class="countries" id="countries"></div></div></div>
+<div id="select"><div class="selectbox"><div class="eyebrow">◈ Statecraft · Capital Command · 2026 Scenario</div><h1>Choose your nation</h1><p>Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.</p><button id="continueBtn" class="btn gold" style="display:none;margin:0 auto 18px" onclick="loadGame()">↻ Continue saved campaign</button><div class="selecttools"><input class="searchbox" id="nationSearch" type="search" placeholder="Search nations…" autocomplete="off" aria-label="Search nations"><div class="regionfilters" id="regionFilters"></div><div class="countinfo" id="nationCount"></div></div><div class="countries" id="countries"></div></div></div>
 <main class="game" id="game">
   <div id="map"><canvas id="world"></canvas><div class="vignette"></div></div>
   <div class="hud" id="president"><div class="avatar" id="pAvatar">🇺🇿</div><div class="meta"><div class="role">Presidency</div><div class="name" id="pName">—</div><div class="sub mono" id="pSub">—</div><div class="lvrow"><span class="lvtext" id="pLevel">Lv. 0</span><span class="lvtrack"><span class="lvfill" id="pFill" style="width:40%"></span></span></div><div class="trophy"><span class="tc">🏆</span><b id="pApproval">—</b></div></div><button id="mailBtn" onclick="openModal('diplomacy')"><span class="ic">✉️</span><span class="ml">Diplomatic mail</span><span class="mbadge" id="mailBadge">1</span></button></div>
@@ -174,13 +213,18 @@ button{font-family:inherit}
   </div>
   <div class="hud" id="monthChip" style="top:64px;left:50%;transform:translateX(-50%);pointer-events:none"><span class="mono" id="monthLabel" style="font-size:9px;letter-spacing:1.6px;color:#fdfbec;background:#0f1a16cc;border:1px solid #ffffff2e;border-radius:99px;padding:5px 12px;backdrop-filter:blur(6px)">—</span></div>
   <div class="hud" id="resources"><div class="rbar"><span class="ric">🏦</span><div class="rt"><span class="rl">Treasury</span><span class="rv" id="treasury">—</span></div></div><div class="rbar"><span class="ric">⚡</span><div class="rt"><span class="rl">Energy</span><span class="rv" id="energy">—</span></div></div><div class="rbar"><span class="ric">🛡️</span><div class="rt"><span class="rl">Military Power</span><span class="rv" id="military">—</span></div></div><div class="rbar"><span class="ric">🗳️</span><div class="rt"><span class="rl">Influence</span><span class="rv" id="influence">—</span></div></div><div id="langSwitch" role="group" aria-label="Language"><button id="langUZ" onclick="setLanguage('uz')">UZ</button><button id="langEN" onclick="setLanguage('en')">EN</button></div></div>
-  <div class="hud" id="bottomLeft"><button id="diploBtn" onclick="openModal('diplomacy')"><span class="ic">🌐</span><span class="tt"><b>Diplomacy</b><small>World · Treaties · War</small></span></button><button class="iconbtn" title="Events / Laws" onclick="openModal('laws')">📜</button><button class="iconbtn" title="Intel" onclick="openModal('crisis')">🚨<span class="bdg" id="alertBadge" style="display:none">!</span></button></div>
+  <div class="hud" id="bottomLeft"><button id="diploBtn" onclick="openModal('diplomacy')"><span class="ic">🌐</span><span class="tt"><b>Diplomacy</b><small>World · Treaties · War</small></span></button><button class="iconbtn" title="Ministries" onclick="openModal('ministries')">🏛️</button><button class="iconbtn" title="Economy & resources" onclick="openModal('economy')">📊</button><button class="iconbtn" title="Events / Laws" onclick="openModal('laws')">📜</button><button class="iconbtn" title="Intel" onclick="openModal('crisis')">🚨<span class="bdg" id="alertBadge" style="display:none">!</span></button><button class="iconbtn" title="Save game" onclick="saveGame()">💾</button></div>
   <div class="hud" id="bottomRight"><button id="buildBtn" onclick="openModal('build')">🏗️<span class="bdg" id="buildBadge" style="display:none">3</span></button><button id="advanceBtn" onclick="nextTurn()"><span id="advLabel">Advance Month</span><small id="nextDate">JAN 2026</small></button></div>
   <div class="maptools"><button class="maptool" onclick="zoomBy(1.16)" title="Zoom in">＋</button><button class="maptool" onclick="zoomBy(.86)" title="Zoom out">−</button><button class="maptool" onclick="resetView()" title="Center">⌖</button></div>
   <div id="shade" onclick="if(event.target===this)closeModal()"><div id="modal" role="dialog" aria-modal="true"><div class="modalhead"><div><div class="eyebrow" id="modalKicker">Capital Command</div><h2 id="modalTitle">Build</h2></div><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
   <div id="toast"></div>
   <div id="end"><div class="endbox"><div class="eyebrow">Term conclusion</div><h1 id="endTitle"></h1><p id="endText"></p><button class="btn gold" onclick="location.reload()">New mandate</button></div></div>
 </main>
+<script>
+/* Fallback: never trap the user on the splash screen, even if the main
+   script below fails to parse or throws during startup. */
+setTimeout(function(){try{var l=document.getElementById('loading');if(l)l.style.display='none'}catch(e){}},2500);
+</script>
 <script>
 'use strict';
 /* ============================= i18n (UZ default) ============================= */
@@ -225,11 +269,14 @@ const i18nPairs={
 'The invested nation':'Sarmoyador mamlakat','Total citizens':'Umumiy aholi','GDP growth':'YAIM o‘sishi','inflation at':'inflyatsiya','Treasury':'xazina','approval':'ma’qullash','stability':'barqarorlik','military':'harbiy kuch','decision':'qaror','crisis':'inqiroz','Crisis response':'Inqirozga javob','president':'prezident','presidential':'prezidentlik','administration':'ma’muriyat','construction':'qurilish','months':'oy','month':'oy','citizens':'aholi','Regional':'Mintaqaviy','Relations':'Aloqalar','During construction':'Qurilish davrida','Ready':'Tayyor','Upgrading':'Yangilanmoqda','Under construction':'Qurilishda','completes':'tugadi','upgraded to Level':'darajagacha ko‘tarildi','New productive capacity commissioned.':'Yangi ishlab chiqarish quvvati ishga tushdi.','begins implementation.':'ijroni boshladi.','Monthly economic brief:':'Oylik iqtisodiy hisobot:','surplus':'profitsit','deficit':'taqchillik','MONTHLY ECONOMIC BRIEF':'OYLIK IQTISODIY HISOBOT','DECISION':'QAROR','DIPLOMATIC CABLE':'DIPLOMATIK XABAR','EXECUTIVE DECREE':'IJRO FARMONI','PRESIDENTIAL DECISION':'PREZIDENT QARORI','NATIONAL SERVICE':'MILLIY XIZMAT',
 'Market(s)':'Bozorlar','Markets open cautiously as the president takes office.':'Prezident lavozimga kirishar ekan, bozorlar ehtiyotkorlik bilan ish boshladi.','Cabinet begins implementation immediately.':'Vazirlar Mahkamasi ijroni darhol boshlaydi.','draws reaction across the political spectrum.':'siyosiy maydonda turli munosabatlarga sabab bo‘ldi.','remains under a 12-month cooldown.':'12 oylik kutish davrida.','Treasury lacks available funds.':'Xazinada yetarli mablag‘ yo‘q.','Not enough treasury to authorize this action.':'Bu harakatni tasdiqlash uchun xazina mablag‘i yetarli emas.','Insufficient treasury for this construction project.':'Ushbu qurilish loyihasi uchun xazina mablag‘i yetarli emas.','This decree is still on its 12-month cooldown.':'Bu farmon chiqarilgan 12 oy yetarli emas.','You survived the four-year term and secured re-election.':'Siz to‘rt yillik muddatni yakunlab, qayta saylandingiz.','Voters chose a new direction at the end of your term.':'Muddat yakunida saylovchilar yangi yo‘lni tanladilar.','Public approval collapsed below 15%; the administration has lost its mandate.':'Xalq ma’qullashi 15 foizdan tushdi; ma’muriyat o‘z vakolatini yo‘qotdi.','Political stability reached zero. Constitutional government is suspended.':'Siyosiy barqarorlik nolga tushdi. Konstitutsiyaviy boshqaruv to‘xtatildi.','Debt has spiraled beyond the sustainable limit.':'Davlat qarzi barqaror chegaradan oshib ketdi.','Trade agreement signed with':'Bilan savdo bitimi imzolandi','opens new market access.':'yangi bozor eshiklarini ochdi.','Defense pact with':'Bilan mudofaa bitimi tuzildi','strengthens deterrence.':'to‘xtatuvchi salohiyatni oshirdi.','Sanctions imposed on':'ga nisbatan sanksiyalar joriy etildi','bilateral relations sharply deteriorate.':'ikki tomonlama aloqalarni keskin yomonlashtirdi.','Foreign aid delivered to':'ga xorijiy yordam yetkazildi','diplomatic goodwill rises.':'diplomatik ishonchni oshirdi.','Forces prevail in conflict with':'bilan mojaroda kuchlarimiz g‘alaba qozondi','but losses strain stability.':'ammo yo‘qotishlar barqarorlikka bosim qildi.','Campaign against':'ga qarshi harbiy amaliyot','suffers a major defeat; national stability falters.':'yirik mag‘lubiyatga uchradi; mamlakat barqarorligiga putur yetdi.','upgraded to Level':'darajagacha ko‘tarildi','New productive capacity commissioned.':'Yangi ishlab chiqarish quvvati ishga tushdi.','begins implementation.':'ijroni boshladi.','Monthly economic brief:':'Oylik iqtisodiy hisobot:','GDP growth':'YAIM o‘sishi','inflation at':'inflyatsiya','Treasury records a monthly surplus':'Xazina oylik profitsit qayd etdi','posts a monthly deficit':'oylik taqchillik qayd etdi','Construction time:':'Qurilish muddati:','Upgrade cost:':'Yangilash narxi:','Monthly passive:':'Oylik daromad:','DECISION:':'QAROR:','THE EXECUTIVE DESK':'IJRO BOSHKARUV MARKZI','THE DIPLOMATIC DESK':'DIPLOMATIK BO‘LIM','THE BUILDING':'INSHOOT','THE INTELLIGENCE DESK':'RAZVEDKA BO‘LIMI','THE EXECUTIVE':'IJRO KENGASHI','Awaiting briefing…':'Ma’lumot kutilmoqda…','Cabinet has no active crisis alert.':'Vazirlar Mahkamasida faol inqiroz signali yo‘q.','Approval +5, stability +2; substantial cost.':'Ma’qullash +5, barqarorlik +2; katta xarajat.','Growth +0.5; reduced revenue.':'O‘sish +0,5; tushum kamayadi.','Military +5; approval −2.':'Harbiy kuch +5; ma’qullash −2.','Approval +4, stability +4.':'Ma’qullash +4, barqarorlik +4.','Stability −8, approval −5; military +6.':'Barqarorlik −8, ma’qullash −5; harbiy kuch +6.','Growth +0.6; treasury −$5B.':'O‘sish +0,6; xazina −$5 mlrd.','Emergency powers increase security but risk stability and legitimacy.':'Favqulodda vakolatlar xavfsizlikni kuchaytiradi, ammo barqarorlik va qonuniylikka xavf tug‘diradi.',
 'Summary stats':'Xulosaviy ko‘rsatkichlar','Treasury vault status':'Xazina holati','Fiscal rating':'Moliyaviy rating','Public sentiment':'Xalq kayfiyati','Defense posture':'Mudofaa holati','Expansion level':'Kengayish darajasi',
-'Insufficient treasury for this upgrade path.':'Ushbu yangilash yo‘li uchun xazina yetarli emas.','No space available in the construction queue.':'Qurilish navbatida bo‘sh joy yo‘q.','Construction starts in this month.':'Qurilish shu oy boshlanadi.','The Ministry of Finance approves your request.':'Moliya vazirligi arizangizni tasdiqladi.','Construction queue is full.':'Qurilish navbati to‘la.','Building is at its maximum level.':'Inshoot eng yuqori darajaga yetdi.','Tap a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun bino ustiga bosing.','Tap any building to view its construction path.':'Qurilish yo‘lini ko‘rish uchun istalgan binoga teging.','Select a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun binoni tanlang.','Nation is waiting.':'Vatan kutmoqda.','Decide and advance the month.':'Qaror qabul qiling va oyni o‘tkazing.','Year 2026':'2026-yil','Capital control room':'Poytaxt boshqaruv xonasi','Tap building':'Binoga teging','tap and view':'tegin va ko‘r','Tap a building to inspect its upgrade path, construction time and monthly bonuses.':'Yangilash yo‘li, qurilish muddati va oylik foydasini ko‘rish uchun binoni tanlang.','Selected':'Tanlangan','Upgrade to Level':'Darajagacha yangilash','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','— CONSTRUCTING —':'— QURILISHDAGI —','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','SERVE':'XIZMAT','Advisor Desk':'Maslahatchi mas’ul','Liaison Office':'Aloqalar bo‘limi','Commission':'Komissiya','Services':'Xizmatlar','Archives':'Arxiv','Meeting hall':'To‘plashib turish zali','Power':'Energiya','Materials':'Materiallar','Electricity':'Elektr energiyasi','Instrument':'Asbob','Strategic reserves':'Strategik zaxiralar'
+'Insufficient treasury for this upgrade path.':'Ushbu yangilash yo‘li uchun xazina yetarli emas.','No space available in the construction queue.':'Qurilish navbatida bo‘sh joy yo‘q.','Construction starts in this month.':'Qurilish shu oy boshlanadi.','The Ministry of Finance approves your request.':'Moliya vazirligi arizangizni tasdiqladi.','Construction queue is full.':'Qurilish navbati to‘la.','Building is at its maximum level.':'Inshoot eng yuqori darajaga yetdi.','Tap a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun bino ustiga bosing.','Tap any building to view its construction path.':'Qurilish yo‘lini ko‘rish uchun istalgan binoga teging.','Select a building to inspect upgrade path.':'Yangilash yo‘lini ko‘rish uchun binoni tanlang.','Nation is waiting.':'Vatan kutmoqda.','Decide and advance the month.':'Qaror qabul qiling va oyni o‘tkazing.','Year 2026':'2026-yil','Capital control room':'Poytaxt boshqaruv xonasi','Tap building':'Binoga teging','tap and view':'tegin va ko‘r','Tap a building to inspect its upgrade path, construction time and monthly bonuses.':'Yangilash yo‘li, qurilish muddati va oylik foydasini ko‘rish uchun binoni tanlang.','Selected':'Tanlangan','Upgrade to Level':'Darajagacha yangilash','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','— CONSTRUCTING —':'— QURILISHDAGI —','— UNDER CONSTRUCTION —':'— QURILISHDAGI —','SERVE':'XIZMAT','Advisor Desk':'Maslahatchi mas’ul','Liaison Office':'Aloqalar bo‘limi','Commission':'Komissiya','Services':'Xizmatlar','Archives':'Arxiv','Meeting hall':'To‘plashib turish zali','Power':'Energiya','Materials':'Materiallar','Electricity':'Elektr energiyasi','Instrument':'Asbob','Strategic reserves':'Strategik zaxiralar',
+'Choose your nation':'Davlatingizni tanlang','Build your capital. Balance the treasury. Lead through the crises of a four-year mandate.':'Poytaxtingizni obod qiling. Xazinani muvozanatlang. To‘rt yillik mandatdagi inqirozlarni boshqaring.','Search nations…':'Davlatlarni qidirish…','Search nations':'Davlatlarni qidirish','All':'Barchasi','Central Asia':'Markaziy Osiyo','Europe':'Yevropa','Middle East':'Yaqin Sharq','Americas':'Amerika','Asia':'Osiyo','Africa':'Afrika','Oceania':'Okeaniya','Continue saved campaign':'Saqlangan o‘yinni davom ettirish','NATIONS':'DAVLAT','Ministries':'Vazirliklar','Economy & resources':'Iqtisodiyot va resurslar','Save game':'O‘yinni saqlash','CABINET · PUBLIC SERVICES':'VAZIRLAR MAHKAMASI · IJTIMOIY XIZMATLAR','Ministries & budget':'Vazirliklar va budjet','Adjust each ministry from 1–10. Monthly allocations cost treasury; better services improve health, growth, security and public confidence.':'Har bir vazirlikni 1–10 oralig‘ida sozlang. Oylik ajratmalar xazinadan sarflanadi; xizmatlar sog‘liq, o‘sish, xavfsizlik va ishonchni oshiradi.','Health ministry':'Sog‘liqni saqlash vazirligi','Education ministry':'Ta’lim vazirligi','Infrastructure ministry':'Infratuzilma vazirligi','Economy ministry':'Iqtisodiyot vazirligi','Defense ministry':'Mudofaa vazirligi','Culture ministry':'Madaniyat vazirligi','Justice ministry':'Adliya vazirligi','Security ministry':'Ichki xavfsizlik vazirligi','Life expectancy, public health and epidemic response.':'Umr davomiyligi, aholi salomatligi va epidemiyaga qarshi choralar.','Skills, research capacity and long-run productivity.':'Malaka, ilmiy salohiyat va uzoq muddatli unumdorlik.','Transport, utilities and regional connectivity.':'Transport, kommunal tarmoqlar va hududlararo aloqalar.','Industrial output, jobs and economic resilience.':'Sanoat ishlab chiqarishi, ish o‘rinlari va iqtisodiy barqarorlik.','Readiness, deterrence and force modernization.':'Jangovar shaylik, tiyib turish va kuchlarni modernizatsiya qilish.','Tourism, heritage and national soft power.':'Turizm, meros va mamlakatning yumshoq kuchi.','Rule of law, institutional trust and anti-corruption.':'Qonun ustuvorligi, institutlarga ishonch va korrupsiyaga qarshi kurash.','Domestic intelligence, emergency response and stability.':'Ichki razvedka, favqulodda choralar va barqarorlik.','Cut':'Qisqartirish','Fund':'Mablag‘ ajratish','CENTRAL BANK · PRODUCTION · TRADE':'MARKAZIY BANK · ISHLAB CHIQARISH · SAVDO','Economy & resources':'Iqtisodiyot va resurslar','Strategic stocks':'Strategik zaxiralar','Food reserves':'Oziq-ovqat zaxirasi','Raw materials':'Xomashyo','Manufactured goods':'Tayyor mahsulotlar','Electricity reserve':'Elektr zaxirasi','Fiscal & monetary policy':'Fiskal va pul-kredit siyosati','Tax rate':'Soliq stavkasi','Policy interest':'Asosiy stavka','Tax −2%':'Soliq −2%','Tax +2%':'Soliq +2%','Rate −1%':'Stavka −1%','Rate +1%':'Stavka +1%','Issue development loan':'Rivojlanish krediti ajratish','Production & trade':'Ishlab chiqarish va savdo','Sign import contract':'Import shartnomasini imzolash','Import contract delivered food, materials and consumer goods.':'Import shartnomasi oziq-ovqat, xomashyo va iste’mol tovarlarini yetkazdi.','GDP':'YAIM','Growth':'O‘sish','Inflation':'Inflyatsiya','Debt':'Qarz','State doctrine':'Davlat mafkurasi','Official stance':'Rasmiy maqom','Secular state':'Dunyoviy davlat','Market Liberalism':'Bozor liberalizmi','State Capitalism':'Davlat kapitalizmi','Technocracy':'Texnokratiya','Authoritarian Order':'Avtoritar tartib','Ministry funding / capacity set to':'Vazirlik moliyalashtirishi / salohiyati','Treasury too low for ministry reform.':'Vazirlik islohoti uchun xazina mablag‘i yetarli emas.','Campaign saved securely on this device.':'Kampaniya ushbu qurilmada xavfsiz saqlandi.','Save unavailable: browser storage is blocked or full.':'Saqlab bo‘lmadi: brauzer xotirasi bloklangan yoki to‘lgan.','Saved campaign restored.':'Saqlangan kampaniya tiklandi.','No saved campaign found on this device.':'Ushbu qurilmada saqlangan kampaniya topilmadi.','Start a campaign before saving.':'Saqlashdan oldin kampaniyani boshlang.','Could not load save: data is unavailable or damaged.':'Saqlangan ma’lumot mavjud emas yoki buzilgan.','Non-aggression':'Hujum qilmaslik','Research':'Ilmiy hamkorlik','Embassy':'Elchixona','UN vote':'BMT rezolyutsiyasi','Intel':'Razvedka','Deterrence':'Tiyib turish','Nuclear strike':'Yadro zarbasi','Nuclear strike authorized against':'ga yadro zarbasi berildi','Non-aggression pact signed with':'bilan hujum qilmaslik pakti imzolandi','Joint research and technology treaty with':'bilan qo‘shma tadqiqot va texnologiya bitimi boshlandi','Embassy opened in':'da elchixona ochildi','UN resolution sponsored; international coalition and diplomatic influence improve.':'BMT rezolyutsiyasi ilgari surildi; xalqaro koalitsiya va diplomatik ta’sir kuchaydi.','Epidemic alert':'Epidemiya xavfi','Clinics report a fast-spreading outbreak. Health officials ask for emergency resources and temporary safeguards.':'Tibbiyot markazlari tez tarqalayotgan kasallik haqida xabar berdi. Sog‘liqni saqlash mutaxassislari tezkor mablag‘ va vaqtinchalik himoya choralarini so‘ramoqda.','Fund hospitals and vaccination':'Shifoxonalar va emlashni moliyalashtirish','Targeted public-health measures':'Maqsadli sog‘liqni saqlash choralari','Keep services open':'Xizmatlarni ochiq saqlash','Natural disaster':'Tabiiy ofat','Severe flooding has damaged roads and homes in a major region. Rescue teams need immediate funding.':'Kuchli suv toshqini yirik hududdagi yo‘llar va uylarni shikastladi. Qutqaruv guruhlariga zudlik bilan mablag‘ kerak.','Mobilize national response':'Milliy javob choralarini safarbar etish','Deploy the military':'Harbiylarni jalb qilish','Request international aid':'Xalqaro yordam so‘rash','Inflation spiral':'Inflyatsiya spirali','Prices are rising faster than wages. The central bank warns that expectations may become entrenched.':'Narxlar ish haqidan tezroq oshmoqda. Markaziy bank inflyatsion kutilmalar kuchayishi mumkinligidan ogohlantirmoqda.','Raise interest rates':'Foiz stavkalarini oshirish','Target food subsidies':'Oziq-ovqat subsidiyalarini maqsadlash','Freeze prices temporarily':'Narxlarni vaqtincha muzlatish','Separatist mobilization':'Ayirmachilar safarbarligi','Local leaders are demanding autonomy as armed groups test the government’s authority.':'Qurolli guruhlar hukumat vakolatini sinayotgan bir paytda mahalliy rahbarlar muxtoriyat talab qilmoqda.','Offer regional dialogue':'Hududiy muloqot taklif qilish','Invest in local services':'Mahalliy xizmatlarga sarmoya kiritish','Security operation':'Xavfsizlik amaliyoti','Food supply shortage':'Oziq-ovqat taqchilligi','Poor harvests and blocked freight routes have tightened food supplies in urban markets.':'Hosilning pastligi va yuk yo‘llarining yopilishi shahar bozorlarida oziq-ovqat ta’minotini qisqartirdi.','Release grain reserves':'Don zaxirasini chiqarish','Import emergency supplies':'Shoshilinch mahsulotlarni import qilish','Support local growers':'Mahalliy dehqonlarni qo‘llab-quvvatlash','Power grid failure':'Elektr tarmog‘i uzilishi','A major outage has disrupted factories and households. Engineers warn that the grid needs urgent repairs.':'Katta nosozlik zavodlar va xonadonlar faoliyatini to‘xtatdi. Muhandislar tarmoqni zudlik bilan ta’mirlash zarurligini aytmoqda.','Emergency grid repairs':'Elektr tarmog‘ini shoshilinch ta’mirlash','Ration industrial power':'Sanoat elektrini me’yorlash','Lease mobile generators':'Ko‘chma generatorlarni ijaraga olish','Search all 191 nations…':'Barcha 191 davlatni qidirish…','Top 24 powers shown · Search to access every nation':'Eng yirik 24 davlat ko‘rsatilgan · Barchasini topish uchun qidiring','Thermal':'Issiqlik elektri','Hydro':'Gidroenergiya','Solar':'Quyosh energiyasi','Nuclear':'Atom energiyasi','Power source:':'Energiya manbai:','Electricity strategy changed:':'Elektr strategiyasi o‘zgardi:','Search nations':'Davlatlarni qidirish','No nations match that search.':'Qidiruv bo‘yicha davlat topilmadi.','Investment loan issued by central bank.':'Markaziy bank rivojlanish krediti ajratdi.','Land war':'Quruqlikdagi urush','Air campaign':'Havo amaliyoti','Naval campaign':'Dengiz amaliyoti','Annex territory':'Hududni anneksiya qilish','Sabotage':'Diversiya','Territorial annexation of':'hududining anneksiyasi','succeeds, adding disputed territory and economic assets; international isolation deepens.':'muvaffaqiyatli yakunlandi, bahsli hudud va iqtisodiy aktivlar qo‘shildi; xalqaro yakkalanish kuchaydi.','Air campaign':'Havo amaliyoti','Naval campaign':'Dengiz amaliyoti','Land campaign':'Quruqlikdagi amaliyot','prevails against':'ustidan g‘alaba qozondi','but losses strain stability.':'ammo yo‘qotishlar barqarorlikka bosim qildi.','Covert disruption operation against':'ga qarshi yashirin sabotaj amaliyoti','succeeds, but escalation risk rises.':'muvaffaqiyatli bo‘ldi, ammo keskinlashuv xavfi oshdi.'
 };
 const i18nReverse=Object.fromEntries(Object.entries(i18nPairs).map(([en,uz])=>[uz,en]));
 const i18nFolded={uz:Object.fromEntries(Object.entries(i18nPairs).map(([en,uz])=>[en.toLowerCase(),uz])),en:Object.fromEntries(Object.entries(i18nReverse).map(([uz,en])=>[uz.toLowerCase(),en]))};
-let uiLanguage=localStorage.getItem('statecraft-language')||'uz';
+let uiLanguage='uz';
+try{uiLanguage=localStorage.getItem('statecraft-language')||'uz'}catch(e){uiLanguage='uz'}
+let i18nObserver=null,__i18nBusy=false;
 function translateText(value){
   const raw=String(value),trim=raw.trim();
   if(!trim)return raw;
@@ -247,15 +294,22 @@ function translateText(value){
   return result;
 }
 function translateTree(root=document.body){
-  if(!root)return;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  let node;
-  while((node=walker.nextNode()))node.nodeValue=translateText(node.nodeValue);
-  if(root.querySelectorAll)root.querySelectorAll('[title],[aria-label]').forEach(el=>{if(el.title)el.title=translateText(el.title);if(el.getAttribute('aria-label'))el.setAttribute('aria-label',translateText(el.getAttribute('aria-label')));});
+  if(!root||__i18nBusy)return;
+  __i18nBusy=true;
+  try{if(i18nObserver)i18nObserver.disconnect()}catch(e){}
+  try{
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let node;
+    while((node=walker.nextNode())){const t=translateText(node.nodeValue);if(t!==node.nodeValue)node.nodeValue=t}
+    if(root.querySelectorAll)root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>{if(el.title){const t=translateText(el.title);if(t!==el.title)el.title=t}if(el.getAttribute('aria-label')){const t=translateText(el.getAttribute('aria-label'));if(t!==el.getAttribute('aria-label'))el.setAttribute('aria-label',t)}if(el.hasAttribute('placeholder')){const t=translateText(el.getAttribute('placeholder'));if(t!==el.getAttribute('placeholder'))el.setAttribute('placeholder',t)}});
+  }finally{
+    __i18nBusy=false;
+    try{if(i18nObserver&&document.body)i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true})}catch(e){}
+  }
 }
 function setLanguage(language){
   uiLanguage=language==='en'?'en':'uz';
-  localStorage.setItem('statecraft-language',uiLanguage);
+  try{localStorage.setItem('statecraft-language',uiLanguage)}catch(e){}
   document.documentElement.lang=uiLanguage;
   document.getElementById('langUZ')?.classList.toggle('active',uiLanguage==='uz');
   document.getElementById('langEN')?.classList.toggle('active',uiLanguage==='en');
@@ -265,25 +319,253 @@ function setLanguage(language){
 }
 function toggleLanguage(){setLanguage(uiLanguage==='uz'?'en':'uz');}
 window.translateText=translateText;window.getUiLanguage=()=>uiLanguage;window.setLanguage=setLanguage;
-const i18nObserver=new MutationObserver(records=>records.forEach(record=>{
-  if(record.type==='characterData')record.target.nodeValue=translateText(record.target.nodeValue);
-  else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)node.nodeValue=translateText(node.nodeValue);else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);});
-}));
-i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+i18nObserver=new MutationObserver(records=>{
+  if(__i18nBusy)return;
+  records.forEach(record=>{
+    if(record.type==='characterData'){
+      const t=translateText(record.target.nodeValue);
+      if(t!==record.target.nodeValue)record.target.nodeValue=t;
+    }else record.addedNodes.forEach(node=>{
+      if(node.nodeType===Node.TEXT_NODE){const t=translateText(node.nodeValue);if(t!==node.nodeValue)node.nodeValue=t}
+      else if(node.nodeType===Node.ELEMENT_NODE)translateTree(node);
+    });
+  });
+});
+try{if(document.body)i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true})}catch(e){}
 /* ============================= Data ============================= */
-const nations=[
-{n:'Uzbekistan',f:'🇺🇿',region:'Central Asia',gdp:115,treasury:22,pop:37,m:50,s:73,a:66,inf:8.2,debt:35,flag:['#2251b8','#ffffff','#3a9b4e'],cities:['Tashkent','Samarkand','Bukhara','Navoi'],levels:[4,3,3,3,3,4]},
-{n:'United States',f:'🇺🇸',region:'North America',gdp:27360,treasury:920,pop:334,m:93,s:79,a:58,inf:3.1,debt:35000,flag:['#b22234','#ffffff','#3c3b6e'],cities:['Washington, D.C.','New York','Los Angeles','Chicago'],levels:[8,8,7,8,7,8]},
-{n:'Germany',f:'🇩🇪',region:'Europe',gdp:4600,treasury:190,pop:84,m:66,s:84,a:55,inf:2.4,debt:2800,flag:['#000000','#dd0000','#ffcc00'],cities:['Berlin','Hamburg','Munich','Frankfurt'],levels:[7,6,7,7,6,7]},
-{n:'Japan',f:'🇯🇵',region:'East Asia',gdp:4200,treasury:440,pop:123,m:73,s:86,a:60,inf:2.7,debt:9000,flag:['#ffffff','#ffffff','#ffffff'],cities:['Tokyo','Osaka','Kyoto','Nagoya'],levels:[7,6,7,7,7,7]},
-{n:'Brazil',f:'🇧🇷',region:'South America',gdp:2200,treasury:84,pop:216,m:62,s:64,a:50,inf:4.5,debt:1600,flag:['#009c3b','#ffdf00','#002776'],cities:['Brasília','São Paulo','Rio de Janeiro','Manaus'],levels:[4,4,4,4,3,4]},
-{n:'Turkey',f:'🇹🇷',region:'West Asia',gdp:1350,treasury:48,pop:86,m:76,s:61,a:47,inf:32,debt:500,flag:['#e30a17','#ffffff','#e30a17'],cities:['Ankara','Istanbul','Izmir','Antalya'],levels:[4,5,4,4,4,4]},
-{n:'China',f:'🇨🇳',region:'East Asia',gdp:18500,treasury:860,pop:1408,m:98,s:82,a:74,inf:0.5,debt:14500,flag:['#de2910','#de2910','#de2910'],cities:['Beijing','Shanghai','Shenzhen','Chengdu'],levels:[8,8,8,9,8,8]},
-{n:'United Kingdom',f:'🇬🇧',region:'Europe',gdp:3500,treasury:160,pop:69,m:72,s:77,a:52,inf:3.0,debt:3200,flag:['#012169','#ffffff','#c8102e'],cities:['London','Manchester','Edinburgh','Birmingham'],levels:[7,6,7,7,6,7]},
-{n:'India',f:'🇮🇳',region:'South Asia',gdp:4100,treasury:145,pop:1430,m:85,s:69,a:61,inf:4.8,debt:3100,flag:['#ff9933','#ffffff','#138808'],cities:['New Delhi','Mumbai','Bengaluru','Hyderabad'],levels:[6,5,5,6,5,6]},
-{n:'South Korea',f:'🇰🇷',region:'East Asia',gdp:1900,treasury:95,pop:52,m:82,s:80,a:57,inf:2.5,debt:1100,flag:['#ffffff','#ffffff','#ffffff'],cities:['Seoul','Busan','Incheon','Daejeon'],levels:[7,6,7,7,6,7]},
-{n:'Saudi Arabia',f:'🇸🇦',region:'Middle East',gdp:1100,treasury:320,pop:36,m:81,s:85,a:72,inf:2.1,debt:300,flag:['#006c35','#006c35','#006c35'],cities:['Riyadh','Jeddah','Dammam','NEOM'],levels:[6,5,5,6,5,6]},
-{n:'Nigeria',f:'🇳🇬',region:'West Africa',gdp:253,treasury:14,pop:229,m:55,s:49,a:44,inf:24,debt:110,flag:['#078930','#078930','#078930'],cities:['Abuja','Lagos','Kano','Port Harcourt'],levels:[2,2,2,2,1,2]}];
+/* 180+ playable nations: [name, flag, region, GDP $B, pop M, military 0-100, cities] */
+const NATION_ROWS=[
+['Uzbekistan','🇺🇿','Central Asia',115,37,50,['Tashkent','Samarkand','Bukhara','Navoi']],
+['Kazakhstan','🇰🇿','Central Asia',272,20,52,['Astana','Almaty','Shymkent','Aktobe']],
+['Kyrgyzstan','🇰🇬','Central Asia',15,7,30,['Bishkek','Osh','Jalal-Abad','Karakol']],
+['Tajikistan','🇹🇯','Central Asia',12,10,28,['Dushanbe','Khujent','Kulob','Bokhtar']],
+['Turkmenistan','🇹🇲','Central Asia',82,7,38,['Ashgabat','Turkmenabat','Dashoguz','Mary']],
+['Russia','🇷🇺','Europe',2020,144,90,['Moscow','St. Petersburg','Novosibirsk','Yekaterinburg']],
+['Germany','🇩🇪','Europe',4600,84,66,['Berlin','Hamburg','Munich','Frankfurt']],
+['United Kingdom','🇬🇧','Europe',3500,69,72,['London','Manchester','Edinburgh','Birmingham']],
+['France','🇫🇷','Europe',3100,68,70,['Paris','Lyon','Marseille','Lille']],
+['Italy','🇮🇹','Europe',2300,59,62,['Rome','Milan','Naples','Turin']],
+['Spain','🇪🇸','Europe',1600,48,58,['Madrid','Barcelona','Valencia','Seville']],
+['Poland','🇵🇱','Europe',820,38,60,['Warsaw','Krakow','Gdansk','Poznan']],
+['Ukraine','🇺🇦','Europe',180,38,65,['Kyiv','Kharkiv','Odesa','Dnipro']],
+['Netherlands','🇳🇱','Europe',1100,18,55,['Amsterdam','Rotterdam','The Hague','Utrecht']],
+['Belgium','🇧🇪','Europe',620,12,48,['Brussels','Antwerp','Ghent','Bruges']],
+['Sweden','🇸🇪','Europe',590,11,50,['Stockholm','Gothenburg','Malmo','Uppsala']],
+['Norway','🇳🇴','Europe',580,6,52,['Oslo','Bergen','Trondheim','Stavanger']],
+['Denmark','🇩🇰','Europe',400,6,45,['Copenhagen','Aarhus','Odense','Aalborg']],
+['Finland','🇫🇮','Europe',300,6,48,['Helsinki','Tampere','Turku','Oulu']],
+['Ireland','🇮🇪','Europe',540,5,35,['Dublin','Cork','Galway','Limerick']],
+['Portugal','🇵🇹','Europe',290,10,42,['Lisbon','Porto','Braga','Coimbra']],
+['Greece','🇬🇷','Europe',240,10,55,['Athens','Thessaloniki','Patras','Heraklion']],
+['Czechia','🇨🇿','Europe',330,11,50,['Prague','Brno','Ostrava','Plzen']],
+['Slovakia','🇸🇰','Europe',130,5,40,['Bratislava','Kosice','Presov','Zilina']],
+['Hungary','🇭🇺','Europe',220,10,45,['Budapest','Debrecen','Miskolc','Szeged']],
+['Austria','🇦🇹','Europe',520,9,45,['Vienna','Graz','Linz','Salzburg']],
+['Switzerland','🇨🇭','Europe',880,9,40,['Bern','Zurich','Geneva','Basel']],
+['Romania','🇷🇴','Europe',350,19,52,['Bucharest','Cluj-Napoca','Timisoara','Iasi']],
+['Bulgaria','🇧🇬','Europe',100,7,45,['Sofia','Plovdiv','Varna','Burgas']],
+['Croatia','🇭🇷','Europe',82,4,42,['Zagreb','Split','Rijeka','Osijek']],
+['Serbia','🇷🇸','Europe',75,7,48,['Belgrade','Novi Sad','Nis','Kragujevac']],
+['Slovenia','🇸🇮','Europe',68,2,38,['Ljubljana','Maribor','Celje','Kranj']],
+['Bosnia and Herzegovina','🇧🇦','Europe',27,3,35,['Sarajevo','Banja Luka','Tuzla','Zenica']],
+['Albania','🇦🇱','Europe',23,3,32,['Tirana','Durres','Vlore','Shkoder']],
+['Montenegro','🇲🇪','Europe',7,1,30,['Podgorica','Niksic','Bar','Bijelo Polje']],
+['North Macedonia','🇲🇰','Europe',15,2,32,['Skopje','Bitola','Kumanovo','Prilep']],
+['Kosovo','🏳️','Europe',10,2,28,['Pristina','Prizren','Mitrovica','Peja']],
+['Moldova','🇲🇩','Europe',17,3,25,['Chisinau','Tiraspol','Balti','Bendery']],
+['Belarus','🇧🇾','Europe',72,9,55,['Minsk','Gomel','Vitebsk','Grodno']],
+['Lithuania','🇱🇹','Europe',78,3,42,['Vilnius','Kaunas','Klaipeda','Siauliai']],
+['Latvia','🇱🇻','Europe',43,2,38,['Riga','Daugavpils','Liepaja','Jelgava']],
+['Estonia','🇪🇪','Europe',42,1,36,['Tallinn','Tartu','Narva','Parnu']],
+['Iceland','🇮🇸','Europe',31,1,20,['Reykjavik','Akureyri','Vik','Husavik']],
+['Luxembourg','🇱🇺','Europe',85,1,22,['Luxembourg','Esch','Differdange','Dudelange']],
+['Malta','🇲🇹','Europe',19,1,18,['Valletta','Birkirkara','Mosta','Qormi']],
+['Cyprus','🇨🇾','Europe',31,1,30,['Nicosia','Limassol','Larnaca','Paphos']],
+['Andorra','🇦🇩','Europe',3,1,10,['Andorra la Vella','Escaldes','Encamp','Sant Julia']],
+['Monaco','🇲🇨','Europe',9,1,12,['Monte Carlo','Monaco','La Condamine','Fontvieille']],
+['Liechtenstein','🇱🇮','Europe',7,1,8,['Vaduz','Schaan','Balzers','Triesen']],
+['San Marino','🇸🇲','Europe',2,1,8,['San Marino','Serravalle','Borgo Maggiore','Domagnano']],
+['Vatican City','🇻🇦','Europe',1,1,5,['Vatican City','St. Peter Square','Vatican Gardens','Apostolic Palace']],
+['Turkey','🇹🇷','Middle East',1350,86,76,['Ankara','Istanbul','Izmir','Antalya']],
+['Saudi Arabia','🇸🇦','Middle East',1100,36,81,['Riyadh','Jeddah','Dammam','NEOM']],
+['Iran','🇮🇷','Middle East',400,89,78,['Tehran','Mashhad','Isfahan','Tabriz']],
+['Iraq','🇮🇶','Middle East',260,45,60,['Baghdad','Basra','Mosul','Erbil']],
+['Israel','🇮🇱','Middle East',520,10,82,['Jerusalem','Tel Aviv','Haifa','Beersheba']],
+['Jordan','🇯🇴','Middle East',50,11,55,['Amman','Zarqa','Irbid','Aqaba']],
+['Lebanon','🇱🇧','Middle East',27,6,45,['Beirut','Tripoli','Sidon','Tyre']],
+['Syria','🇸🇾','Middle East',60,23,50,['Damascus','Aleppo','Homs','Latakia']],
+['Yemen','🇾🇪','Middle East',22,34,40,['Sanaa','Aden','Taiz','Hodeidah']],
+['Oman','🇴🇲','Middle East',110,5,58,['Muscat','Salalah','Sohar','Nizwa']],
+['United Arab Emirates','🇦🇪','Middle East',510,10,68,['Abu Dhabi','Dubai','Sharjah','Ajman']],
+['Qatar','🇶🇦','Middle East',235,3,62,['Doha','Al Rayyan','Al Wakrah','Umm Salal']],
+['Kuwait','🇰🇼','Middle East',165,4,55,['Kuwait City','Hawalli','Salmiya','Ahmadi']],
+['Bahrain','🇧🇭','Middle East',44,2,48,['Manama','Riffa','Muharraq','Hamad Town']],
+['Palestine','🇵🇸','Middle East',19,5,25,['Ramallah','Gaza City','Hebron','Nablus']],
+['United States','🇺🇸','Americas',27360,334,93,['Washington, D.C.','New York','Los Angeles','Chicago']],
+['Canada','🇨🇦','Americas',2140,40,60,['Ottawa','Toronto','Vancouver','Montreal']],
+['Mexico','🇲🇽','Americas',1800,128,55,['Mexico City','Guadalajara','Monterrey','Puebla']],
+['Brazil','🇧🇷','Americas',2200,216,62,['Brasília','São Paulo','Rio de Janeiro','Manaus']],
+['Argentina','🇦🇷','Americas',640,46,50,['Buenos Aires','Cordoba','Rosario','Mendoza']],
+['Chile','🇨🇱','Americas',335,20,52,['Santiago','Valparaiso','Concepcion','Antofagasta']],
+['Peru','🇵🇪','Americas',270,34,48,['Lima','Arequipa','Trujillo','Cusco']],
+['Colombia','🇨🇴','Americas',340,52,55,['Bogota','Medellin','Cali','Barranquilla']],
+['Venezuela','🇻🇪','Americas',100,28,52,['Caracas','Maracaibo','Valencia','Barquisimeto']],
+['Ecuador','🇪🇨','Americas',115,18,45,['Quito','Guayaquil','Cuenca','Santo Domingo']],
+['Bolivia','🇧🇴','Americas',45,12,40,['Sucre','La Paz','Santa Cruz','Cochabamba']],
+['Paraguay','🇵🇾','Americas',45,7,35,['Asuncion','Ciudad del Este','San Lorenzo','Luque']],
+['Uruguay','🇺🇾','Americas',77,3,38,['Montevideo','Salto','Ciudad de la Costa','Paysandu']],
+['Guyana','🇬🇾','Americas',15,1,22,['Georgetown','Linden','New Amsterdam','Anna Regina']],
+['Suriname','🇸🇷','Americas',4,1,18,['Paramaribo','Lelydorp','Nieuw Nickerie','Moengo']],
+['French Guiana','🇬🇫','Americas',5,1,15,['Cayenne','Kourou','Saint-Laurent','Remire-Montjoly']],
+['Belize','🇧🇿','Americas',3,1,15,['Belmopan','Belize City','San Ignacio','Orange Walk']],
+['Guatemala','🇬🇹','Americas',95,18,35,['Guatemala City','Mixco','Villa Nueva','Quetzaltenango']],
+['Honduras','🇭🇳','Americas',33,10,30,['Tegucigalpa','San Pedro Sula','La Ceiba','Choloma']],
+['El Salvador','🇸🇻','Americas',34,7,28,['San Salvador','Santa Ana','San Miguel','Soyapango']],
+['Nicaragua','🇳🇮','Americas',17,7,25,['Managua','Leon','Masaya','Tipitapa']],
+['Costa Rica','🇨🇷','Americas',86,5,25,['San Jose','Limon','San Ramon','Alajuela']],
+['Panama','🇵🇦','Americas',85,4,30,['Panama City','San Miguelito','Colon','David']],
+['Cuba','🇨🇺','Americas',107,11,45,['Havana','Santiago de Cuba','Camaguey','Holguin']],
+['Jamaica','🇯🇲','Americas',19,3,25,['Kingston','Spanish Town','Portmore','Montego Bay']],
+['Haiti','🇭🇹','Americas',20,12,20,['Port-au-Prince','Carrefour','Delmas','Cap-Haitien']],
+['Dominican Republic','🇩🇴','Americas',125,11,35,['Santo Domingo','Santiago','Los Alcarrizos','Santo Domingo Norte']],
+['Bahamas','🇧🇸','Americas',14,1,12,['Nassau','Freeport','Cooper Town','Marsh Harbour']],
+['Barbados','🇧🇧','Americas',6,1,10,['Bridgetown','Speightstown','Oistins','Bath']],
+['Trinidad and Tobago','🇹🇹','Americas',28,2,22,['Port of Spain','San Fernando','Chaguanas','San Juan']],
+['Antigua and Barbuda','🇦🇬','Americas',2,1,8,['Saint John\'s','Piggotts','Liberta','Bolands']],
+['Dominica','🇩🇲','Americas',1,1,8,['Roseau','Portsmouth','Wesley','Saint Joseph']],
+['Grenada','🇬🇩','Americas',1,1,8,['St. George\'s','Gouyave','Grenville','Victoria']],
+['Saint Lucia','🇱🇨','Americas',2,1,8,['Castries','Vieux Fort','Micoud','Soufriere']],
+['Saint Vincent and the Grenadines','🇻🇨','Americas',1,1,8,['Kingstown','Georgetown','Barrouallie','Bequia']],
+['China','🇨🇳','Asia',18500,1408,98,['Beijing','Shanghai','Shenzhen','Chengdu']],
+['Japan','🇯🇵','Asia',4200,123,73,['Tokyo','Osaka','Kyoto','Nagoya']],
+['India','🇮🇳','Asia',4100,1430,85,['New Delhi','Mumbai','Bengaluru','Hyderabad']],
+['Pakistan','🇵🇰','Asia',340,240,72,['Islamabad','Karachi','Lahore','Faisalabad']],
+['Bangladesh','🇧🇩','Asia',450,173,45,['Dhaka','Chattogram','Khulna','Rajshahi']],
+['Indonesia','🇮🇩','Asia',1370,277,60,['Jakarta','Surabaya','Medan','Bandung']],
+['Thailand','🇹🇭','Asia',500,72,55,['Bangkok','Chiang Mai','Pattaya','Phuket']],
+['Vietnam','🇻🇳','Asia',430,98,65,['Hanoi','Ho Chi Minh City','Da Nang','Hai Phong']],
+['Philippines','🇵🇭','Asia',400,117,50,['Manila','Quezon City','Davao City','Cebu City']],
+['Malaysia','🇲🇾','Asia',400,34,48,['Kuala Lumpur','George Town','Ipoh','Shah Alam']],
+['Singapore','🇸🇬','Asia',500,6,58,['Singapore','Jurong','Woodlands','Tampines']],
+['Myanmar','🇲🇲','Asia',65,54,55,['Naypyidaw','Yangon','Mandalay','Mawlamyaing']],
+['Cambodia','🇰🇭','Asia',30,17,35,['Phnom Penh','Siem Reap','Battambang','Sihanoukville']],
+['Laos','🇱🇦','Asia',18,8,25,['Vientiane','Pakse','Savannakhet','Luang Prabang']],
+['Brunei','🇧🇳','Asia',14,1,20,['Bandar Seri Begawan','Kuala Belait','Seria','Tutong']],
+['Timor-Leste','🇹🇱','Asia',2,1,12,['Dili','Baucau','Suai','Lospalos']],
+['South Korea','🇰🇷','Asia',1900,52,82,['Seoul','Busan','Incheon','Daejeon']],
+['North Korea','🇰🇵','Asia',30,26,80,['Pyongyang','Kaesong','Nampo','Sinuiju']],
+['Mongolia','🇲🇳','Asia',20,3,30,['Ulaanbaatar','Erdenet','Darkhan','Khovd']],
+['Nepal','🇳🇵','Asia',42,30,30,['Kathmandu','Pokhara','Lalitpur','Birgunj']],
+['Bhutan','🇧🇹','Asia',3,1,15,['Thimphu','Phuentsholing','Gelephu','Samdrup Jongkhar']],
+['Sri Lanka','🇱🇰','Asia',75,22,40,['Colombo','Kandy','Galle','Jaffna']],
+['Maldives','🇲🇻','Asia',6,1,10,['Male','Addu City','Fuvahmulah','Kulhudhuffushi']],
+['Afghanistan','🇦🇫','Asia',14,41,35,['Kabul','Kandahar','Herat','Mazar-i-Sharif']],
+['Taiwan','🇹🇼','Asia',790,24,75,['Taipei','New Taipei','Taichung','Kaohsiung']],
+['Nigeria','🇳🇬','Africa',253,229,55,['Abuja','Lagos','Kano','Port Harcourt']],
+['Egypt','🇪🇬','Africa',400,112,70,['Cairo','Alexandria','Giza','Luxor']],
+['Ethiopia','🇪🇹','Africa',160,126,50,['Addis Ababa','Gondar','Mekelle','Adama']],
+['South Africa','🇿🇦','Africa',380,60,58,['Pretoria','Cape Town','Durban','Johannesburg']],
+['Kenya','🇰🇪','Africa',110,55,45,['Nairobi','Mombasa','Kisumu','Nakuru']],
+['Tanzania','🇹🇿','Africa',85,67,40,['Dodoma','Dar es Salaam','Mwanza','Arusha']],
+['Uganda','🇺🇬','Africa',50,48,35,['Kampala','Gulu','Lira','Jinja']],
+['Angola','🇦🇴','Africa',80,36,42,['Luanda','Huambo','Lubango','Cabinda']],
+['Algeria','🇩🇿','Africa',240,45,60,['Algiers','Oran','Constantine','Annaba']],
+['Morocco','🇲🇦','Africa',140,37,55,['Rabat','Casablanca','Marrakech','Fes']],
+['Tunisia','🇹🇳','Africa',47,12,45,['Tunis','Sfax','Sousse','Gabes']],
+['Libya','🇱🇾','Africa',45,7,45,['Tripoli','Benghazi','Misrata','Tobruk']],
+['Sudan','🇸🇩','Africa',35,48,45,['Khartoum','Port Sudan','Nyala','El Obeid']],
+['South Sudan','🇸🇸','Africa',3,11,20,['Juba','Wau','Malakal','Yei']],
+['Ghana','🇬🇭','Africa',76,34,38,['Accra','Kumasi','Tamale','Takoradi']],
+['Ivory Coast','🇨🇮','Africa',78,29,35,['Yamoussoukro','Abidjan','Bouake','Daloa']],
+['Cameroon','🇨🇲','Africa',49,28,38,['Yaounde','Douala','Garoua','Bamenda']],
+['Mali','🇲🇱','Africa',19,23,35,['Bamako','Sikasso','Koutiala','Segou']],
+['Niger','🇳🇪','Africa',16,27,28,['Niamey','Zinder','Maradi','Agadez']],
+['Burkina Faso','🇧🇫','Africa',23,23,30,['Ouagadougou','Bobo-Dioulasso','Koudougou','Ouahigouya']],
+['Senegal','🇸🇳','Africa',31,18,32,['Dakar','Touba','Thies','Rufisque']],
+['Guinea','🇬🇳','Africa',21,14,28,['Conakry','Nzerekore','Kankan','Kindia']],
+['Sierra Leone','🇸🇱','Africa',5,9,22,['Freetown','Bo','Kenema','Makeni']],
+['Liberia','🇱🇷','Africa',4,5,18,['Monrovia','Gbarnga','Buchanan','Ganta']],
+['Togo','🇹🇬','Africa',9,9,22,['Lome','Sokode','Kara','Kpalime']],
+['Benin','🇧🇯','Africa',19,13,25,['Porto-Novo','Cotonou','Abomey-Calavi','Djougou']],
+['Chad','🇹🇩','Africa',13,18,30,['N\'Djamena','Moundou','Sarh','Abeche']],
+['Central African Republic','🇨🇫','Africa',2,6,15,['Bangui','Bimbo','Mbaiki','Berberati']],
+['DR Congo','🇨🇩','Africa',70,102,35,['Kinshasa','Lubumbashi','Mbuji-Mayi','Kisangani']],
+['Congo','🇨🇬','Africa',15,6,25,['Brazzaville','Pointe-Noire','Dolisie','Nkayi']],
+['Gabon','🇬🇦','Africa',20,2,25,['Libreville','Port-Gentil','Franceville','Oyem']],
+['Equatorial Guinea','🇬🇶','Africa',12,2,22,['Malabo','Bata','Ebebiyin','Acalayong']],
+['Rwanda','🇷🇼','Africa',14,14,30,['Kigali','Musanze','Rubavu','Rusizi']],
+['Burundi','🇧🇮','Africa',8,13,20,['Gitega','Bujumbura','Ngozi','Ruyigi']],
+['Somalia','🇸🇴','Africa',11,18,25,['Mogadishu','Hargeisa','Galkayo','Bosaso']],
+['Djibouti','🇩🇯','Africa',4,1,20,['Djibouti City','Ali Sabieh','Tadjoura','Obock']],
+['Eritrea','🇪🇷','Africa',2,4,30,['Asmara','Keren','Massawa','Assab']],
+['Mozambique','🇲🇿','Africa',20,33,30,['Maputo','Matola','Beira','Nampula']],
+['Zambia','🇿🇲','Africa',28,20,28,['Lusaka','Kitwe','Ndola','Livingstone']],
+['Zimbabwe','🇿🇼','Africa',27,16,35,['Harare','Bulawayo','Chitungwiza','Mutare']],
+['Botswana','🇧🇼','Africa',20,3,28,['Gaborone','Francistown','Maun','Kasane']],
+['Namibia','🇳🇦','Africa',13,3,25,['Windhoek','Walvis Bay','Swakopmund','Oshakati']],
+['Madagascar','🇲🇬','Africa',16,30,22,['Antananarivo','Toamasina','Antsirabe','Mahajanga']],
+['Mauritius','🇲🇺','Africa',14,1,15,['Port Louis','Beau Bassin','Curepipe','Quatre Bornes']],
+['Seychelles','🇸🇨','Africa',2,1,10,['Victoria','Anse Royale','Cascade','Port Glaud']],
+['Comoros','🇰🇲','Africa',1,1,10,['Moroni','Mutsamudu','Fomboni','Domoni']],
+['Cape Verde','🇨🇻','Africa',2,1,12,['Praia','Mindelo','Santa Maria','Assomada']],
+['São Tomé and Príncipe','🇸🇹','Africa',1,1,8,['Sao Tome','Santo Antonio','Neves','Santana']],
+['Guinea-Bissau','🇬🇼','Africa',2,2,15,['Bissau','Gabú','Bafata','Cacheu']],
+['Gambia','🇬🇲','Africa',2,3,15,['Banjul','Serekunda','Brikama','Bakau']],
+['Eswatini','🇸🇿','Africa',5,1,20,['Mbabane','Manzini','Nhlangano','Siteki']],
+['Lesotho','🇱🇸','Africa',2,2,15,['Maseru','Teyateyaneng','Mafeteng','Quthing']],
+['Australia','🇦🇺','Oceania',1700,26,65,['Canberra','Sydney','Melbourne','Perth']],
+['New Zealand','🇳🇿','Oceania',250,5,45,['Wellington','Auckland','Christchurch','Hamilton']],
+['Fiji','🇫🇯','Oceania',5,1,15,['Suva','Lautoka','Nadi','Labasa']],
+['Papua New Guinea','🇵🇬','Oceania',30,10,25,['Port Moresby','Lae','Arawa','Mount Hagen']],
+['Solomon Islands','🇸🇧','Oceania',2,1,10,['Honiara','Gizo','Auki','Kirakira']],
+['Vanuatu','🇻🇺','Oceania',1,1,8,['Port Vila','Luganville','Norsup','Isangel']],
+['Samoa','🇼🇸','Oceania',1,1,8,['Apia','Vaitele','Faleasiu','Fagamalo']],
+['Tonga','🇹🇴','Oceania',1,1,8,['Nuku\'alofa','Neiafu','Hihifo','Tofoa']],
+['Kiribati','🇰🇮','Oceania',1,1,8,['Tarawa','Kiritimati','Betio','Tabiteuea']],
+['Micronesia','🇫🇲','Oceania',1,1,8,['Palikir','Weno','Kolonia','Uligay']],
+['Marshall Islands','🇲🇭','Oceania',1,1,8,['Majuro','Ebeye','Arno','Wotje']],
+['Palau','🇵🇼','Oceania',1,1,8,['Ngerulmud','Koror','Melekeok','Airai']],
+['Nauru','🇳🇷','Oceania',1,1,8,['Yaren','Baiti','Anabar','Anetan']],
+['Tuvalu','🇹🇻','Oceania',1,1,8,['Funafuti','Nanumea','Nukufetau','Vaitupu']]
+];
+function __hash(str){let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0}return h}
+const __FLAG_PALETTES=[['#2251b8','#ffffff','#3a9b4e'],['#b22234','#ffffff','#3c3b6e'],['#000000','#dd0000','#ffcc00'],['#ffffff','#ffffff','#ffffff'],['#009c3b','#ffdf00','#002776'],['#e30a17','#ffffff','#e30a17'],['#de2910','#de2910','#de2910'],['#012169','#ffffff','#c8102e'],['#ff9933','#ffffff','#138808'],['#006c35','#006c35','#006c35'],['#078930','#078930','#078930'],['#00247d','#ffffff','#ce1126'],['#0055a4','#ffffff','#ef4135'],['#009246','#ffffff','#ce2b37'],['#aa151b','#f1bf00','#aa151b'],['#ffffff','#002868','#bf0a30'],['#007a3d','#ffffff','#ce1126'],['#000000','#dd0000','#ffcc00'],['#ba0c2f','#ffffff','#00247d'],['#0039a6','#ffffff','#d21034']];
+const nations=NATION_ROWS.map(row=>{
+  const n=row[0],f=row[1],region=row[2],gdp=row[3],pop=row[4],m=row[5],cities=row[6];
+  const h=__hash(n);
+  const r1=(h%1000)/1000,r2=((h>>10)%1000)/1000,r3=((h>>20)%1000)/1000;
+  const treasury=Math.max(1,Math.round(gdp*(0.08+r1*0.14)));
+  const s=Math.round(45+r2*45);
+  const a=Math.round(40+r3*35);
+  const inf=Math.round((1+r1*12)*10)/10;
+  const debt=Math.round(gdp*(0.2+r2*1.1));
+  const flag=__FLAG_PALETTES[h%__FLAG_PALETTES.length];
+  const base=Math.max(1,Math.min(8,Math.round(m/15)));
+  const levels=[0,1,2,3,4,5].map(i=>Math.max(1,Math.min(9,base+(((h>>(i*3))%3)-1))));
+  return {n:n,f:f,region:region,gdp:gdp,treasury:treasury,pop:pop,m:m,s:s,a:a,inf:inf,debt:debt,flag:flag,cities:cities,levels:levels};
+});
+/* Hand-tuned overrides for major powers (realistic starting stats) */
+(function(){
+  const O={
+    'Uzbekistan':{treasury:22,s:73,a:66,inf:8.2,debt:35,flag:['#2251b8','#ffffff','#3a9b4e'],levels:[4,3,3,3,3,4]},
+    'United States':{treasury:920,s:79,a:58,inf:3.1,debt:35000,flag:['#b22234','#ffffff','#3c3b6e'],levels:[8,8,7,8,7,8]},
+    'China':{treasury:860,s:82,a:74,inf:0.5,debt:14500,flag:['#de2910','#de2910','#de2910'],levels:[8,8,8,9,8,8]},
+    'Russia':{treasury:180,s:75,a:62,inf:7.5,debt:400,flag:['#ffffff','#0039a6','#d52b1e'],levels:[8,7,7,8,7,8]},
+    'Germany':{treasury:190,s:84,a:55,inf:2.4,debt:2800,flag:['#000000','#dd0000','#ffcc00'],levels:[7,6,7,7,6,7]},
+    'United Kingdom':{treasury:160,s:77,a:52,inf:3.0,debt:3200,flag:['#012169','#ffffff','#c8102e'],levels:[7,6,7,7,6,7]},
+    'Japan':{treasury:440,s:86,a:60,inf:2.7,debt:9000,flag:['#ffffff','#ffffff','#ffffff'],levels:[7,6,7,7,7,7]},
+    'India':{treasury:145,s:69,a:61,inf:4.8,debt:3100,flag:['#ff9933','#ffffff','#138808'],levels:[6,5,5,6,5,6]},
+    'Brazil':{treasury:84,s:64,a:50,inf:4.5,debt:1600,flag:['#009c3b','#ffdf00','#002776'],levels:[4,4,4,4,3,4]},
+    'Turkey':{treasury:48,s:61,a:47,inf:32,debt:500,flag:['#e30a17','#ffffff','#e30a17'],levels:[4,5,4,4,4,4]},
+    'Saudi Arabia':{treasury:320,s:85,a:72,inf:2.1,debt:300,flag:['#006c35','#006c35','#006c35'],levels:[6,5,5,6,5,6]},
+    'Nigeria':{treasury:14,s:49,a:44,inf:24,debt:110,flag:['#078930','#078930','#078930'],levels:[2,2,2,2,1,2]},
+    'South Korea':{treasury:95,s:80,a:57,inf:2.5,debt:1100,flag:['#ffffff','#ffffff','#ffffff'],levels:[7,6,7,7,6,7]},
+    'France':{treasury:140,s:76,a:53,inf:2.8,debt:3100,flag:['#0055a4','#ffffff','#ef4135'],levels:[7,6,7,7,6,7]},
+    'Australia':{treasury:120,s:82,a:56,inf:3.2,debt:1100,flag:['#00247d','#ffffff','#ce1126'],levels:[7,6,7,7,6,7]},
+    'Canada':{treasury:110,s:83,a:57,inf:2.9,debt:1500,flag:['#ff0000','#ffffff','#ff0000'],levels:[7,6,7,7,6,7]}
+  };
+  nations.forEach(n=>{if(O[n.n])Object.assign(n,O[n.n])});
+})();
 const INDUSTRY_MODE={'Uzbekistan':'mine','Saudi Arabia':'refinery','United States':'refinery','Brazil':'refinery','South Korea':'chip','Japan':'chip','China':'chip','Germany':'auto','Turkey':'auto','Nigeria':'generic','India':'generic','United Kingdom':'generic','United Kingdom':'generic'};
 const INDUSTRY_LABEL={mine:'MURUNTOV · GOLD / URANIUM',refinery:'ENERGY & OIL FIELDS',chip:'HIGH-SPEED RAIL & CHIP DISTRICT',auto:'WIND & AUTOMOTIVE CORRIDOR',generic:'PULSE INFRASTRUCTURE'};
 /* Buildings: key, name, icon, grid [i,j,w,h], type, city idx */
@@ -302,7 +584,13 @@ const crises=[
 ['Cost-of-living protests','Peaceful rallies have formed in the capital amid rising food prices and wage concerns.',[['Meet labor representatives','Approval +3 · Stability +2'],['Announce wage support','Approval +4 · Treasury −$5B'],['Restrict demonstrations','Stability −4 · Approval −5']]],
 ['Technology investment boom','A major technology consortium offers new domestic investment, seeking favorable tax treatment.',[['Offer a tax incentive','GDP +0.5 · Treasury −$2B'],['Negotiate a national pact','GDP +0.2 · Approval +2'],['Decline the offer','Treasury +$1B · GDP −0.2']]],
 ['Trade partnership offer','A key trading partner proposes expanded market access with strategic implications.',[['Sign the agreement','GDP +0.4 · Relations +10'],['Seek stronger safeguards','GDP +0.1 · Stability +1'],['Reject the proposal','Approval +1 · Relations −6']]],
-['Procurement scandal','Investigative journalists report alleged kickbacks involving senior public officials.',[['Launch independent inquiry','Approval +3 · Stability +1'],['Dismiss implicated officials','Stability +2 · Treasury −$1B'],['Defend the administration','Approval −4 · Stability −3']]]];
+['Procurement scandal','Investigative journalists report alleged kickbacks involving senior public officials.',[['Launch independent inquiry','Approval +3 · Stability +1'],['Dismiss implicated officials','Stability +2 · Treasury −$1B'],['Defend the administration','Approval −4 · Stability −3']]],
+['Epidemic alert','Clinics report a fast-spreading outbreak. Health officials ask for emergency resources and temporary safeguards.',[['Fund hospitals and vaccination','Treasury −$4B · Health +'],['Targeted public-health measures','Approval +2 · Growth −0.1'],['Keep services open','Growth +0.2 · Health risk rises']]],
+['Natural disaster','Severe flooding has damaged roads and homes in a major region. Rescue teams need immediate funding.',[['Mobilize national response','Treasury −$5B · Stability +2'],['Deploy the military','Military −1 · Approval +2'],['Request international aid','Relations + · Treasury saved']]],
+['Inflation spiral','Prices are rising faster than wages. The central bank warns that expectations may become entrenched.',[['Raise interest rates','Inflation −0.4 · Growth −0.2'],['Target food subsidies','Treasury −$3B · Approval +3'],['Freeze prices temporarily','Approval +1 · Growth −0.3']]],
+['Separatist mobilization','Local leaders are demanding autonomy as armed groups test the government’s authority.',[['Offer regional dialogue','Stability +3 · Growth −0.1'],['Invest in local services','Treasury −$3B · Approval +2'],['Security operation','Military +2 · Stability −3']]],
+['Food supply shortage','Poor harvests and blocked freight routes have tightened food supplies in urban markets.',[['Release grain reserves','Food stocks + · Treasury −$2B'],['Import emergency supplies','Food stocks + · Treasury −$4B'],['Support local growers','Growth +0.2 · Treasury −$3B']]],
+['Power grid failure','A major outage has disrupted factories and households. Engineers warn that the grid needs urgent repairs.',[['Emergency grid repairs','Treasury −$4B · Electricity +'],['Ration industrial power','Approval −1 · Food protected'],['Lease mobile generators','Treasury −$3B · Growth +0.1']]]];
 const LAWS=[
 ['Universal healthcare','Approval +5, stability +2; substantial cost.','health'],
 ['Technology tax cuts','Growth +0.5; reduced revenue.','tech'],
@@ -314,6 +602,19 @@ const LAWS=[
 const $=id=>document.getElementById(id);
 let S=null,buildings=[],relations={},evt=0,turn=0,history=[],cooldown={},currentCrisis=null,news=[],queue=[],audio=null;
 function money(v){return '$'+(Math.abs(v)>=1000?(v/1000).toFixed(2)+'T':v.toFixed(1)+'B')}
+const MINISTRIES=[['Health','🏥','Life expectancy, public health and epidemic response.'],['Education','🎓','Skills, research capacity and long-run productivity.'],['Infrastructure','🛣️','Transport, utilities and regional connectivity.'],['Economy','🏭','Industrial output, jobs and economic resilience.'],['Defense','🛡️','Readiness, deterrence and force modernization.'],['Culture','🎭','Tourism, heritage and national soft power.'],['Justice','⚖️','Rule of law, institutional trust and anti-corruption.'],['Security','🕵️','Domestic intelligence, emergency response and stability.']];
+function setPowerMix(value){if(!S)return;if(!['Thermal','Hydro','Solar','Nuclear'].includes(value))return;S.powerMix=value;toast('Electricity strategy changed: '+value+'.');updateHUD();openModal('economy')}
+function ministryAdjust(key,delta){if(!S)return;const old=S.ministryLevels[key]||5,next=Math.max(1,Math.min(10,old+delta));if(next===old)return;const cost=S.gdp*.000025*Math.abs(delta);if(S.treasury<cost){toast('Treasury too low for ministry reform.');return}S.treasury-=cost;S.ministryLevels[key]=next;toast(`${key} ministry funding / capacity set to ${next}/10 · ${money(cost)} allocated`);updateHUD();openModal('ministries')}
+function setDoctrine(kind,value){if(!S)return;if(kind==='ideology')S.ideology=value;else S.religion=value;S.stability=Math.max(0,Math.min(100,S.stability+1));addNews(`Constitutional direction updated: ${value}.`);openModal('laws')}
+function economyAction(action){if(!S)return;const cost=S.gdp*.00004;if(action==='taxUp'){S.taxRate=Math.min(40,S.taxRate+2);S.approval-=1;toast('Tax rate raised to '+S.taxRate+'%; revenue will increase.')}
+else if(action==='taxDown'){S.taxRate=Math.max(5,S.taxRate-2);S.approval+=1;toast('Tax rate lowered to '+S.taxRate+'%; households gain relief.')}
+else if(action==='loan'){S.treasury+=Math.max(1,S.gdp*.0005);S.debtNow+=Math.max(1,S.gdp*.00055);S.inflation+=.4;toast('Central bank issued a development loan.')}
+else if(action==='rateUp'){S.interestRate=Math.min(20,S.interestRate+1);S.inflation=Math.max(0,S.inflation-.25);S.growth-=.12;toast('Policy rate raised to '+S.interestRate+'%.')}
+else if(action==='rateDown'){S.interestRate=Math.max(0,S.interestRate-1);S.growth+=.15;S.inflation+=.15;toast('Policy rate lowered to '+S.interestRate+'%.')}
+else if(action==='trade'){if(S.treasury<cost){toast('Insufficient treasury to sign a food and materials import contract.');return}S.treasury-=cost;S.food=Math.min(100,S.food+18);S.materials=Math.min(100,S.materials+14);S.goods=Math.min(100,S.goods+10);toast('Import contract delivered food, materials and consumer goods.')}
+updateHUD();openModal('economy')}
+function saveGame(quiet=false){try{if(!S){if(!quiet)toast('Start a campaign before saving.');return}localStorage.setItem('statecraft-save-v2',JSON.stringify({S,turn,history,cooldown,evt,news,queue,buildings,relations,currentCrisis}));if(!quiet)toast('Campaign saved securely on this device.')}catch(e){if(!quiet)toast('Save unavailable: browser storage is blocked or full.')}}
+function loadGame(){try{const raw=localStorage.getItem('statecraft-save-v2');if(!raw){toast('No saved campaign found on this device.');return}const d=JSON.parse(raw);if(!d?.S||!Number.isInteger(d.S.nationIndex))throw Error('invalid save');startGame(d.S.nationIndex);S=d.S;turn=d.turn||0;history=d.history||[];cooldown=d.cooldown||{};evt=d.evt||0;news=d.news||[];queue=d.queue||[];buildings=d.buildings||buildings;relations=d.relations||relations;currentCrisis=d.currentCrisis||currentCrisis;renderStatic();updateHUD();toast('Saved campaign restored.')}catch(e){toast('Could not load save: data is unavailable or damaged.')}}
 function buildingCost(b){const lv=(b.level||0)+1;return (lv*lv)*S.gdp*.00028+(b.type==='industrial'?S.gdp*.0005:0)}
 function buildingIncome(b){const lv=(b.level||0)+1;return lv*S.gdp*.0000026}
 function buildingTime(b){const lv=b.level||0;return lv>=7?3:lv>=4?2:1}
@@ -328,18 +629,21 @@ function currentConstructionFor(key){return queue.find(x=>x.key===key)}
 function upgradeableCount(){return buildings.filter(b=>b.level<10&&!currentConstructionFor(b.key)).length}
 function startGame(idx){
   const n=nations[idx];
-  S={n:n.n,f:n.f,region:n.region,gdp:n.gdp,treasury:n.treasury,pop:n.pop,m:n.m,s:n.s,a:n.a,inf:n.inf,debt:n.debt,flag:n.flag,cities:n.cities,nationIndex:idx,growth:n.n==='Uzbekistan'?5.8:n.n==='Nigeria'?3.2:2.1,approval:n.a,stability:n.s,military:n.m,inflation:n.inf,debtNow:n.debt};
+  S={n:n.n,f:n.f,region:n.region,gdp:n.gdp,treasury:n.treasury,pop:n.pop,m:n.m,s:n.s,a:n.a,inf:n.inf,debt:n.debt,flag:n.flag,cities:n.cities,nationIndex:idx,growth:n.n==='Uzbekistan'?5.8:n.n==='Nigeria'?3.2:2.1,approval:n.a,stability:n.s,military:n.m,inflation:n.inf,debtNow:n.debt,food:70,materials:55,goods:48,electricity:62,territories:1,taxRate:20,interestRate:5,powerMix:'Thermal',ideology:'Technocracy',religion:'Secular state',ministryLevels:{Health:5,Education:5,Infrastructure:5,Economy:5,Defense:5,Culture:5,Justice:5,Security:5}};
   turn=0;history=[];cooldown={};evt=0;news=[];queue=[];
   buildings=BUILTIN.map((d,j)=>({...d,level:n.levels[j%n.levels.length],cost:0}));
   relations={};
   nations.filter(x=>x.n!==n.n).forEach(x=>relations[x.n]=Math.round(Math.random()*80-25));
   currentCrisis=crises[evt++%crises.length];
   $('select').style.display='none';$('game').style.display='block';
+  hideLoading();
+  try{resizeCanvas()}catch(e){}
   centerView();
   renderStatic();
   updateHUD();
   addNews(n.n+' capital command center is online. Initial briefing loaded.');
   $('alertBadge').style.display='grid';
+  startFrameLoop();
 }
 function addNews(t){news.unshift(t);toast(t)}
 function toast(t){let el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',3600)}
@@ -373,14 +677,21 @@ function stepConstruction(){
 function nextTurn(){
   if(!S)return;
   stepConstruction();turn++;
-  const bal=totalIncome()-S.gdp*.00008;
+  const ministryTotal=Object.values(S.ministryLevels||{}).reduce((a,b)=>a+b,0);
+  const bal=totalIncome()-S.gdp*.00008-ministryTotal*S.gdp*.00000025+(S.taxRate-20)*S.gdp*.000001;
   S.treasury+=bal;S.debtNow-=bal;
-  const base=buildings.reduce((a,b)=>a+b.level,0);
-  S.growth+=(base-26)*.008+(Math.random()-.48)*.24;
-  S.inflation+=(S.growth-2)*.015+(Math.random()-.5)*.16;
-  S.approval+=(S.growth-2)*.18+(bal>0?.15:-.2)+(Math.random()-.5)*1.2;
-  S.stability+=(S.approval-50)*.012+(Math.random()-.5)*.5;
-  S.military+=(militaryFromBuildings()-3)*.04;
+  const base=buildings.reduce((a,b)=>a+b.level,0),ml=S.ministryLevels||{};
+  S.growth+=(base-26)*.008+(ml.Economy-5)*.025+(ml.Education-5)*.018+(ml.Infrastructure-5)*.02+(Math.random()-.48)*.24;
+  S.inflation+=(S.growth-2)*.015-(S.interestRate-5)*.025+(Math.random()-.5)*.16;
+  S.approval+=(S.growth-2)*.18+(bal>0?.15:-.2)+(ml.Health-5)*.06+(ml.Culture-5)*.04+(ml.Justice-5)*.05+(Math.random()-.5)*1.2;
+  S.stability+=(S.approval-50)*.012+(ml.Security-5)*.08+(ml.Justice-5)*.05+(Math.random()-.5)*.5;
+  S.military+=(militaryFromBuildings()-3)*.04+(ml.Defense-5)*.08;
+  S.food=Math.max(0,Math.min(100,S.food+1+(ml.Infrastructure-5)*.18-(S.pop>300?1:0)));
+  S.materials=Math.max(0,Math.min(100,S.materials+1.2+industrialLevel()*.18));
+  S.goods=Math.max(0,Math.min(100,S.goods+.7+industrialLevel()*.12-(S.pop>500?1.2:0)));
+  const powerSupply={Thermal:2.5,Hydro:2,Solar:1.4,Nuclear:3}[S.powerMix||'Thermal'];S.electricity=Math.max(0,Math.min(100,S.electricity+powerLevel()*.35+powerSupply-2.8));if(S.powerMix==='Nuclear')S.treasury-=S.gdp*.0000015;if(S.powerMix==='Solar')S.growth+=.025;
+  if(S.food<18||S.goods<15){S.approval-=.8;S.growth-=.12}
+  if(S.electricity<15){S.growth-=.25;S.approval-=.4}
   S.approval=Math.max(0,Math.min(100,S.approval));S.stability=Math.max(0,Math.min(100,S.stability));
   history.unshift({income:bal,turn});
   updateHUD();
@@ -388,21 +699,30 @@ function nextTurn(){
   if(S.approval<15)finish('Impeachment / Revolution','Public approval collapsed below 15%; the administration has lost its mandate.');
   else if(S.stability<=0)finish('Coup d’état','Political stability reached zero. Constitutional government is suspended.');
   else if(S.debtNow>S.gdp*1.65)finish('Sovereign default','Debt has spiraled beyond the sustainable limit.');
-  else if(turn>=48){const win=S.approval>=50&&S.growth>=0;finish(win,win?'Mandate renewed':'A peaceful transfer',win?'You survived the four-year term and secured re-election.':'Voters chose a new direction at the end of your term.')}
+  else if(turn>=48){const win=S.approval>=50&&S.growth>=0;finish(win?'Mandate renewed':'A peaceful transfer',win?'You survived the four-year term and secured re-election.':'Voters chose a new direction at the end of your term.')}
   else{currentCrisis=crises[evt++%crises.length];$('alertBadge').style.display='grid'}
+  saveGame(true);
   sound(740);
 }
 function finish(title,text){$('end').style.display='grid';$('endTitle').textContent=title;$('endText').textContent=text;setTimeout(translateTree,0)}
 function diplomacy(n,a){
-  let cost={trade:1,alliance:2,sanction:0,aid:3,war:6}[a];
-  if(S.treasury<cost){toast('Not enough treasury to authorize this action.');sound(190);return}
-  S.treasury-=cost;let msg;
-  if(a==='trade'){relations[n]=Math.min(100,relations[n]+12);S.growth+=.15;msg='Trade agreement signed with '+n+' opens new market access.'}
+  const costs={trade:1,alliance:2,sanction:0,aid:3,war:6,land:6,air:7,naval:7,annex:12,sabotage:3,nap:1,research:2,embassy:1,espionage:3,un:2,nuclear:5,nuke:18};
+  const cost=costs[a]??1;if(S.treasury<cost){toast('Not enough treasury to authorize this action.');sound(190);return}
+  S.treasury-=cost;let msg='';const target=nations.find(x=>x.n===n)||{m:50,gdp:100};
+  if(a==='trade'){relations[n]=Math.min(100,relations[n]+12);S.growth+=.15;S.goods=Math.min(100,S.goods+8);msg='Trade agreement signed with '+n+' opens new market access.'}
   if(a==='alliance'){relations[n]=Math.min(100,relations[n]+22);S.military+=2;msg='Defense pact with '+n+' strengthens deterrence.'}
-  if(a==='sanction'){relations[n]=Math.max(-100,relations[n]-23);msg='Sanctions imposed on '+n+'; bilateral relations sharply deteriorate.'}
+  if(a==='sanction'){relations[n]=Math.max(-100,relations[n]-23);S.growth-=.08;msg='Sanctions imposed on '+n+'; bilateral relations sharply deteriorate.'}
   if(a==='aid'){relations[n]=Math.min(100,relations[n]+18);S.approval+=1;msg='Foreign aid delivered to '+n+'; diplomatic goodwill rises.'}
-  if(a==='war'){let target=nations.find(x=>x.n===n);let won=Math.random()<Math.min(.88,Math.max(.12,S.military*S.gdp/(S.military*S.gdp+target.m*target.gdp)));relations[n]=-100;S.stability-=won?12:26;S.military-=won?8:21;S.approval+=won?5:-13;msg=won?'Forces prevail in conflict with '+n+', but losses strain stability.':'Campaign against '+n+' suffers a major defeat; national stability falters.';$('map').classList.add('attack');setTimeout(()=>$('map').classList.remove('attack'),900)}
-  addNews('DIPLOMATIC CABLE: '+msg);updateHUD();openModal('diplomacy');sound(a==='war'?160:560);
+  if(a==='nap'){relations[n]=Math.min(100,relations[n]+10);S.stability+=1;msg='Non-aggression pact signed with '+n+'.'}
+  if(a==='research'){relations[n]=Math.min(100,relations[n]+8);S.growth+=.22;msg='Joint research and technology treaty with '+n+' begins.'}
+  if(a==='embassy'){relations[n]=Math.min(100,relations[n]+6);S.influence=(S.influence||0)+2;msg='Embassy opened in '+n+'; diplomatic channels expanded.'}
+  if(a==='espionage'||a==='sabotage'){const success=Math.random()<.55+(S.military-target.m)*.003;S.stability-=success?0:3;msg=success?(a==='sabotage'?'Covert disruption operation against '+n+' succeeds, but escalation risk rises.':'Intelligence operation against '+n+' returned valuable strategic insights.'):'Counterintelligence detected an operation in '+n+'; relations worsen.';relations[n]=Math.max(-100,relations[n]-(success?7:18));if(success)S.growth+=a==='sabotage'?.08:.12}
+  if(a==='un'){S.stability+=1;S.approval+=1;Object.keys(relations).forEach(k=>relations[k]=Math.min(100,relations[k]+1));msg='UN resolution sponsored; international coalition and diplomatic influence improve.'}
+  if(a==='nuclear'){S.military+=3;S.stability-=1;msg='Strategic deterrence posture raised. Command safeguards remain under civilian control.'}
+  if(['war','land','air','naval','annex'].includes(a)){const advantage=a==='air'?1.12:a==='naval'?1.05:1;const won=Math.random()<Math.min(.88,Math.max(.12,S.military*advantage*S.gdp/(S.military*advantage*S.gdp+target.m*target.gdp)));relations[n]=-100;S.stability-=won?(a==='annex'?18:12):(a==='annex'?32:26);S.military-=won?(a==='air'?5:8):(a==='naval'?24:21);S.approval+=won?(a==='annex'?2:5):-13;if(a==='annex'&&won){S.territories=(S.territories||1)+1;S.gdp+=target.gdp*.08;msg='Territorial annexation of '+n+' succeeds, adding disputed territory and economic assets; international isolation deepens.'}else msg=won?`${a==='air'?'Air campaign':a==='naval'?'Naval campaign':a==='land'?'Land campaign':'Conventional war'} prevails against ${n}, but losses strain stability.`:`Military campaign against ${n} suffers defeat; national stability falters.`;$('map').classList.add('attack');setTimeout(()=>$('map').classList.remove('attack'),900)}
+  if(a==='nuke'){relations[n]=-100;S.stability-=28;S.approval-=25;S.military-=25;S.growth-=1.5;msg='Nuclear strike authorized against '+n+'; catastrophic escalation triggers global condemnation and severe domestic fallout.';$('map').classList.add('attack');setTimeout(()=>$('map').classList.remove('attack'),1400)}
+  S.military=Math.max(0,Math.min(100,S.military));S.stability=Math.max(0,Math.min(100,S.stability));
+  addNews('DIPLOMATIC CABLE: '+msg);updateHUD();openModal('diplomacy');sound(['war','nuke'].includes(a)?160:560);
 }
 function enact(k){
   if(cooldown[k]&&turn<cooldown[k]+12){toast('This decree is still on its 12-month cooldown.');sound(190);return}
@@ -414,8 +734,14 @@ function enact(k){
 }
 function chooseCrisis(i){
   let e=currentCrisis;let key=(evt-1)%crises.length;
-  let eff=[[[-.4,0,0,0,-.2],[0,3,0,0,0],[.2,0,0,0,.3]],[[0,0,0,3,0],[0,0,0,0,0],[0,2,0,-2,0]],[[0,3,0,2,0],[0,4,0,0,0],[0,-5,0,-4,0]],[[.5,0,0,0,-.1],[.2,2,0,0,0],[-.2,1,0,0,0]],[[.4,0,0,0,0],[.1,0,0,1,0],[0,1,0,0,0]],[[0,3,0,1,0],[0,0,0,2,0],[0,-4,0,-3,0]]][key][i];
+  let eff=[[[-.4,0,0,0,-.2],[0,3,0,0,0],[.2,0,0,0,.3]],[[0,0,0,3,0],[0,0,0,0,0],[0,2,0,-2,0]],[[0,3,0,2,0],[0,4,0,0,0],[0,-5,0,-4,0]],[[.5,0,0,0,-.1],[.2,2,0,0,0],[-.2,1,0,0,0]],[[.4,0,0,0,0],[.1,0,0,1,0],[0,1,0,0,0]],[[0,3,0,1,0],[0,0,0,2,0],[0,-4,0,-3,0]],[[0,2,0,1,0],[-.1,2,0,0,0],[.2,-2,0,-1,.2]],[[.1,2,0,2,0],[0,2,0,0,0],[-.1,1,0,1,0]],[[ -.2,0,0,0,-.4],[-.2,3,0,0,-.1],[-.3,1,0,0,.2]],[[-.1,1,0,1,0],[-.1,2,0,0,0],[.1,-2,0,-3,0]],[[0,0,0,0,0],[.1,1,0,0,0],[.2,0,0,0,0]],[[-.2,1,0,1,0],[-.3,-1,0,0,.1],[.1,0,0,0,0]]][key][i];
   S.growth+=eff[0];S.approval+=eff[1];S.stability+=eff[3];S.inflation+=eff[4];S.treasury-=3;
+  if(key===6){if(i===0)S.treasury-=2;if(i===1)S.approval+=1;if(i===2)S.approval-=2}
+  if(key===7){if(i===0)S.treasury-=5;if(i===1)S.military-=1;if(i===2)S.treasury+=2}
+  if(key===8&&i===1){S.treasury-=3;S.approval+=1}
+  if(key===9&&i===1)S.treasury-=3;
+  if(key===10){S.food=Math.min(100,S.food+ (i===2?5:18));if(i===1)S.treasury-=4;if(i===2)S.treasury-=3}
+  if(key===11){if(i===0){S.treasury-=4;S.electricity=Math.min(100,S.electricity+22)}if(i===1){S.approval-=1;S.food=Math.min(100,S.food+5)}if(i===2){S.treasury-=3;S.electricity=Math.min(100,S.electricity+12)}}
   addNews('DECISION: '+e[2][i][0]+'. '+e[0]+' response is now in effect.');
   $('alertBadge').style.display='none';closeModal();updateHUD();sound(500);
 }
@@ -426,7 +752,7 @@ const N=20,TW=64,TH=32;
 const WORLD_X=-960,WORLD_Y=-640,WORLD_W=1920,WORLD_H=1290; // world rect covering diamond + env
 function g2s(i,j){return {x:(i-j)*TW/2,y:(i+j-N)*TH/2}}
 const canvas=$('world'),ctx=canvas.getContext('2d',{alpha:false});
-let view={x:0,y:0,z:1},dpr=Math.min(window.devicePixelRatio||1,2),off=null,offCtx=null,staticDirty=true;
+let view={x:0,y:0,z:1},dpr=Math.min(window.devicePixelRatio||1,2),off=null,offCtx=null,staticDirty=true,canvasCssWidth=0,canvasCssHeight=0,frameRunning=false;
 const SEED=7.31;
 function rnd(i,j){let s=Math.sin(i*127.1+j*311.7+SEED)*43758.5453;return s-Math.floor(s)}
 function centerView(){
@@ -435,11 +761,15 @@ function centerView(){
   view.x=w/2;view.y=h/2+10;
   staticDirty=true;
 }
-function applyView(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);ctx.translate(view.x,view.y);ctx.scale(view.z,view.z)}
+function applyView(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.translate(view.x,view.y);ctx.scale(view.z,view.z)}
 function resizeCanvas(){
   const r=canvas.parentElement.getBoundingClientRect();
   const w=Math.max(1,r.width),h=Math.max(1,r.height);
+  const oldDpr=dpr;dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  if(canvasCssWidth&&canvasCssHeight){view.x+=(w-canvasCssWidth)/2;view.y+=(h-canvasCssHeight)/2;if(S)clampView()}
+  canvasCssWidth=w;canvasCssHeight=h;
+  if(oldDpr!==dpr)off=null;
   staticDirty=true;
 }
 window.addEventListener('resize',resizeCanvas);
@@ -826,7 +1156,6 @@ function renderStatic(){
   // Uzbek landmarks: Registan domes upper-left corner
   if(S.n==='Uzbekistan'){
     for(let k=0;k<3;k++){const p=g2s(4.6+k*1.05,-1.9);c.fillStyle='#b38c5c';c.fillRect(p.x-8,p.y-7,16,9);const dg=c.createLinearGradient(p.x-8,p.y-12,p.x+8,p.y-3);dg.addColorStop(0,'#3cc6bb');dg.addColorStop(1,'#249e94');c.fillStyle=dg;c.beginPath();c.ellipse(p.x,p.y-8,8,6.5,0,Math.PI,0);c.fill();c.strokeStyle='#7bcebd';c.lineWidth=1;for(let r=-1;r<=1;r++){c.beginPath();c.ellipse(p.x+r*2.4,p.y-8,2,5.6,0,0,Math.PI*2);c.stroke()}}
-    const tvp=g2s(7.6,1.05);c.fillStyle='#e8e4d2';c.fillRect(tvp.x-3,tvp.y-52,6,52);c.fillStyle='#7fd8e0';c.fillRect(tvp.x-4,tvp.y-38,8,8);c.fillStyle='#e8e4d2';c.beginPath();c.ellipse(tvp.x,tvp.y-52,4.5,2.2,0,0,Math.PI*2);c.fill();
   }
   // oil derricks for oil countries (upper-right)
   if(['Saudi Arabia','United States','Brazil'].includes(S.n)){
@@ -844,6 +1173,10 @@ function renderStatic(){
   // ---- diamond base ----
   fillDiamond(c,0,0,N,N,'#7cb65e');
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){fillDiamond(c,i+.02,j+.02,.96,.96,tileShade(i,j))}
+  // Uzbekistan's TV tower sits on the far edge of the terrain, above the ground layer.
+  if(S.n==='Uzbekistan'){
+    const tvp=g2s(7.6,-1.2);c.fillStyle='#e8e4d2';c.fillRect(tvp.x-3,tvp.y-52,6,52);c.fillStyle='#7fd8e0';c.fillRect(tvp.x-4,tvp.y-38,8,8);c.fillStyle='#e8e4d2';c.beginPath();c.ellipse(tvp.x,tvp.y-52,4.5,2.2,0,0,Math.PI*2);c.fill();
+  }
   // outer edge + grass overhang shadow
   c.strokeStyle='#5f9447';c.lineWidth=2;diaPath(c,0,0,N,N);c.stroke();
   // highway asphalt (over diamond? no—outside) + roads on diamond
@@ -876,9 +1209,10 @@ function renderStatic(){
     for(const [g0,g1] of gates2){const mid=(g0+g1)/2;const depth=axis==='x'?fixed+mid:fixed+mid;ops.push({d:depth,f:()=>{if(axis==='x')drawGateAlongI(c,g0,g1,fixed);else drawGateAlongJ(c,fixed,g0,g1)}})}
   }
   // buildings
-  for(const bk of buildings){const d=bk.i+bk.j;ops.push({d:d-1,f:()=>drawBuilding(c,bk,0)})}
+  for(const bk of buildings){const d=bk.i+bk.j+(bk.w+bk.h)/2;ops.push({d,f:()=>drawBuilding(c,bk,0)})}
   ops.sort((a,b)=>a.d-b.d).forEach(o=>o.f());
   registerAnimations();
+  staticDirty=false;
 }
 /* bridge artwork */
 function drawBridge(c,i,j){
@@ -890,8 +1224,8 @@ function drawBridge(c,i,j){
 function drawWallBlockAlongIBlock(c,a,b,j,half,H){drawWallBlockAlongI(c,a,b,j,half===undefined?.15:half,H||11)}
 function drawWallBlockAlongJBlock(c,i,a,b,half,H){drawWallBlockAlongJ(c,i,a,b,half===undefined?.15:half,H||11)}
 function drawBuilding(c,bk,t){
-  const m=.8+bk.level*.045;
-  c.save();c.translate(0,-(bk.level*1.1));
+  // Building footprints stay anchored to the terrain at every upgrade level.
+  c.save();
   if(bk.type==='palace')drawPalace(c,bk,t);
   else if(bk.type==='bank')drawBank(c,bk,t);
   else if(bk.type==='military')drawMilitary(c,bk,t);
@@ -959,18 +1293,18 @@ function drawHelicopter(c,x,y,t,s){
 }
 /* ============================= Frame loop & badges ============================= */
 let lastStamp=0;
+function startFrameLoop(){if(frameRunning)return;frameRunning=true;requestAnimationFrame(frame)}
 function frame(t){
+  if(!S){frameRunning=false;return}
   requestAnimationFrame(frame);
   const tSec=t/1000;
-  if(!S)return;
-  if(staticDirty){renderStatic();staticDirty=false}
-  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(staticDirty)renderStatic();
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#8fbe70';ctx.fillRect(0,0,canvas.clientWidth,canvas.clientHeight);
   applyView();
   ctx.imageSmoothingEnabled=true;
   ctx.drawImage(off,WORLD_X,WORLD_Y,WORLD_W,WORLD_H);
   for(const f of animOps)f(tSec);
   drawBadges(tSec);
-  canvas.style.cursor='grab';
 }
 function screenPos(i,j){return {x:worldX(i,j)+view.x,y:worldY(i,j)+view.y}}
 function worldX(i,j){const p=g2s(i,j);return p.x*view.z}
@@ -1011,7 +1345,7 @@ function drawBadges(tSec){
 function updateHUD(){
   if(!S)return;
   $('treasury').textContent=money(S.treasury);
-  $('energy').textContent=energyLevel()+'%';
+  $('energy').textContent=Math.round(S.electricity??energyLevel())+'%';
   $('military').textContent=Math.round(S.military)+' / 100';
   $('influence').textContent=influenceLevel()+' / 100';
   $('builderCount').textContent=queue.length+'/4';
@@ -1038,17 +1372,28 @@ function modalHTML(type,content){
   $('shade').style.display='flex';
 }
 function closeModal(){$('shade').style.display='none'}
+function jsArg(value){return JSON.stringify(String(value)).replaceAll('&','&amp;').replaceAll('"','&quot;')}
+function diplomacyCard(x){const rel=relations[x.n]||0;return `<article class="card"><h3><span class="mi">${x.f}</span>${x.n}<span class="mono" style="float:right;color:${rel<0?'#ff8b7c':'#8befbd'};font-size:13px">${rel>0?'+':''}${rel}</span></h3><div class="meter"><i style="width:${Math.max(3,Math.min(100,(rel+100)/2))}%"></i></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${[['Trade','trade'],['Non-aggression','nap'],['Research','research'],['Embassy','embassy'],['Alliance','alliance'],['Aid','aid'],['UN vote','un'],['Intel','espionage'],['Sanctions','sanction'],['Deterrence','nuclear'],['War','war'],['Land war','land'],['Air campaign','air'],['Naval campaign','naval'],['Annex territory','annex'],['Sabotage','sabotage'],['Nuclear strike','nuke']].map(a=>`<button class="btn ${['war','land','air','naval','annex','nuke'].includes(a[1])?'red':''}" onclick="diplomacy(${jsArg(x.n)},'${a[1]}')">${a[0]}</button>`).join('')}</div></article>`}
 function openModal(type){
   if(!S)return;
   if(type==='build'){
     const items=buildings.map((b,i)=>{const cq=currentConstructionFor(b.key);const pct=b.level*10;return `<article class="card"><h3><span class="mi">${b.icon}</span>${b.name}</h3><p>${b.desc}</p><div class="meter"><i style="width:${pct}%"></i></div><p class="mono" style="font-size:9.5px;color:#b7c8b2">${cq?'⟳ '+translateText('Construction')+' · '+cq.remaining+' oy':'LVL '+b.level+' / 10'}</p><button class="btn" onclick="openBuilding(${i})">${translateText('INSPECT / UPGRADE')} →</button></article>`}).join('');
     modalHTML('build',{kicker:translateText('Capital development'),title:translateText('Build & upgrade'),html:`<p style="color:#bdcabe;font-size:11.5px;margin:0 0 12px">${translateText('Select a building to inspect its upgrade path, construction time and monthly bonuses.')}</p><div class="cards">${items}</div>`});
+  }else if(type==='ministries'){
+    const rows=MINISTRIES.map(([key,icon,desc])=>{const level=S.ministryLevels[key]||5;return `<article class="card"><h3><span class="mi">${icon}</span>${key} ministry <span class="mono" style="float:right;color:#ffdf79">${level}/10</span></h3><p>${desc}</p><div class="meter"><i style="width:${level*10}%"></i></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><button class="btn" onclick="ministryAdjust('${key}',-1)">− Cut</button><small class="mono">${money(S.gdp*.000025)} / step</small><button class="btn gold" onclick="ministryAdjust('${key}',1)">+ Fund</button></div></article>`}).join('');
+    modalHTML('ministries',{kicker:'CABINET · PUBLIC SERVICES',title:'Ministries & budget',html:`<p class="hint">Adjust each ministry from 1–10. Monthly allocations cost treasury; better services improve health, growth, security and public confidence.</p><div class="cards">${rows}</div>`});
+  }else if(type==='economy'){
+    modalHTML('economy',{kicker:'CENTRAL BANK · PRODUCTION · TRADE',title:'Economy & resources',html:`<div class="cards"><article class="card"><h3>📦 Strategic stocks</h3><p>Food reserves <b>${Math.round(S.food)}%</b> · Raw materials <b>${Math.round(S.materials)}%</b></p><div class="meter"><i style="width:${S.food}%"></i></div><p>Manufactured goods <b>${Math.round(S.goods)}%</b> · Electricity reserve <b>${Math.round(S.electricity)}%</b></p><div class="meter gold"><i style="width:${S.electricity}%"></i></div><p>Industry and power plant levels increase monthly production. Low stocks reduce growth and approval.</p></article><article class="card"><h3>🏦 Fiscal & monetary policy</h3><p>Tax rate <b>${S.taxRate}%</b> · Policy interest <b>${S.interestRate}%</b></p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="economyAction('taxDown')">Tax −2%</button><button class="btn gold" onclick="economyAction('taxUp')">Tax +2%</button><button class="btn" onclick="economyAction('rateDown')">Rate −1%</button><button class="btn gold" onclick="economyAction('rateUp')">Rate +1%</button><button class="btn" onclick="economyAction('loan')">Issue development loan</button></div></article><article class="card"><h3>🚢 Production & trade</h3><p>Power source: <b>${S.powerMix||'Thermal'}</b>. Choose thermal, hydro, solar or nuclear generation. Nuclear is productive but expensive; solar adds clean growth.</p><select class="searchbox" onchange="setPowerMix(this.value)">${['Thermal','Hydro','Solar','Nuclear'].map(x=>`<option ${S.powerMix===x?'selected':''}>${x}</option>`).join('')}</select><p>Trade for food, raw materials and consumer goods; imports cost treasury but stabilize shortages.</p><button class="btn gold" onclick="economyAction('trade')">Sign import contract</button><p class="mono" style="margin-top:10px">GDP ${money(S.gdp)} · Growth ${S.growth.toFixed(1)}% · Inflation ${S.inflation.toFixed(1)}% · Debt ${money(S.debtNow)}</p></article></div>`});
   }else if(type==='diplomacy'){
-    const rows=nations.filter(x=>x.n!==S.n).map(x=>`<article class="card"><h3><span class="mi">${x.f}</span>${x.n}<span class="mono" style="float:right;color:${relations[x.n]<0?'#ff8b7c':'#8befbd'};font-size:13px">${relations[x.n]>0?'+':''}${relations[x.n]}</span></h3><div class="meter"><i style="width:${Math.max(3,Math.min(100,(relations[x.n]+100)/2))}%"></i></div><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${[['Trade','trade'],['Alliance','alliance'],['Sanctions','sanction'],['Aid','aid'],['War','war']].map(a=>`<button class="btn ${a[1]==='war'?'red':''}" onclick="diplomacy('${x.n}','${a[1]}')">${a[0]}</button>`).join('')}</div></article>`).join('');
-    modalHTML('diplomacy',{kicker:translateText('Foreign relations'),title:translateText('Diplomatic desk'),html:`<p style="color:#bdcabe;font-size:11.5px;margin:0 0 12px">${translateText('Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.')}</p><div class="cards">${rows}</div>`});
+    const targets=nations.filter(x=>x.n!==S.n),featured=targets.slice().sort((a,b)=>b.gdp-a.gdp).slice(0,24);
+    const rows=featured.map(diplomacyCard).join('');
+    modalHTML('diplomacy',{kicker:translateText('Foreign relations'),title:translateText('Diplomatic desk'),html:`<p style="color:#bdcabe;font-size:11.5px;margin:0 0 12px">${translateText('Relations range from −100 (hostile) to +100 (allied). Actions affect the balance of power and treasury.')}</p><input class="searchbox" id="diplomacySearch" placeholder="Search all 191 nations…" autocomplete="off"><p class="countinfo">Top 24 powers shown · Search to access every nation</p><div class="cards" id="diplomacyRows">${rows}</div>`});
+    $('diplomacySearch').addEventListener('input',e=>{const q=e.target.value.trim().toLocaleLowerCase();const list=q?targets.filter(x=>x.n.toLocaleLowerCase().includes(q)||x.region.toLocaleLowerCase().includes(q)):featured;$('diplomacyRows').innerHTML=list.slice(0,24).map(diplomacyCard).join('')||'<p>No nations match that search.</p>'});
   }else if(type==='laws'){
     const rows=LAWS.map(l=>`<article class="card"><h3><span class="mi">📜</span>${l[0]}</h3><p>${l[1]}</p><button class="btn gold" onclick="enact('${l[2]}')">${translateText('ENACT DECREE · 12-MO COOLDOWN')}</button></article>`).join('');
-    modalHTML('laws',{kicker:translateText('Executive authority'),title:translateText('Laws & decrees'),html:`<div class="cards">${rows}</div>`});
+    const ideologies=['Market Liberalism','State Capitalism','Technocracy','Authoritarian Order'];const religions=['Secular state','Islam','Christianity','Buddhism','Hinduism'];
+    const doctrine=`<article class="card"><h3>🏛️ State doctrine</h3><p>Ideology: <b>${S.ideology}</b> · Official stance: <b>${S.religion}</b></p><div style="display:flex;gap:7px;flex-wrap:wrap"><select class="searchbox" style="width:auto;flex:1" onchange="setDoctrine('ideology',this.value)">${ideologies.map(x=>`<option ${S.ideology===x?'selected':''}>${x}</option>`).join('')}</select><select class="searchbox" style="width:auto;flex:1" onchange="setDoctrine('religion',this.value)">${religions.map(x=>`<option ${S.religion===x?'selected':''}>${x}</option>`).join('')}</select></div></article>`;
+    modalHTML('laws',{kicker:translateText('Executive authority'),title:translateText('Laws & decrees'),html:`<div class="cards">${doctrine}${rows}</div>`});
   }else if(type==='crisis'){
     modalHTML('crisis',{kicker:'URGENT · '+translateText('Current month'),title:translateText('Intelligence briefing'),html:crisisHTML()});
   }
@@ -1065,7 +1410,20 @@ function openBuilding(i){
   const html=`<div class="cards"><article class="card"><h3><span class="mi">${b.icon}</span>${translateText('Current structure')} · Level ${b.level} / 10</h3><p>${b.desc}</p><div class="meter"><i style="width:${b.level*10}%"></i></div><p>${translateText('Region')}: ${S.region} · ${b.city+1}${b.city===''?'':''}</p></article><article class="card"><h3><span class="mi">⬆️</span>${translateText('Upgrade to Level')} ${Math.min(10,Math.max(b.level+1,1))}</h3>${cq?`<p class="mono" style="color:#ffdf79;font-size:11px">⟳ ${translateText('Construction')} · ${cq.remaining} oy</p>`:`<p>${translateText('Construction time:')} <b>${time} ${translateText('months')}</b></p><p>${translateText('Upgrade cost:')} <b>${money(cost)}</b></p><p>${translateText('Monthly passive:')} <b>${money(income)}</b></p><div class="meter gold"><i style="width:${Math.min(100,cost/ (S.treasury+cost+1)*100)}%"></i></div><p>${translateText('Bonus:')} ${b.type==='military'?'military +2':b.type==='palace'?'stability +1':b.type==='university'?'approval +1':b.type==='bank'?'military +1':'growth +0.15%'}</p>`}<button class="btn gold" onclick="upgrade(${i})" ${b.level>=10||cq?'disabled':''}>${b.level>=10?translateText('MAX LEVEL'):(cq?translateText('Under construction'):translateText('Start construction'))}</button></article></div>`;
   modalHTML('building',{kicker:translateText('Current structure'),title:b.icon+' '+b.name,html:html});
 }
-function openCountrySelect(){$('countries').innerHTML=nations.map((n,i)=>`<button class="country ${n.n==='Uzbekistan'?'featured':''}" onclick="startGame(${i})">${n.n==='Uzbekistan'?'<span class="tag">UZ · KEY</span>':''}<span class="flag">${n.f}</span><b>${n.n}</b><small>${n.region.toUpperCase()} · GDP $${n.gdp.toLocaleString()}B</small></button>`).join('')}
+let countryRegion='All';
+function countryGroup(region){if(region==='Central Asia')return 'Central Asia';if(region==='Europe')return 'Europe';if(region==='Middle East')return 'Middle East';if(region==='Americas'||region==='North America'||region==='South America')return 'Americas';if(region==='Africa'||region.includes('Africa'))return 'Africa';if(region==='Oceania')return 'Oceania';return 'Asia'}
+function renderCountryCards(){
+  const q=($('nationSearch')?.value||'').trim().toLocaleLowerCase();
+  const shown=nations.map((n,i)=>({n,i})).filter(({n})=>(countryRegion==='All'||countryGroup(n.region)===countryRegion)&&(!q||n.n.toLocaleLowerCase().includes(q)||n.region.toLocaleLowerCase().includes(q)));
+  $('nationCount').textContent=`${shown.length} / ${nations.length} NATIONS`;
+  $('countries').innerHTML=shown.map(({n,i})=>`<button class="country ${n.n==='Uzbekistan'?'featured':''}" onclick="startGame(${i})">${n.n==='Uzbekistan'?'<span class="tag">UZ · KEY</span>':''}<span class="flag">${n.f}</span><b>${n.n}</b><small>${n.region.toUpperCase()} · GDP $${n.gdp.toLocaleString()}B</small></button>`).join('')||'<p style="grid-column:1/-1;color:#b4c2b8">No nations match that search.</p>';
+}
+function openCountrySelect(){
+  const regions=['All','Central Asia','Europe','Middle East','Americas','Asia','Africa','Oceania'];
+  $('regionFilters').innerHTML=regions.map(r=>`<button class="rfbtn ${countryRegion===r?'active':''}" onclick="countryRegion='${r}';openCountrySelect()">${r}</button>`).join('');
+  if(!$('nationSearch').dataset.bound){$('nationSearch').addEventListener('input',renderCountryCards);$('nationSearch').dataset.bound='1'}
+  renderCountryCards();
+}
 /* ============================= Interactions ============================= */
 const pointers=new Map();let panState=null,pinchState=null;
 const map=$('map');
@@ -1078,7 +1436,7 @@ map.addEventListener('pointerdown',e=>{
 map.addEventListener('pointermove',e=>{
   if(!pointers.has(e.pointerId))return;
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pinchState&&pointers.size===2){const pts=[...pointers.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);const z=Math.max(.45,Math.min(2.2,pinchState.z*d/pinchState.d));const cx=(pts[0].x+pts[1].x)/2,cy=(pts[0].y+pts[1].y)/2;const r=map.getBoundingClientRect();const wx=(cx-r.left-view.x)/view.z,wy=(cy-r.top-view.y)/view.z;view.z=z;view.x=cx-r.left-wx*z;view.y=cy-r.top-wy*z;applyView();return}
+  if(pinchState&&pointers.size===2){const pts=[...pointers.values()];const d=Math.max(1,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));const z=Math.max(.45,Math.min(2.2,pinchState.z*d/pinchState.d));const cx=(pts[0].x+pts[1].x)/2,cy=(pts[0].y+pts[1].y)/2;const r=map.getBoundingClientRect();const wx=(cx-r.left-view.x)/view.z,wy=(cy-r.top-view.y)/view.z;view.z=z;view.x=cx-r.left-wx*z;view.y=cy-r.top-wy*z;clampView();applyView();return}
   if(panState){const dx=e.clientX-panState.x,dy=e.clientY-panState.y;if(Math.abs(dx)+Math.abs(dy)>4)panState.moved=true;if(panState.moved){view.x=panState.vx+dx;view.y=panState.vy+dy;clampView();applyView()}}
 });
 map.addEventListener('pointerup',e=>{
@@ -1097,8 +1455,12 @@ map.addEventListener('wheel',e=>{
   view.z=newZ;view.x=cx-wx*newZ;view.y=cy-wy*newZ;clampView();applyView();
 },{passive:false});
 function clampView(){
-  const r=map.getBoundingClientRect(),w=r.width,h=r.height;
-  view.x=Math.max(w*0.15,Math.min(w*0.85,view.x));view.y=Math.max(h*0.18,Math.min(h*0.82,view.y));
+  const r=map.getBoundingClientRect(),w=r.width,h=r.height,z=view.z;
+  // Keep the rendered world covering the viewport so panning/zooming never
+  // exposes the canvas's transparent edge or jumps to an arbitrary offset.
+  const worldW=WORLD_W*z,worldH=WORLD_H*z;
+  if(worldW<=w)view.x=(w-worldW)/2-WORLD_X*z;else view.x=Math.max(w-(WORLD_X+WORLD_W)*z,Math.min(-WORLD_X*z,view.x));
+  if(worldH<=h)view.y=(h-worldH)/2-WORLD_Y*z;else view.y=Math.max(h-worldH-WORLD_Y*z,Math.min(-WORLD_Y*z,view.y));
 }
 function zoomBy(v){const w=map.clientWidth,h=map.clientHeight;const cx=w/2,cy=h/2;const oldZ=view.z,newZ=Math.max(.45,Math.min(2.4,oldZ*v));const wx=(cx-view.x)/oldZ,wy=(cy-view.y)/oldZ;view.z=newZ;view.x=cx-wx*newZ;view.y=cy-wy*newZ;clampView();applyView()}
 function resetView(){centerView();applyView()}
@@ -1116,13 +1478,22 @@ function handleTap(e){
   if(best)openBuilding(buildings.indexOf(best));
 }
 /* ============================= Init ============================= */
+let __initDone=false;
+function hideLoading(){
+  try{const loader=document.getElementById('loading');if(loader)loader.style.display='none'}catch(e){}
+}
 function init(){
-  resizeCanvas();
-  openCountrySelect();
-  const loader=document.getElementById('loading');if(loader)loader.style.display='none';
-  setLanguage(uiLanguage);
-  requestAnimationFrame(frame);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{staticDirty=true});
+  if(__initDone)return;
+  __initDone=true;
+  // Dismiss splash FIRST so a later failure can never trap the user on it.
+  hideLoading();
+  try{resizeCanvas()}catch(e){}
+  try{if(localStorage.getItem('statecraft-save-v2'))$('continueBtn').style.display='inline-flex'}catch(e){}
+  try{openCountrySelect()}catch(e){}
+  try{setLanguage(uiLanguage)}catch(e){}
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{staticDirty=true})}catch(e){}
+  // Fallback: keep the splash dismissed even if anything above misbehaved.
+  setTimeout(hideLoading,1500);
 }
 window.addEventListener('DOMContentLoaded',init);
 setTimeout(init,0);
