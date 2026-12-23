@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jost/wght.css';
+
+@theme {
+  --font-sans: 'Jost Variable', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --color-paper: #fbfbfa;
+  --color-tile: #f0f0ee;
+  --color-line: #dededb;
+  --color-ink: #0b0b0b;
+  --color-soft: #62625f;
+  --color-alert: #a8201a;
+  --shadow-board: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.22);
+  --shadow-float: 0 24px 70px -12px rgb(0 0 0 / 0.35);
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-piece: piece 520ms var(--ease-settle) both;
+  --animate-rise: rise 280ms var(--ease-settle) both;
+}
+
+@keyframes piece {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink font-sans text-[17px] leading-normal antialiased; }
+  button, select, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog::backdrop { background: rgb(11 11 11 / 0.45); }
+}
+
+@utility chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
