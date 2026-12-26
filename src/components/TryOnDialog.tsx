@@ -33,8 +33,16 @@ export function TryOnDialog({ look, pieces, onClose }: Props) {
       className="m-auto w-full max-w-6xl bg-paper text-ink shadow-float open:animate-rise max-md:m-0 max-md:h-dvh max-md:max-h-none max-md:max-w-none md:h-[min(720px,94dvh)]"
     >
       <div className="flex h-full flex-col md:grid md:grid-cols-[3fr_2fr]">
-        <div className="relative h-[54dvh] shrink-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f8f6f2_0%,#efece6_55%,#e6e2d9_100%)] max-md:min-h-[340px] md:h-full">
+        <div className="relative h-[48dvh] shrink-0 bg-[radial-gradient(120%_90%_at_50%_0%,#f8f6f2_0%,#efece6_55%,#e6e2d9_100%)] max-md:min-h-[260px] md:h-full">
           <Suspense fallback={<div className="flex h-full items-center justify-center text-soft">Model yuklanmoqda…</div>}><Model3D pieces={pieces} /></Suspense>
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            aria-label="Yopish"
+            className="absolute top-3 right-3 flex size-11 items-center justify-center bg-paper/85 backdrop-blur-sm hover:bg-paper md:hidden"
+          >
+            <CloseIcon className="size-6" />
+          </button>
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 md:p-7">

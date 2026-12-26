@@ -14,7 +14,7 @@ interface Props {
 export function Saved({ saved, items, onRemove, onGenerate }: Props) {
   return (
     <>
-      <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">Saqlangan looklar</h1>
+      <h1 className="text-[clamp(2.125rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">Saqlangan looklar</h1>
       {saved.length === 0 ? (
         <div className="mt-10">
           <Empty title="Hali saqlangan looklar yo‘q" action={<Button onClick={onGenerate}>Look yaratish</Button>}>

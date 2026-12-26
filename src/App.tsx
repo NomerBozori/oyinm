@@ -194,26 +194,26 @@ export function App() {
   return (
     <div className="flex min-h-dvh flex-col max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
       <header className="sticky top-0 z-20 border-b border-line bg-paper">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-10">
-          <a href="#wardrobe" className="text-2xl font-semibold tracking-[-0.04em]">FitCraft</a>
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-16 sm:gap-6 sm:px-5 lg:px-10">
+          <a href="#wardrobe" className="text-xl font-semibold tracking-[-0.04em] sm:text-2xl">FitCraft</a>
           <nav aria-label="Asosiy" className="flex h-full gap-8 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:h-auto max-md:gap-0 max-md:border-t max-md:border-line max-md:bg-paper max-md:pb-[env(safe-area-inset-bottom)]">
             {TABS.map(({ id, label, Icon }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 aria-current={tab === id ? 'page' : undefined}
-                className="flex items-center gap-1.5 border-b-2 border-transparent whitespace-nowrap text-soft transition-colors duration-200 hover:text-ink aria-[current]:border-ink aria-[current]:text-ink max-md:h-18 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:gap-1 max-md:border-t-2 max-md:border-b-0 max-md:text-sm"
+                className="flex items-center gap-1.5 border-b-2 border-transparent whitespace-nowrap text-soft transition-colors duration-200 hover:text-ink aria-[current]:border-ink aria-[current]:text-ink max-md:h-16 max-md:flex-1 max-md:flex-col max-md:justify-center max-md:gap-1 max-md:border-t-2 max-md:border-b-0 max-md:text-[13px] max-md:leading-none sm:max-md:h-18 sm:max-md:text-sm"
               >
-                <Icon className="size-6 md:hidden" />
-                <span>{label}{counts[id] ? <span className="ml-1.5 tabular-nums">{counts[id]}</span> : null}</span>
+                <Icon className="size-5 md:hidden sm:size-6" />
+                <span>{label}{counts[id] ? <span className="ml-1 tabular-nums sm:ml-1.5">{counts[id]}</span> : null}</span>
               </a>
             ))}
           </nav>
-          <Button onClick={() => openAdd()} className="px-4!"><PlusIcon />Buyum qo‘shish</Button>
+          <Button onClick={() => openAdd()} className="px-3! text-[15px] sm:px-4! sm:text-base"><PlusIcon />Buyum qo‘shish</Button>
         </div>
       </header>
 
-      <main key={tab} className="animate-rise mx-auto w-full max-w-[1440px] flex-1 px-5 pt-10 pb-20 lg:px-10 lg:pt-14">
+      <main key={tab} className="animate-rise mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-10 sm:px-5 sm:pt-10 sm:pb-20 lg:px-10 lg:pt-14">
         {tab === 'wardrobe' && (
           <Wardrobe
             items={items}
@@ -258,14 +258,14 @@ export function App() {
         </div>
       )}
 
-      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-5 max-md:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <div role="status" className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4 sm:px-5 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))]">
         {toast && (
-          <div key={toast.id} className="animate-rise pointer-events-auto flex min-h-12 items-center gap-5 bg-ink px-5 py-2 text-white shadow-float">
+          <div key={toast.id} className="animate-rise pointer-events-auto flex min-h-12 max-w-full items-center gap-3 bg-ink px-4 py-2 text-[15px] text-white shadow-float sm:gap-5 sm:px-5 sm:text-base">
             <span className="wrap-anywhere">{toast.text}</span>
             {toast.undo && (
               <button
                 type="button"
-                className="min-h-8 font-medium underline underline-offset-4 outline-white! hover:no-underline"
+                className="min-h-8 shrink-0 font-medium underline underline-offset-4 outline-white! hover:no-underline"
                 onClick={() => {
                   setToast(null)
                   toast.undo!()

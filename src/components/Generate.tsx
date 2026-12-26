@@ -48,9 +48,9 @@ export function Generate({ items, brief, looks, isSaved, onBrief, onGenerate, on
 
   return (
     <>
-      <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-        <div className="flex flex-col gap-7">
-          <h1 className="min-h-[2em] max-w-[14ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">
+      <div className="grid gap-7 md:gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+        <div className="flex flex-col gap-5 md:gap-7">
+          <h1 className="min-h-[2em] max-w-[14ch] text-[clamp(2.125rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">
             {OCCASION_TITLE[brief.occasion]} {WEATHER_TITLE[brief.weather]}
           </h1>
           <Choice legend="Holat" name="occasion" options={OCCASIONS} value={brief.occasion} onChange={(occasion) => onBrief({ ...brief, occasion })} label={(o) => OCCASION_LABEL[o]} />
@@ -66,7 +66,7 @@ export function Generate({ items, brief, looks, isSaved, onBrief, onGenerate, on
         </div>
 
         <section aria-label="Shu holatga mos buyumlar" className="lg:pt-2">
-          <ul className="grid grid-cols-5 gap-1.5">
+          <ul className="grid grid-cols-4 gap-1.5 sm:grid-cols-5">
             {thumbs.map((item) => (
               <li key={item.id} className="aspect-4/5 bg-tile p-[14%] transition-opacity duration-500 data-out:opacity-25" data-out={inPlay.has(item.id) ? undefined : ''}>
                 <div className={`size-full ${blend(item)}`}><Garment item={item} /></div>
@@ -83,9 +83,9 @@ export function Generate({ items, brief, looks, isSaved, onBrief, onGenerate, on
       </div>
 
       {shownBrief && (
-        <section aria-labelledby="results-title" className="mt-14 border-t border-line pt-8">
+        <section aria-labelledby="results-title" className="mt-10 border-t border-line pt-6 md:mt-14 md:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 id="results-title" ref={results} tabIndex={-1} className="scroll-mt-24 text-3xl font-medium tracking-tight outline-none">
+            <h2 id="results-title" ref={results} tabIndex={-1} className="scroll-mt-24 text-2xl font-medium tracking-tight outline-none sm:text-3xl">
               {OCCASION_LABEL[shownBrief.occasion]}, {WEATHER_LABEL[shownBrief.weather].toLowerCase()} ob-havo
             </h2>
             {looks.length > 1 && <Button variant="outline" onClick={onGenerate}><ShuffleIcon />Hammasini almashtirish</Button>}
