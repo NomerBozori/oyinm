@@ -90,11 +90,11 @@ export function AddItemDialog({ file, remaining, onFiles, onAdd, onClose }: Prop
       aria-labelledby="add-title"
       onClose={onClose}
       onClick={(e) => e.target === dialog.current && dialog.current.close()}
-      className="m-auto w-full max-w-5xl bg-paper text-ink shadow-float open:animate-rise max-md:m-0 max-md:h-dvh max-md:max-h-none max-md:max-w-none md:max-h-[92dvh]"
+      className="m-auto w-full max-w-5xl bg-paper text-ink shadow-float open:animate-rise max-md:m-0 max-md:h-dvh max-md:max-h-none max-md:max-w-none max-md:overflow-y-auto md:max-h-[92dvh]"
     >
       <form onSubmit={submit} className="grid md:grid-cols-[2fr_3fr]">
-        <div className="p-5 md:p-8 md:pr-0">
-          <label className="group relative flex aspect-4/5 w-full flex-col items-center justify-center gap-3 overflow-hidden border border-dashed border-[#a9a9a5] bg-white p-6 text-center transition-colors duration-200 hover:border-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink data-photo:border-transparent data-photo:bg-tile max-md:aspect-square" data-photo={photo ? '' : undefined}>
+        <div className="p-4 sm:p-5 md:p-8 md:pr-0">
+          <label className="group relative flex aspect-4/5 w-full flex-col items-center justify-center gap-3 overflow-hidden border border-dashed border-[#a9a9a5] bg-white p-6 text-center transition-colors duration-200 hover:border-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink data-photo:border-transparent data-photo:bg-tile max-md:aspect-4/3" data-photo={photo ? '' : undefined}>
             <input type="file" accept="image/*" multiple onChange={pick} className="sr-only" />
             {photo ? (
               <>

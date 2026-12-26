@@ -35,10 +35,10 @@ export function Wardrobe({ items, hasSamples, hasOwnItems, onAdd, onDelete, onRe
 
   return (
     <>
-      <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">Garderob</h1>
+      <h1 className="text-[clamp(2.125rem,6vw,4.5rem)] leading-none tracking-[-0.035em]">Garderob</h1>
 
-      <div className="mt-8 flex flex-col gap-4 border-b border-line lg:flex-row lg:items-end lg:justify-between">
-        <div role="group" aria-label="Toifa" className="-mx-5 flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:order-first">
+      <div className="mt-6 flex flex-col gap-4 border-b border-line sm:mt-8 lg:flex-row lg:items-end lg:justify-between">
+        <div role="group" aria-label="Toifa" className="-mx-4 flex gap-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:gap-6 sm:px-0 lg:order-first">
           {[null, ...CATEGORIES].map((c) => {
             const count = c ? matching.filter((i) => i.category === c).length : matching.length
             return (
@@ -80,16 +80,16 @@ export function Wardrobe({ items, hasSamples, hasOwnItems, onAdd, onDelete, onRe
           </Empty>
         </div>
       ) : (
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
+        <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4 xl:gap-x-6 xl:gap-y-10">
           {!filtered && (
             <li>
               <button
                 type="button"
                 onClick={onAdd}
-                className="group flex aspect-4/5 w-full flex-col items-center justify-center gap-3 border border-dashed border-[#a9a9a5] bg-white p-4 text-center transition-colors duration-200 hover:border-solid hover:border-ink"
+                className="group flex aspect-4/5 w-full flex-col items-center justify-center gap-2.5 border border-dashed border-[#a9a9a5] bg-white p-3 text-center transition-colors duration-200 hover:border-solid hover:border-ink sm:gap-3 sm:p-4"
               >
-                <PlusIcon className="size-8" />
-                <span>
+                <PlusIcon className="size-7 sm:size-8" />
+                <span className="text-sm sm:text-base">
                   <span className="block font-medium">Buyum qo‘shish</span>
                   <span className="block text-soft">
                     <span className="pointer-coarse:hidden">Rasmni tashlang yoki tanlang</span>
@@ -160,7 +160,7 @@ function Filter<T extends string>({ label, any, value, options, onChange, text }
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value as T | '')}
-      className={`chevron min-h-11 appearance-none border bg-white pr-10 pl-3 transition-colors duration-200 hover:border-ink ${value ? 'border-ink' : 'border-line'}`}
+      className={`chevron min-h-11 appearance-none border bg-white pr-9 pl-3 text-[15px] transition-colors duration-200 hover:border-ink max-sm:min-w-0 max-sm:flex-1 sm:pr-10 sm:text-base ${value ? 'border-ink' : 'border-line'}`}
     >
       <option value="">{any}</option>
       {options.map((o) => <option key={o}>{text ? text(o) : o}</option>)}

@@ -21,7 +21,7 @@ export function LookCard({ look, items, meta, actions }: { look: Look; items: It
       </div>
       <div className="flex flex-1 flex-col gap-5">
         <div>
-          <h3 className="text-[1.75rem] leading-tight font-medium tracking-tight">{look.title}</h3>
+          <h3 className="text-2xl leading-tight font-medium tracking-tight sm:text-[1.75rem]">{look.title}</h3>
           {meta}
           <p className="mt-2 leading-relaxed text-pretty text-soft">{look.why}</p>
           {gone > 0 && (
@@ -32,7 +32,7 @@ export function LookCard({ look, items, meta, actions }: { look: Look; items: It
         </div>
         <div className="mt-auto lg:max-xl:mt-auto">
           <HarmonyStrip look={look} pieces={pieces} />
-          <div className="mt-5 flex gap-2">{actions}</div>
+          <div className="mt-5 flex flex-wrap gap-2">{actions}</div>
           <Button variant="outline" onClick={() => setTryOnOpen(true)} disabled={pieces.length === 0} className="mt-2 w-full">
             <CubeIcon />3D da kiyib ko‘rish
           </Button>
